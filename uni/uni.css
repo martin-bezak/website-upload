@@ -1,0 +1,88 @@
+/* Uni — sdílené tokeny a rám stránky. Hodnoty z DESIGN.md (Arena banner): cream / ink / oxblood,
+   Big Shoulders Display + Schibsted Grotesk, ostré hrany, žádné stíny. */
+:root {
+  --cream: #f6f1e8; --ink: #16181d; --oxblood: #4e0e1b; --oxblood-deep: #350913; --slate: #5f6573;
+  --bg: var(--cream); --text: var(--ink); --accent: var(--oxblood); --muted: var(--slate);
+  --line: #e2d9cb; --ink-surface: #16181d; --focus: var(--ink);
+  --rule-on-dark: rgba(246, 241, 232, .32);
+  --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --body: "Schibsted Grotesk", "Helvetica Neue", sans-serif;
+  --s4: 4px; --s8: 8px; --s16: 16px; --s24: 24px; --s40: 40px; --s64: 64px; --s96: 96px; --s160: 160px;
+  --gutter: 40px; --maxw: 1520px;
+  --fs-h2: clamp(56px, 10vw, 152px); --fs-h3: 32px; --fs-lead: 22px; --fs-body: 18px; --fs-small: 15px;
+  /* barvy grafů (tóny palety, jen data) */
+  --c-main: var(--ink); --c-acc: var(--oxblood); --c-soft: var(--slate); --c-grid: var(--line);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #131315; --text: #ede7dc; --accent: var(--cream); --muted: #a2a6af; --line: #2e2b2c;
+  --ink-surface: #0a0a0b; --focus: var(--cream);
+  --c-main: var(--cream); --c-acc: #c4848f; --c-soft: #a2a6af; --c-grid: #2e2b2c;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131315; --text: #ede7dc; --accent: var(--cream); --muted: #a2a6af; --line: #2e2b2c;
+    --ink-surface: #0a0a0b; --focus: var(--cream);
+    --c-main: var(--cream); --c-acc: #c4848f; --c-soft: #a2a6af; --c-grid: #2e2b2c;
+    color-scheme: dark;
+  }
+}
+@media (max-width: 1099px) { :root { --gutter: 24px; } }
+@media (max-width: 719px) { :root { --gutter: 16px; --fs-h3: 28px; --fs-lead: 20px; --fs-body: 17px; } }
+
+* { box-sizing: border-box; }
+html { accent-color: var(--c-acc); scrollbar-color: var(--c-acc) var(--bg); }
+html, body { overflow-x: clip; }
+main:focus { outline: none; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 var(--fs-body)/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; }
+a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 4px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: var(--s16); top: var(--s16); z-index: 100; background: var(--ink); color: var(--cream); padding: var(--s16) var(--s24); }
+
+/* horní lišta */
+.topbar { background: var(--oxblood-deep); color: var(--cream); --accent: var(--cream); --focus: var(--cream); }
+.topbar .wrap { display: flex; align-items: center; gap: var(--s16) var(--s24); min-height: 64px; }
+.topbar .lockup, .foot a { min-height: 44px; display: inline-flex; align-items: center; }
+.lockup { display: flex; align-items: center; gap: var(--s16); color: var(--cream); text-decoration: none; }
+.lockup:hover { text-decoration: none; }
+.mark { font: 900 32px/1 var(--display); letter-spacing: -.01em; }
+.mark::after { content: ""; display: block; height: 4px; margin-top: 4px; background: var(--cream); }
+.lockup .sep { width: 2px; align-self: stretch; margin: 12px 0; background: var(--rule-on-dark); }
+.lockup .name { font: 800 24px/1 var(--display); text-transform: uppercase; letter-spacing: .01em; }
+.topbar nav { margin-left: auto; display: flex; gap: var(--s24); align-items: center; }
+.topbar nav a, .topbar nav button { color: var(--cream); font: 500 var(--fs-small)/1 var(--body); min-height: 44px; display: inline-flex; align-items: center; }
+.topbar nav a { text-decoration: none; }
+.topbar nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.theme-btn { background: none; border: 2px solid var(--rule-on-dark); padding: 0 14px; cursor: pointer; }
+.theme-btn:hover { border-color: var(--cream); }
+@media (max-width: 599px) { .lockup .name { font-size: 20px; } .topbar nav .hide-sm { display: none; } }
+
+/* tlačítka */
+.btn, button.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 var(--s24);
+  font: 700 16px/1.2 var(--body); border: 2px solid var(--text); background: transparent; color: var(--text);
+  border-radius: 0; cursor: pointer; text-decoration: none; transition: background .15s, color .15s;
+}
+.btn:hover { background: var(--text); color: var(--bg); text-decoration: none; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.btn.primary:hover { background: transparent; color: var(--accent); }
+
+/* hlavička sekce na oxbloodu */
+.head { background: var(--oxblood); color: var(--cream); --accent: var(--cream); --text: var(--cream); --bg: var(--oxblood); --focus: var(--cream); }
+.head .wrap { padding-top: var(--s64); padding-bottom: var(--s64); }
+.kicker { font: 700 var(--fs-small)/1.4 var(--body); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 var(--s16); padding-top: var(--s16); border-top: 2px solid var(--cream); display: inline-block; }
+.head h1 { font: 900 clamp(72px, 15vw, 240px)/.84 var(--display); text-transform: uppercase; margin: 0; letter-spacing: -.005em; }
+.head .lead { font: 400 var(--fs-lead)/1.45 var(--body); max-width: 40ch; margin: var(--s24) 0 0; }
+
+/* patička */
+.foot { background: var(--ink-surface); color: var(--cream); --accent: var(--cream); --focus: var(--cream); margin-top: var(--s96); }
+.foot .wrap { padding-top: var(--s40); padding-bottom: var(--s40); display: flex; flex-wrap: wrap; gap: var(--s16) var(--s40); align-items: center; font-size: var(--fs-small); }
+.foot .wrap > span:first-of-type { margin-right: auto; }
+.disclaimer { flex-basis: 100%; margin: 0 0 var(--s16); padding-bottom: var(--s16); border-bottom: 2px solid var(--rule-on-dark); max-width: none; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

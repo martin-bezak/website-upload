@@ -1,0 +1,146 @@
+/* Matematika 1 — styl aplikace. Tokeny jsou v ../uni.css (DESIGN.md, sekce Uni). */
+:root {
+  --fg: var(--text);
+  --plot-bg: var(--bg); --grid: var(--c-grid); --axis: var(--muted); --asym: var(--c-acc); --pt: var(--c-acc);
+  --c1: var(--c-main); --c2: var(--c-acc); --c3: var(--c-soft); --c4: var(--c-acc);
+}
+
+main { max-width: var(--maxw); margin: 0 auto; padding: var(--s40) var(--gutter) 0; }
+
+/* tlačítka uvnitř aplikace (styl .btn, akce příkladu 44px) */
+main button, main .btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--s16);
+  font: 700 15px/1.2 var(--body); border: 2px solid var(--text); background: transparent; color: var(--text);
+  border-radius: 0; cursor: pointer; text-decoration: none; transition: background .15s, color .15s;
+}
+main button:hover, main .btn:hover { background: var(--text); color: var(--bg); text-decoration: none; }
+main button.primary, main .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+main button.primary:hover, main .btn.primary:hover { background: transparent; color: var(--accent); }
+main button.ok.primary { background: var(--text); border-color: var(--text); color: var(--bg); }
+main button:disabled { opacity: .4; cursor: default; }
+main button:disabled:hover { background: transparent; color: var(--text); }
+select, input[type=number] {
+  font: 400 16px/1.2 var(--body); min-height: 44px; padding: 0 var(--s8); border: 2px solid var(--text);
+  border-radius: 0; background: var(--bg); color: var(--text);
+}
+.row { display: flex; gap: var(--s8); flex-wrap: wrap; align-items: center; }
+.spacer { flex: 1; }
+.backrow { margin-bottom: var(--s24); }
+
+/* filtry */
+.filters { display: flex; gap: var(--s16) var(--s24); flex-wrap: wrap; align-items: center; padding: var(--s16) 0; margin-bottom: var(--s40);
+  border-top: 2px solid var(--text); border-bottom: 1px solid var(--line); font-size: var(--fs-small); }
+.filters label { display: flex; gap: var(--s8); align-items: center; min-height: 44px; }
+.filters input[type=checkbox] { width: 20px; height: 20px; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 2px solid var(--text); }
+main .seg button { border: 0; min-height: 44px; font-weight: 500; }
+main .seg button + button { border-left: 2px solid var(--text); }
+main .seg button.on { background: var(--text); color: var(--bg); font-weight: 700; }
+
+/* úvod: hlavička na oxbloodu přes celou šířku */
+.m1-head { margin: calc(-1 * var(--s40)) calc(50% - 50vw) var(--s40); }
+.m1-head .facts { display: flex; flex-wrap: wrap; gap: var(--s16) var(--s40); margin-top: var(--s40); padding-top: var(--s16); border-top: 2px solid var(--rule-on-dark); font-size: var(--fs-small); }
+.m1-head .facts b { display: block; font: 900 clamp(40px, 5vw, 64px)/.9 var(--display); }
+
+/* úvod: kategorie jako ledger */
+.sec-title { font: 900 clamp(40px, 6vw, 88px)/1 var(--display); text-transform: uppercase; margin: var(--s64) 0 var(--s24); }
+.ledger { border-top: 2px solid var(--text); }
+.lrow { display: grid; grid-template-columns: minmax(96px, 3fr) 9fr; gap: var(--s24); padding: var(--s24) 0; border-bottom: 1px solid var(--line);
+  color: var(--text); text-decoration: none; min-height: 64px; }
+.lrow:hover { text-decoration: none; }
+.lrow:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; }
+.lrow .fig { font: 900 clamp(48px, 7vw, 104px)/.85 var(--display); color: var(--accent); }
+.lrow h3 { font: 800 var(--fs-h3)/1 var(--display); text-transform: uppercase; letter-spacing: .01em; margin: 0 0 var(--s8); }
+.lrow .sub { color: var(--muted); font-size: var(--fs-small); }
+.meter { height: 8px; background: var(--line); margin-top: var(--s16); max-width: 480px; }
+.meter i { display: block; height: 100%; background: var(--accent); }
+
+.testpanel { background: var(--ink-surface); color: var(--cream); --text: var(--cream); --bg: var(--ink-surface); --accent: var(--cream); --muted: #a2a6af; --line: var(--rule-on-dark); --focus: var(--cream);
+  padding: var(--s64); margin-top: var(--s64); display: grid; grid-template-columns: 7fr 5fr; gap: var(--s40); align-items: end; }
+.testpanel h2 { font: 900 clamp(56px, 8vw, 120px)/.98 var(--display); text-transform: uppercase; margin: 0 0 var(--s16); }
+.testpanel p { margin: 0 0 var(--s24); max-width: 46ch; }
+.testpanel .pts { font: 900 clamp(72px, 10vw, 152px)/.85 var(--display); }
+.testpanel .pts small { display: block; font: 500 var(--fs-small)/1.4 var(--body); margin-top: var(--s8); }
+@media (max-width: 859px) { .testpanel { grid-template-columns: 1fr; padding: var(--s24); } }
+.more { display: flex; flex-wrap: wrap; gap: var(--s8); }
+
+/* příklad */
+.problem { padding: var(--s24) 0 var(--s40); border-top: 2px solid var(--text); margin-bottom: var(--s24); max-width: 960px; }
+.problem > h3 { font: 800 var(--fs-h3)/1 var(--display); text-transform: uppercase; margin: 0 0 var(--s16); }
+.meta { display: flex; gap: var(--s8) var(--s16); flex-wrap: wrap; align-items: baseline; font-size: var(--fs-small); color: var(--muted); margin-bottom: var(--s16); }
+.chip { font: 800 15px/1.2 var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--accent); }
+.chip.gray { color: var(--muted); font: 500 14px/1.2 var(--body); text-transform: none; letter-spacing: 0; }
+.chip.ok { color: var(--text); }
+.chip.bad { color: var(--accent); }
+.task { font-size: 19px; overflow-x: auto; }
+.task .katex-display { margin: var(--s24) 0; }
+.actions { margin-top: var(--s24); display: flex; gap: var(--s8); flex-wrap: wrap; }
+.box { margin-top: var(--s24); padding: var(--s16) var(--s24); overflow-x: auto; border-top: 2px solid var(--text); background: color-mix(in srgb, var(--text) 4%, var(--bg)); }
+.box.answer { border-top-color: var(--accent); }
+.box.note { border: 2px dashed var(--accent); background: transparent; font-size: var(--fs-small); }
+.box h4 { margin: 0 0 var(--s8); font: 800 15px/1.2 var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+.steps { margin-top: var(--s24); counter-reset: st; }
+.step { position: relative; padding: var(--s16) 0 var(--s16) 72px; border-top: 1px solid var(--line); overflow-x: auto; }
+.step::before { counter-increment: st; content: counter(st, decimal-leading-zero); position: absolute; left: 0; top: var(--s16); font: 900 40px/.9 var(--display); color: var(--accent); }
+.step h5 { margin: 0 0 var(--s8); font: 700 var(--fs-body)/1.3 var(--body); }
+.step ul, .step ol { padding-left: 20px; }
+@media (max-width: 599px) {
+  .step { padding-left: 0; }
+  .step::before { position: static; display: block; font-size: 28px; margin-bottom: 4px; }
+}
+.scoring { font-size: var(--fs-small); color: var(--muted); margin-top: var(--s16); }
+table.sign { border-collapse: collapse; margin: var(--s8) 0; font-size: var(--fs-small); }
+table.sign th, table.sign td { border: 1px solid var(--line); padding: 6px 10px; text-align: center; }
+table.sign tr:first-child > * { border-top: 2px solid var(--text); }
+table.sign th { font-weight: 700; }
+.tags { margin-top: var(--s16); display: flex; gap: var(--s8) var(--s16); flex-wrap: wrap; }
+
+/* grafy */
+.graphs { max-width: 880px; }
+.plot { margin-top: var(--s24); position: relative; }
+.plot canvas { display: block; width: 100%; border: 2px solid var(--text); cursor: crosshair; touch-action: pan-y; }
+.plot-title { font-weight: 700; font-size: var(--fs-small); margin-bottom: var(--s8); }
+.plot-tools { position: absolute; right: 8px; top: 38px; display: flex; gap: 4px; }
+main .plot-tools button { min-height: 44px; min-width: 44px; padding: 0 10px; background: var(--bg); font-size: 14px; }
+.plot-info { font-size: 13px; color: var(--muted); margin-top: var(--s4); font-variant-numeric: tabular-nums; min-height: 18px; }
+.plot-legend { display: flex; gap: var(--s16); flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.plot-legend i { display: inline-block; width: 24px; border-top: 3px solid; margin-right: 6px; vertical-align: middle; }
+.plot-note { font-size: 13px; color: var(--muted); margin-top: var(--s4); }
+
+/* seznam */
+.tabs { display: flex; flex-wrap: wrap; gap: var(--s8); }
+main .tabs .btn.on { background: var(--text); color: var(--bg); }
+.list { width: 100%; border-collapse: collapse; font-size: var(--fs-small); border-top: 2px solid var(--text); }
+.list td, .list th { padding: var(--s16) var(--s8); border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.list tbody tr { cursor: pointer; }
+.list tbody tr:hover td { background: color-mix(in srgb, var(--text) 5%, var(--bg)); }
+.list th { font: 800 14px/1.2 var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.list .preview { max-width: 460px; max-height: 130px; overflow: hidden; }
+.list .preview .katex-display { margin: 0; text-align: left; }
+.list .preview .katex-display > .katex { text-align: left; }
+@media (max-width: 599px) { .list .preview { max-width: 58vw; } .list th:nth-child(3), .list td:nth-child(3) { display: none; } }
+
+/* písemka */
+.testbar { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: var(--s8) 0; margin-bottom: var(--s16); border-bottom: 1px solid var(--line); }
+.timer { font: 900 32px/1 var(--display); font-variant-numeric: tabular-nums; }
+.timer.low { color: var(--c-acc); }
+.score { display: flex; gap: var(--s8); align-items: center; flex-wrap: wrap; margin-top: var(--s16); padding-top: var(--s16); border-top: 1px dashed var(--line); font-size: var(--fs-small); }
+.score input { width: 84px; }
+.card { border-top: 2px solid var(--text); padding: var(--s24) 0; max-width: 960px; }
+.card h2 { font: 900 clamp(40px, 6vw, 88px)/.9 var(--display); text-transform: uppercase; margin: 0 0 var(--s16); }
+.empty { color: var(--muted); padding: var(--s64) 0; }
+.muted { color: var(--muted); }
+.small { font-size: var(--fs-small); }
+.notice { border: 2px dashed var(--accent); padding: var(--s16) var(--s24); margin-bottom: var(--s24); max-width: 960px; }
+
+/* tahák */
+.problem h2 { font: 900 clamp(32px, 4vw, 56px)/.95 var(--display); text-transform: uppercase; margin: 0 0 var(--s16); }
+@media (max-width: 599px) {
+  .seg { flex-direction: column; width: 100%; }
+  main .seg button + button { border-left: 0; border-top: 2px solid var(--text); }
+}
+/* široké tabulky a vzorce se posouvají uvnitř, stránka nikdy */
+.list, table.sign { display: block; max-width: 100%; overflow-x: auto; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.problem li, .problem p { overflow-wrap: anywhere; }
+.problem ul { overflow-x: auto; }

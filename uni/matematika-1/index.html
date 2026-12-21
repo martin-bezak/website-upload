@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matematika 1 · zkouškové příklady s řešením · Martin Bezák</title>
+<meta name="description" content="321 zkouškových příkladů z Matematiky 1 (FSV UK) s podrobným řešením krok za krokem a grafy: limity posloupností a funkcí, spojitost a derivace, průběh funkce. Náhodná písemka s bodováním.">
+<link rel="canonical" href="https://martinbezak.com/uni/matematika-1/">
+<meta name="theme-color" content="#350913">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../uni.css">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  /* Uložená volba světlý/tmavý (sdílená s celým webem) ještě před vykreslením */
+  try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<!-- Návštěvnost (GoatCounter: bez cookies, bez osobních údajů) -->
+<script data-goatcounter="https://martinbezak.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a href="#main" class="skip" id="skip">Přeskočit na obsah</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="lockup" href="../" aria-label="Uni – přehled předmětů">
+      <span class="mark" aria-hidden="true">MB</span><span class="sep" aria-hidden="true"></span><span class="name">Uni</span>
+    </a>
+    <nav aria-label="Matematika 1">
+      <a href="#/" id="hdr-title" class="hide-sm">Matematika 1</a>
+      <span class="hide-sm" id="hdr-progress"></span>
+      <button type="button" class="theme-btn" id="btn-theme">Režim</button>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1"></main>
+<footer class="foot">
+  <div class="wrap">
+    <p class="disclaimer">Velká část řešení vznikla s pomocí AI. Výsledky jsem ověřoval výpočtem, ale za jejich správnost neručím — ber je jako pomůcku k učení, ne jako oficiální řešení.</p>
+    <span>Matematika 1 · FSV UK · zadání ze starých zkouškových písemek</span>
+    <button type="button" class="theme-btn" id="btn-export" style="color:inherit;min-height:44px">Záloha pokroku</button>
+    <button type="button" class="theme-btn" id="btn-import" style="color:inherit;min-height:44px">Načíst zálohu</button>
+    <a href="../">Další předměty</a>
+    <a href="../../">Martin Bezák →</a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="js/mathfns.js?v=1797865992"></script>
+<script src="js/duplicates.js?v=1797884894"></script>
+<script src="js/registry.js?v=1797884894"></script>
+<script src="js/plot.js?v=1797886008"></script>
+<!-- DATA:BEGIN (generováno: python3 tools/build_index.py) -->
+<script src="data/barta-vzor.js?v=1797885739"></script>
+<script src="data/barta1415-A.js?v=1797885739"></script>
+<script src="data/barta1415-B.js?v=1797885739"></script>
+<script src="data/barta1415-C.js?v=1797885739"></script>
+<script src="data/barta1415-D.js?v=1797885739"></script>
+<script src="data/barta1415-E.js?v=1797885739"></script>
+<script src="data/barta2223-A.js?v=1797885739"></script>
+<script src="data/barta2223-B.js?v=1797885739"></script>
+<script src="data/barta2223-C.js?v=1797885739"></script>
+<script src="data/barta2223-D.js?v=1797885739"></script>
+<script src="data/barta2223-E.js?v=1797885739"></script>
+<script src="data/fsv0203-A.js?v=1797885739"></script>
+<script src="data/fsv0405-A.js?v=1797885739"></script>
+<script src="data/fsv0405-B.js?v=1797885739"></script>
+<script src="data/fsv0506-A.js?v=1797885739"></script>
+<script src="data/fsv0506-B.js?v=1797885739"></script>
+<script src="data/fsv0506-C.js?v=1797885739"></script>
+<script src="data/fsv0506-D.js?v=1797885739"></script>
+<script src="data/fsv1213-C.js?v=1797885739"></script>
+<script src="data/johanis1516-A.js?v=1797885739"></script>
+<script src="data/johanis1516-B.js?v=1797885739"></script>
+<script src="data/johanis1516-C.js?v=1797885739"></script>
+<script src="data/johanis1516-D.js?v=1797885739"></script>
+<script src="data/johanis1516-E.js?v=1797885739"></script>
+<script src="data/johanis2010-02.js?v=1797885739"></script>
+<script src="data/johanis2021-A.js?v=1797885739"></script>
+<script src="data/johanis2021-B.js?v=1797885739"></script>
+<script src="data/johanis2021-C.js?v=1797885739"></script>
+<script src="data/johanis2021-D.js?v=1797885739"></script>
+<script src="data/johanis2021-E.js?v=1797885739"></script>
+<script src="data/john0607-A.js?v=1797885739"></script>
+<script src="data/john0607-B.js?v=1797885739"></script>
+<script src="data/john0607-C.js?v=1797885739"></script>
+<script src="data/john0607-D.js?v=1797885739"></script>
+<script src="data/john0607-E.js?v=1797885739"></script>
+<script src="data/john0607-F.js?v=1797885739"></script>
+<script src="data/john0607-G.js?v=1797885739"></script>
+<script src="data/m1-2324-1.js?v=1797885739"></script>
+<script src="data/m1-2324-2.js?v=1797885739"></script>
+<script src="data/m1-2324-3.js?v=1797885739"></script>
+<script src="data/pis1718-1.js?v=1797885739"></script>
+<script src="data/pis1718-2.js?v=1797885739"></script>
+<script src="data/pis1718-3.js?v=1797885739"></script>
+<script src="data/pis1718-4.js?v=1797885739"></script>
+<script src="data/pis1718-5.js?v=1797885739"></script>
+<script src="data/resene-limity.js?v=1797885739"></script>
+<script src="data/sbirka-limity.js?v=1797885739"></script>
+<script src="data/vlasak1819-A.js?v=1797885739"></script>
+<script src="data/vlasak1819-B.js?v=1797885739"></script>
+<script src="data/vlasak1819-C.js?v=1797885739"></script>
+<script src="data/vlasak1819-D.js?v=1797885739"></script>
+<script src="data/vlasak1819-E.js?v=1797885739"></script>
+<script src="data/zelina-1.js?v=1797885739"></script>
+<script src="data/zelina-sada5.js?v=1797885739"></script>
+<!-- DATA:END -->
+<script src="js/tahak.js?v=1797866603"></script>
+<script src="js/app.js?v=1797886008"></script>
+</body>
+</html>

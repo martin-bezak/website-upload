@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uni · příprava na zkoušky · Martin Bezák</title>
+<meta name="description" content="Příprava na zkoušky na IES FSV UK: zkouškové příklady s podrobným řešením. Zatím Matematika 1.">
+<link rel="canonical" href="https://martinbezak.com/uni/">
+<meta name="theme-color" content="#350913">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="uni.css">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<!-- Návštěvnost (GoatCounter: bez cookies, bez osobních údajů) -->
+<script data-goatcounter="https://martinbezak.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+  .subjects { border-top: 2px solid var(--text); margin-top: var(--s64); }
+  .subject { display: grid; grid-template-columns: 3fr 9fr; gap: var(--s24); padding: var(--s40) 0; border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; }
+  .subject:hover { text-decoration: none; }
+  .subject:hover h2 { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: .1em; }
+  .subject .fig { font: 900 clamp(64px, 10vw, 152px)/.85 var(--display); color: var(--accent); }
+  .subject .fig small { display: block; font: 500 var(--fs-small)/1.4 var(--body); color: var(--muted); margin-top: var(--s8); }
+  .subject h2 { font: 900 clamp(48px, 7vw, 104px)/.88 var(--display); text-transform: uppercase; margin: 0 0 var(--s16); }
+  .subject p { margin: 0 0 var(--s24); max-width: 60ch; }
+  .subject ul { margin: 0 0 var(--s24); padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--s8) var(--s24); font: 800 20px/1.2 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+  .subject .go { font-weight: 700; color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
+  .soon { padding: var(--s40) 0; color: var(--muted); border-bottom: 1px solid var(--line); }
+  @media (max-width: 719px) { .subject { grid-template-columns: 1fr; gap: var(--s8); } }
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Přeskočit na obsah</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="lockup" href="./" aria-label="Uni">
+      <span class="mark" aria-hidden="true">MB</span><span class="sep" aria-hidden="true"></span><span class="name">Uni</span>
+    </a>
+    <nav aria-label="Odkazy">
+      <a href="../">Martin Bezák</a>
+      <button type="button" class="theme-btn" id="btn-theme">Režim</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="head">
+    <div class="wrap">
+      <p class="kicker">Příprava na zkoušky · IES FSV UK</p>
+      <h1>Uni</h1>
+      <p class="lead">Zkouškové příklady ze starých písemek, ke každému podrobné řešení krok za krokem a graf.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="subjects">
+      <a class="subject" href="matematika-1/">
+        <span class="fig">321<small>příkladů s řešením</small></span>
+        <div>
+          <h2>Matematika 1</h2>
+          <p>Písemky Bárty, Johanise, Vlasáka a dalších z let 2002–2024 a sbírky limit. Procvičování podle typu úlohy, nebo náhodná písemka na čas s bodováním jako u zkoušky.</p>
+          <ul><li>Limita posloupnosti</li><li>Limita funkce</li><li>Spojitost a derivace</li><li>Průběh funkce</li></ul>
+          <span class="go">Otevřít Matematiku 1 →</span>
+        </div>
+      </a>
+      <p class="soon">Další předměty přibudou.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="disclaimer">Velká část řešení vznikla s pomocí AI. Výsledky jsem ověřoval výpočtem, ale za jejich správnost neručím — ber je jako pomůcku k učení, ne jako oficiální řešení.</p>
+    <span>Uni · Martin Bezák</span>
+    <a href="../">Martin Bezák →</a>
+    <a href="../BitcoinLab/">Bitcoin Lab →</a>
+  </div>
+</footer>
+<script>
+  document.getElementById('btn-theme').onclick = function () {
+    var h = document.documentElement;
+    var cur = h.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    h.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  };
+</script>
+</body>
+</html>

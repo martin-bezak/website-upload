@@ -144,3 +144,5 @@ main .tabs .btn.on { background: var(--text); color: var(--bg); }
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 .problem li, .problem p { overflow-wrap: anywhere; }
 .problem ul { overflow-x: auto; }
+/* název na jeden řádek i na telefonu (jinak „1“ padá na druhý řádek) */
+.m1-head h1 { white-space: nowrap; font-size: clamp(44px, 14.5vw, 240px); }

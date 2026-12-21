@@ -87,7 +87,7 @@
     const total = PROBLEMS.length, okAll = PROBLEMS.filter(p => statusOf(p) === 'ok').length;
     let html = `<section class="head m1-head"><div class="wrap">
         <p class="kicker">FSV UK · zkouška z Matematiky 1</p>
-        <h1>Matematika 1</h1>
+        <h1>Matematika&nbsp;1</h1>
         <p class="lead">Zkouškové příklady s podrobným řešením krok za krokem a grafem. Procvičuj podle typu, nebo si napiš celou písemku na čas.</p>
         <div class="facts"><span><b>${total}</b>příkladů</span><span><b>${SOURCES.length}</b>písemek a sbírek</span><span><b>${okAll}</b>zvládnuto</span></div>
       </div></section>`;

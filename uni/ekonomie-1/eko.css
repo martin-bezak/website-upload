@@ -1,0 +1,134 @@
+/* Ekonomie I — rám a styl pro kvíz, staré otázky a shrnutí. Tokeny jsou v ../uni.css (DESIGN.md, sekce Uni).
+   Původní nástroje mají vlastní CSS; tady se jejich proměnné napojují na paletu webu a prvky dostávají styl Uni.
+   Barvy křivek v grafech zůstávají datové (modrá, červená, zelená, oranžová jako ve zdrojích) (v jednom grafu bývá D, S, MC, AC, MR… a musí jít rozlišit). */
+:root {
+  --fg: var(--text); --mut: var(--muted); --card: var(--bg); --accent-fg: var(--bg); --warn: var(--c-acc);
+  --tint: color-mix(in srgb, var(--text) 5%, var(--bg));
+  --ok: var(--text); --okbg: color-mix(in srgb, var(--text) 10%, var(--bg));
+  --bad: var(--c-acc); --badbg: color-mix(in srgb, var(--c-acc) 16%, var(--bg));
+  --ok-line: var(--ok); --ok-bg: var(--okbg); --bad-line: var(--bad); --bad-bg: var(--badbg);
+  --exp-bg: var(--tint); --fig-bg: #f6f1e8;
+  --c1: #1f5fbf; --c2: #c62828; --c3: #1a7f37; --c4: #b8620a; --fill: #cfd8e6;
+}
+:root[data-theme="dark"] { --c1: #6ea8ff; --c2: #ff7b72; --c3: #5fd37f; --c4: #f0a050; --fill: #33415a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c1: #6ea8ff; --c2: #ff7b72; --c3: #5fd37f; --c4: #f0a050; --fill: #33415a; } }
+
+/* rám: původní body/main měly úzký sloupec a systémové písmo */
+body.eko { max-width: none; margin: 0; padding: 0; background: var(--bg); color: var(--text); font: 400 var(--fs-body)/1.6 var(--body); }
+.eko .topbar button { margin: 0; border-radius: 0; background: none; font: 500 var(--fs-small)/1 var(--body); color: var(--cream); }
+.eko .topbar nav a { border: 0; padding: 0; border-radius: 0; font-size: var(--fs-small); }
+.eko-main { max-width: 960px; margin: 0 auto; padding: var(--s40) var(--gutter) 0; }
+.eko .head .facts { display: flex; flex-wrap: wrap; gap: var(--s16) var(--s40); margin-top: var(--s40); padding-top: var(--s16); border-top: 2px solid var(--rule-on-dark); font-size: var(--fs-small); }
+.eko .head .facts b { display: block; font: 900 clamp(40px, 5vw, 64px)/.9 var(--display); }
+.eko .head .acts { display: flex; flex-wrap: wrap; gap: var(--s8); margin-top: var(--s40); }
+.eko .head .btn { border-color: var(--cream); color: var(--cream); }
+.eko .head .btn:hover { background: var(--cream); color: var(--oxblood); }
+.eko .head .btn.primary { background: var(--cream); color: var(--oxblood); }
+.eko .head .btn.primary:hover { background: transparent; color: var(--cream); }
+
+/* tlačítka uvnitř nástrojů (jako v Matematice 1) */
+.eko-main button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--s16); margin: 4px 4px 4px 0;
+  font: 700 15px/1.2 var(--body); border: 2px solid var(--text); background: transparent; color: var(--text);
+  border-radius: 0; cursor: pointer; transition: background .15s, color .15s;
+}
+.eko-main button:hover { background: var(--text); color: var(--bg); }
+.eko-main button.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.eko-main button.primary:hover { background: transparent; color: var(--accent); }
+.eko-main button.warn { background: transparent; border-color: var(--c-acc); color: var(--c-acc); }
+.eko-main button.warn:hover { background: var(--c-acc); color: var(--bg); }
+.eko-main button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* odpovědi: správná = plný rámeček v barvě textu + ✓, špatná = přerušovaný oxblood + ✗ (nejen barvou) */
+.eko-main .opt, .eko-main .opts button {
+  display: block; width: 100%; text-align: left; margin: 0; padding: 12px var(--s16); min-height: 52px;
+  font: 400 var(--fs-body)/1.45 var(--body); border: 2px solid var(--line); background: transparent; color: var(--text);
+}
+.eko-main .opt:hover, .eko-main .opts button:hover:not([disabled]) { border-color: var(--text); background: transparent; color: var(--text); }
+.eko-main .opt.ok, .eko-main .opts button.ok { border-color: var(--ok); background: var(--okbg); color: var(--text); font-weight: 700; }
+.eko-main .opt.bad, .eko-main .opts button.bad { border: 2px dashed var(--bad); background: var(--badbg); color: var(--text); }
+.eko-main .opt.ok::before, .eko-main .opts button.ok::before { content: "✓ "; font-weight: 700; }
+.eko-main .opt.bad::before, .eko-main .opts button.bad::before { content: "✗ "; font-weight: 700; color: var(--bad); }
+.eko-main .opt[disabled], .eko-main .opts button[disabled] { cursor: default; opacity: 1; }
+.eko-main .opts { gap: var(--s8); }
+
+/* grafy */
+.eko-main .fig svg, .eko-main .pans > div, .eko-main .pay { border-radius: 0; border: 2px solid var(--line); }
+.eko-main .pans > div { padding: 4px; }
+.eko-main .fig svg { border: 2px solid var(--line); }
+
+/* ---------- kvíz ---------- */
+.eko-kviz .card { background: transparent; border: 0; border-top: 2px solid var(--text); border-radius: 0; padding: var(--s24) 0; margin: 0 0 var(--s24); }
+.eko-kviz #setup > div { margin-top: var(--s16) !important; }
+.eko-kviz #setup b { font: 800 18px/1.2 var(--display); text-transform: uppercase; letter-spacing: .04em; margin-right: var(--s8); }
+.eko-kviz #topics { margin-top: var(--s8); columns: 2 280px; column-gap: var(--s24); }
+.eko-kviz #topics br { display: none; }
+.eko-kviz label { display: flex; gap: var(--s8); align-items: center; min-height: 44px; margin: 0; font-size: var(--fs-small); break-inside: avoid; }
+.eko-kviz input[type=checkbox] { width: 20px; height: 20px; flex: none; }
+.eko-kviz .q { font: 700 20px/1.45 var(--body); margin: var(--s16) 0; }
+.eko-kviz .tag { font: 800 15px/1.3 var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--accent); }
+.eko-kviz .exp { background: var(--exp-bg); border-left: 4px solid var(--accent); padding: var(--s16) var(--s24); margin-top: var(--s16); font-size: var(--fs-small); }
+.eko-kviz .bar { height: 8px; background: var(--line); border-radius: 0; }
+.eko-kviz .bar > i { background: var(--accent); }
+.eko-kviz .small { font-size: var(--fs-small); color: var(--muted); }
+.eko-kviz #msg { color: var(--c-acc); font-size: var(--fs-small); }
+.eko-kviz #review .item { border-bottom: 1px solid var(--line); padding: var(--s16) 0; }
+.eko-kviz .pt { font: 800 16px/1.2 var(--display); }
+
+/* ---------- staré otázky ---------- */
+.eko-otazky #score { position: sticky; top: 0; z-index: 3; background: var(--bg); padding: var(--s8) 0; border-bottom: 1px solid var(--line); font-size: var(--fs-small); gap: var(--s16); }
+.eko-otazky #score button { margin: 0; }
+.eko-otazky #nav { display: flex; flex-wrap: wrap; gap: var(--s8); margin: var(--s24) 0 var(--s40); }
+.eko-otazky #nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s16); border: 2px solid var(--text); border-radius: 0; color: var(--text); text-decoration: none; font: 700 15px/1.2 var(--body); }
+.eko-otazky #nav a:hover { background: var(--text); color: var(--bg); }
+.eko-otazky #app h2 { font: 900 clamp(36px, 5vw, 64px)/.98 var(--display); text-transform: uppercase; margin: var(--s64) 0 var(--s8); padding-top: var(--s16); border-top: 2px solid var(--text); scroll-margin-top: 72px; }
+.eko-otazky #app .sub { color: var(--muted); font-size: var(--fs-small); margin: 0 0 var(--s24); }
+.eko-otazky .q { background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: var(--s24) 0; margin: 0; }
+.eko-otazky .qt { font-weight: 700; margin-bottom: var(--s16); }
+.eko-otazky .num { font: 900 22px/1 var(--display); color: var(--accent); margin-right: var(--s8); }
+.eko-otazky .ex { border-left: 4px solid var(--accent); background: var(--tint); padding: var(--s16) var(--s24); margin-top: var(--s16); font-size: var(--fs-small); }
+.eko-otazky .note { color: var(--c-acc); margin-top: var(--s8); }
+.eko-otazky .src { color: var(--muted); font-size: 13px; margin-top: var(--s8); }
+.eko-otazky summary { color: var(--accent); font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.eko-otazky td, .eko-otazky th { border: 1px solid var(--line); }
+.eko-otazky th { background: var(--tint); }
+.eko-otazky svg.fig { background: var(--bg); border: 2px solid var(--line); }
+.eko-otazky svg.fig text { font-family: var(--body); }
+
+/* ---------- shrnutí (jen obrazovka; tisk zůstává podle původního A4 stylu) ---------- */
+@media screen {
+  .eko-shrnuti .doc { font: 400 var(--fs-body)/1.6 var(--body); color: var(--text); }
+  .eko-shrnuti .doc h2 { font: 900 clamp(36px, 5vw, 64px)/.98 var(--display); text-transform: uppercase; color: var(--text); border: 0; border-top: 2px solid var(--text); padding: var(--s16) 0 0; margin: var(--s96) 0 var(--s24); scroll-margin-top: var(--s16); }
+  .eko-shrnuti .doc h3 { font: 700 21px/1.3 var(--body); color: var(--text); margin: var(--s40) 0 var(--s8); }
+  .eko-shrnuti .doc p, .eko-shrnuti .doc li { font-size: var(--fs-body); }
+  .eko-shrnuti .doc ul, .eko-shrnuti .doc ol { padding-left: var(--s24); }
+  .eko-shrnuti .doc .small { font-size: var(--fs-small); color: var(--muted); }
+  .eko-shrnuti .doc .box { border: 0; border-top: 2px solid var(--text); border-radius: 0; background: var(--tint); padding: var(--s16) var(--s24); margin: var(--s16) 0; }
+  .eko-shrnuti .doc .ex { border-left: 4px solid var(--accent); background: transparent; padding: var(--s8) var(--s24); margin: var(--s16) 0; }
+  .eko-shrnuti .doc .k { color: var(--c-acc); }
+  .eko-shrnuti .doc .f { font-size: .92em; }
+  .eko-shrnuti .doc table { font-size: var(--fs-small); }
+  .eko-shrnuti .doc td, .eko-shrnuti .doc th { border: 1px solid var(--line); padding: 6px 10px; }
+  .eko-shrnuti .doc th { background: var(--tint); }
+  .eko-shrnuti .doc figure.gf { border-radius: 0; border: 2px solid var(--line); background: var(--fig-bg); color: #16181d; max-width: 360px; }
+  .eko-shrnuti .doc figure.gf.wide { max-width: 100%; }
+  .eko-shrnuti .doc figcaption { font: 400 13px/1.4 var(--body); color: #3d414b; }
+  .eko-shrnuti .doc .figrow { gap: var(--s16); margin: var(--s16) 0; }
+  .eko-shrnuti .doc .two { column-gap: var(--s40); }
+  .toc { border-top: 2px solid var(--text); margin: 0 0 var(--s40); padding: var(--s16) 0 0; }
+  .toc h2 { font: 800 18px/1.2 var(--display); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 var(--s8); color: var(--muted); border: 0; padding: 0; }
+  .toc ol { list-style: none; margin: 0; padding: 0; columns: 2 280px; column-gap: var(--s40); }
+  .toc li { break-inside: avoid; border-bottom: 1px solid var(--line); }
+  .toc a { display: flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; font-weight: 500; }
+  .toc a:hover { color: var(--accent); text-decoration: underline; }
+}
+@media screen and (max-width: 719px) { .eko-shrnuti .doc .two { columns: 1; } }
+@media print {
+  .eko .topbar, .eko .head, .eko .foot, .eko .skip, .toc { display: none !important; }
+  .eko-main { max-width: none; padding: 0; }
+}
+
+/* široké tabulky a grafy se posouvají uvnitř, stránka nikdy */
+.eko-main .tw, .eko-main .fig { overflow-x: auto; }
+.eko-main svg { max-width: 100%; height: auto; }
+.eko-main li, .eko-main p { overflow-wrap: anywhere; }

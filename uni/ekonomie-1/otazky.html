@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="187 starých zkouškových otázek z Ekonomie I (JEB003, IES FSV UK) se správnou odpovědí a vysvětlením a 10 počtových příkladů s řešením.">
+<link rel="canonical" href="https://martinbezak.com/uni/ekonomie-1/otazky.html">
+<meta name="theme-color" content="#350913">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../uni.css">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<!-- Návštěvnost (GoatCounter: bez cookies, bez osobních údajů) -->
+<script data-goatcounter="https://martinbezak.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<title>Ekonomie I · staré zkouškové otázky · Martin Bezák</title>
+<style>
+
+*{box-sizing:border-box}
+h1{font-size:1.5rem;margin:.5rem 0}
+h2{font-size:1.2rem;margin:2.2rem 0 .4rem;padding-top:.6rem;border-top:2px solid var(--line)}
+.sub{color:var(--mut);font-size:.9rem;margin:0 0 1rem}
+#nav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#nav a{font-size:.85rem;padding:3px 9px;border:1px solid var(--line);border-radius:12px;color:var(--fg);text-decoration:none}
+#score{position:sticky;top:0;background:var(--bg);padding:6px 0;border-bottom:1px solid var(--line);font-size:.9rem;z-index:2;display:flex;gap:12px;align-items:center}
+#score button{font-size:.8rem}
+.q{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:12px 0}
+.qt{font-weight:600;margin-bottom:6px}
+.num{color:var(--mut);font-weight:400;margin-right:4px}
+.src{font-size:.75rem;color:var(--mut);margin-top:6px}
+.opts{display:flex;flex-direction:column;gap:5px}
+.opts button{text-align:left;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+.opts button:hover{border-color:var(--mut)}
+.opts button.ok{background:var(--okbg);border-color:var(--ok)}
+.opts button.bad{background:var(--badbg);border-color:var(--bad)}
+.opts button[disabled]{cursor:default}
+.ex{display:none;margin-top:8px;padding:8px 10px;border-left:3px solid var(--c1);font-size:.93rem}
+.q.done .ex{display:block}
+.note{color:var(--c4)}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--c1);font-weight:600}
+.sol{padding:6px 0 0 4px;font-size:.95rem}
+table{border-collapse:collapse;margin:6px 0;font-size:.88rem}
+td,th{border:1px solid var(--line);padding:3px 7px;text-align:right}
+th{background:var(--card)}
+.tw{overflow-x:auto}
+.figs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+svg.fig{max-width:100%;height:auto;display:block}
+svg.fig text{fill:var(--fg);font-size:12px;font-family:inherit}
+svg.mini text{font-size:13px}
+code,.m{font-family:ui-monospace,Menlo,monospace;font-size:.9em}
+
+</style>
+<link rel="stylesheet" href="eko.css">
+</head>
+<body class="eko eko-otazky">
+<a href="#main" class="skip">Přeskočit na obsah</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="lockup" href="../" aria-label="Uni – přehled předmětů">
+      <span class="mark" aria-hidden="true">MB</span><span class="sep" aria-hidden="true"></span><span class="name">Uni</span>
+    </a>
+    <nav aria-label="Ekonomie I">
+      <a href="./" class="hide-sm">Ekonomie I</a>
+      <button type="button" class="theme-btn" id="btn-theme">Režim</button>
+    </nav>
+  </div>
+</header>
+<section class="head">
+  <div class="wrap">
+    <p class="kicker">Ekonomie I · staré testy</p>
+    <h1>Zkouškové otázky</h1>
+    <p class="lead">Otázky ze starých testů, naskenovaného Testu P, seminářů 9–11 a banky otázek, k tomu domácí úkoly a řešené příklady. Klikni na odpověď a ukáže se správná s vysvětlením. Grafy jsou překreslené podle předloh.</p>
+    <div class="facts"><span><b>187</b>otázek ABCD</span><span><b>10</b>počtových příkladů s řešením</span></div>
+  </div>
+</section>
+<main id="main" class="eko-main" tabindex="-1">
+
+<div id="score"><span id="sc">Zodpovězeno 0 · správně 0</span><button onclick="resetAll()">Reset</button></div>
+<nav id="nav" aria-label="Sekce otázek"></nav>
+<div id="app"></div>
+
+<script>
+/* ---------- SVG grafy ---------- */
+function chart(o){
+  const W=o.W||380,H=o.H||260,m=o.m||{l:46,r:16,t:14,b:36};
+  const [x0,x1]=o.x,[y0,y1]=o.y;
+  const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r), Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);
+  let s=`<svg class="fig${o.mini?' mini':''}" viewBox="0 0 ${W} ${H}" width="${W}" xmlns="http://www.w3.org/2000/svg">`;
+  s+=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>`;
+  const ax=`stroke="var(--fg)" stroke-width="1.2"`;
+  s+=`<line x1="${X(x0)}" y1="${Y(y0)}" x2="${X(x1)}" y2="${Y(y0)}" ${ax}/><line x1="${X(x0)}" y1="${Y(y0)}" x2="${X(x0)}" y2="${Y(y1)}" ${ax}/>`;
+  if(o.xl) s+=`<text x="${W-m.r}" y="${H-6}" text-anchor="end">${o.xl}</text>`;
+  if(o.yl) s+=`<text x="${X(x0)+4}" y="${m.t+2}" dominant-baseline="hanging">${o.yl}</text>`;
+  if(o.title) s+=`<text x="${W/2}" y="${H-4}" text-anchor="middle" font-weight="600">${o.title}</text>`;
+  (o.xt||[]).forEach(v=>{const t=Array.isArray(v)?v:[v,v];s+=`<line x1="${X(t[0])}" y1="${Y(y0)}" x2="${X(t[0])}" y2="${Y(y0)+4}" ${ax}/><text x="${X(t[0])}" y="${Y(y0)+16}" text-anchor="middle">${t[1]}</text>`});
+  (o.yt||[]).forEach(v=>{const t=Array.isArray(v)?v:[v,v];s+=`<line x1="${X(x0)-4}" y1="${Y(t[0])}" x2="${X(x0)}" y2="${Y(t[0])}" ${ax}/><text x="${X(x0)-6}" y="${Y(t[0])+4}" text-anchor="end">${t[1]}</text>`});
+  const st=it=>`stroke="${it.c||'var(--c1)'}" stroke-width="${it.w||2}" fill="none"${it.d?` stroke-dasharray="${it.d===1?'5 4':it.d}"`:''}`;
+  const lab=(x,y,t,a,dy)=>`<text x="${X(x)}" y="${Y(y)+(dy||-6)}" text-anchor="${a||'start'}">${t}</text>`;
+  (o.items||[]).forEach(it=>{
+    if(it.f){const a=it.from??x0,b=it.to??x1,n=it.n||120;let p=[];for(let i=0;i<=n;i++){const x=a+(b-a)*i/n,y=it.f(x);if(isFinite(y)&&y>=y0-1e-9&&y<=y1+1e-9)p.push(X(x).toFixed(1)+','+Y(y).toFixed(1))}
+      s+=`<polyline points="${p.join(' ')}" ${st(it)}/>`;if(it.l){const lx=it.lx??b;s+=lab(lx,it.f(lx),it.l,it.la||'end',it.ldy)}}
+    if(it.pts){s+=`<polyline points="${it.pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" ${st(it)}${it.arrow?' marker-end="url(#ar)" style="color:var(--fg)"':''}/>`;if(it.l){const p=it.lp||it.pts[it.pts.length-1];s+=lab(p[0],p[1],it.l,it.la||'end',it.ldy)}}
+    if(it.poly)s+=`<polygon points="${it.poly.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="${it.fill||'var(--fill)'}" stroke="none" opacity="${it.op||1}"/>`;
+    if(it.h!==undefined){s+=`<line x1="${X(it.from??x0)}" y1="${Y(it.h)}" x2="${X(it.to??x1)}" y2="${Y(it.h)}" ${st(it)}/>`;if(it.l)s+=lab(it.lx??x1,it.h,it.l,it.la||'end',it.ldy)}
+    if(it.v!==undefined){s+=`<line x1="${X(it.v)}" y1="${Y(it.from??y0)}" x2="${X(it.v)}" y2="${Y(it.to??y1)}" ${st(it)}/>`;if(it.l)s+=lab(it.v,it.to??y1,it.l,'middle',it.ldy)}
+    if(it.pt){s+=`<circle cx="${X(it.pt[0])}" cy="${Y(it.pt[1])}" r="${it.r||3.5}" fill="${it.c||'var(--fg)'}"/>`;if(it.l)s+=lab(it.pt[0]+(it.dx||0),it.pt[1],it.l,it.la||'start',it.ldy)}
+    if(it.t)s+=lab(it.at[0],it.at[1],it.t,it.la||'start',it.ldy||0);
+  });
+  return s+'</svg>';
+}
+const mini=(title,items,o={})=>chart(Object.assign({W:170,H:140,m:{l:18,r:8,t:8,b:26},x:[0,1],y:[0,1],xl:'x',yl:'y',title,mini:1,items},o));
+const C1='var(--c1)',C2='var(--c2)',C3='var(--c3)',C4='var(--c4)',CM='var(--mut)';
+
+/* seminář 11, otázka 9: schematický graf AC, MC, AR */
+function s11(){
+  /* TC = 100 + 2q + 0,04q² ⇒ AC = 100/q + 2 + 0,04q, MC = 2 + 0,08q */
+  const AC=q=>100/q+2+0.04*q, MC=q=>2+0.08*q, B=12;
+  const bis=(f,a,b)=>{for(let i=0;i<60;i++){const c=(a+b)/2;(f(a)*f(c)<=0)?b=c:a=c}return (a+b)/2};
+  const J=bis(q=>MC(q)-B,50,200), D=AC(J), K=bis(q=>AC(q)-B,50,260), L=bis(q=>AC(q)-B,1,50), G=bis(q=>AC(q)-D,1,50), H=50, E=AC(50), Fv=MC(0);
+  return chart({W:440,H:300,x:[0,260],y:[0,16],xl:'Quantity',yl:'AR, AC, MC',
+    xt:[[G,'G'],[H,'H'],[J,'J'],[K,'K']],yt:[[B,'B'],[D,'D'],[E,'E'],[Fv,'F']],
+    items:[{h:B,c:C4,l:'AR',lx:258,ldy:-6},{f:AC,from:7,to:255,c:C1,l:'AC',lx:205,la:'start',ldy:16},{f:MC,from:0,to:170,c:C2,l:'MC',lx:165,la:'end'},
+      {h:D,to:J,c:CM,w:1,d:1},{h:E,to:H,c:CM,w:1,d:1},
+      {v:G,to:B,c:CM,w:1,d:1},{v:H,to:B,c:CM,w:1,d:1},{v:J,to:B,c:CM,w:1,d:1},{v:K,to:B,c:CM,w:1,d:1},
+      {pt:[L,B],l:'L',ldy:16},{pt:[G,B],l:'N'},{pt:[H,B],l:'P'},{pt:[J,B],l:'Q',la:'end'},{pt:[K,B],l:'S'},
+      {pt:[G,D],l:'T'},{pt:[H,E],l:'W',ldy:16},{pt:[J,D],l:'V',ldy:16}]});
+}
+
+const F={
+ budget:chart({W:320,H:200,x:[0,10],y:[0,8],xl:'množství statku 1',yl:'množství statku 2',xt:[[6,'M/p₁']],yt:[[5,'M/p₂']],items:[{pts:[[0,5],[6,0]],w:3,c:C1,l:'rozpočtová přímka',lp:[3,2.8],la:'start'}]}),
+ isocost:chart({W:320,H:200,x:[0,10],y:[0,8],xl:'x₁ – vstup 1',yl:'x₂ – vstup 2',xt:[[6,'C/w₁']],yt:[[5,'C/w₂']],items:[{pts:[[0,5],[6,0]],w:3,c:C1,l:'izokosta: w₁x₁+w₂x₂=C',lp:[3,2.8],la:'start'}]}),
+ lorenz:chart({W:300,H:260,x:[0,100],y:[0,100],xl:'% lidí',yl:'% důchodů',xt:[50,100],yt:[50,100],items:[{pts:[[0,0],[100,100]],c:CM,l:'diagonála = absolutní rovnost',lp:[8,92],la:'start',w:1.5},{f:x=>100*(x/100)**2.4,c:C1,l:'Lorenzova křivka',lx:70,la:'start',ldy:14}]}),
+ prodset:chart({W:340,H:220,x:[0,10],y:[0,7],xl:'x',yl:'y',xt:[],yt:[[5,'b']],items:[{poly:[[0,0],[4,5],[9,5],[9,0]]},{pts:[[0,0],[4,5],[9,5]],c:C1,w:2.5,l:'y = f(x)',lp:[9,5]},{h:5,to:4,c:CM,w:1,d:1},{pt:[0,0],l:'E₁',ldy:28},{pt:[4,5],l:'E₂',la:'middle'},{t:'Y',at:[5.5,2.4]}]}),
+ ppf4:'<div class="figs">'+[
+   mini('I',[{f:x=>1-Math.exp(-5*x)*0.85-.1,from:0,to:1,c:C1}]),
+   mini('II',[{f:x=>3.4*x*(1-x),from:0,to:1,c:C1}]),
+   mini('III',[{f:x=>x<.4?.85-.35*(x/.4)**2:.5*Math.exp(-6*(x-.4))*(1)+(.0),from:0,to:.95,c:C1}]),
+   mini('IV',[{f:x=>.8*(1-x*x*1.15),from:0,to:.93,c:C1}])].join('')+'</div>',
+ pf4:'<div class="figs">'+[
+   mini('I',[{f:x=>.8*(1-Math.exp(-6*x)),c:C1}]),
+   mini('II',[{f:x=>3.4*x*(1-x),from:0,to:1,c:C1}]),
+   mini('III',[{f:x=>.8/(1+Math.exp(-11*(x-.45)))-.8/(1+Math.exp(4.95)),c:C1}]),
+   mini('IV',[{f:x=>.8*(1-x*x*1.15),from:0,to:.93,c:C1}])].join('')+'</div>',
+ scurve:chart({W:300,H:200,x:[0,10],y:[0,10],xl:'x',yl:'y',items:[{f:x=>8/(1+Math.exp(-1.2*(x-5)))-8/(1+Math.exp(6)),c:C1}]}),
+ dem5:'<div class="figs">'+[
+   mini('a)',[{pts:[[.1,.95],[.1,.25],[.9,.25]],c:C1,l:'D(p)'}],{xl:'Q',yl:'p'}),
+   mini('b)',[{v:.55,from:0,to:.95,c:C1,l:'D(p)'}],{xl:'Q',yl:'p'}),
+   mini('c)',[{h:.4,from:0,to:.95,c:C1,l:'D(p)',lx:.95}],{xl:'Q',yl:'p'}),
+   mini('d)',[{pts:[[0,.95],[0,.4],[.95,.4]],c:C1,w:3,l:'D(p)'}],{xl:'Q',yl:'p'}),
+   mini('e)',[{pts:[[.02,.95],[.8,0]],c:C1,l:'D(p)',lp:[.6,.3],la:'start'}],{xl:'Q',yl:'p'})].join('')+'</div>',
+ leon5:'<div class="figs">'+[
+   mini('a)',[.35,.55,.75,.95].map(k=>({pts:[[0,k],[k,0]],c:C1,w:1.5})),{xl:'x₁',yl:'x₂'}),
+   mini('b)',[.2,.4,.6,.8].map(k=>({v:k,c:C1,w:1.5})),{xl:'x₁',yl:'x₂'}),
+   mini('c)',[.2,.4,.6,.8].map(k=>({h:k,c:C1,w:1.5})),{xl:'x₁',yl:'x₂'}),
+   mini('d)',[.04,.09,.16].map(k=>({f:x=>k/x,from:k/0.95,to:1,c:C1,w:1.5})),{xl:'x₁',yl:'x₂'}),
+   mini('e)',[{pts:[[0,0],[.9,.9]],c:CM,w:1,d:1}].concat([.2,.35,.5].map(k=>({pts:[[k,.95],[k,k],[.95,k]],c:C1,w:1.5}))),{xl:'x₁',yl:'x₂'})].join('')+'</div>',
+ corner:chart({W:340,H:240,x:[0,10],y:[0,10],xl:'x₁',yl:'x₂',items:[
+   ...[4,6,8,10,12].map(k=>({pts:[[0,k*.75],[k,0]],c:CM,w:1,d:'3 3'})),{pts:[[0,8.5],[4,0]],c:C1,w:2.5},{t:'izokosty (tečkovaně)',at:[5.2,5.4]},{t:'izokvanta',at:[2.3,5.6]},{pt:[4,0],l:'E',ldy:-6},{t:'O',at:[-.4,-.7]}]}),
+ b8040:chart({W:320,H:200,x:[0,90],y:[0,50],xl:'x',yl:'y',xt:[80],yt:[40],items:[{pts:[[0,40],[80,0]],c:C1,w:2.5}]}),
+ s11:s11(),
+ s9c:chart({W:420,H:280,x:[0,7.5],y:[0,220],xl:'výstup (t pšenice)',yl:'Kč',xt:[1,2,3,4,5,6,7],yt:[50,100,150,200],items:[
+   {pts:[[1,210],[2,117.5],[3,85],[4,71.25],[5,67],[6,67.5],[7,495/7]],c:C1,l:'AC',lp:[7,72],la:'start'},
+   {pts:[[1,30],[2,25],[3,20],[4,30],[5,50],[6,70],[7,90]],c:C2,l:'MC',lp:[7,90]},
+   ...[[1,210],[2,117.5],[3,85],[4,71.25],[5,67],[6,67.5],[7,495/7]].map(p=>({pt:p,c:C1,r:3})),
+   ...[[1,30],[2,25],[3,20],[4,30],[5,50],[6,70],[7,90]].map(p=>({pt:p,c:C2,r:3}))]}),
+ s10p:chart({W:420,H:280,x:[0,9],y:[0,18],xl:'L',yl:'MP, AP',xt:[3,4.5,6,9],yt:[7,13,16],items:[
+   {f:L=>7+6*L-L*L,c:C2,l:'MP = 7+6L−L²',lx:8,la:'end'},{f:L=>7+3*L-L*L/3,c:C1,l:'AP = 7+3L−L²/3',lx:8.6,la:'end',ldy:-8},
+   {v:3,to:16,c:CM,w:1,d:1},{v:4.5,to:13.75,c:CM,w:1,d:1},{pt:[3,16],l:'max MP (L=3)',la:'middle'},{pt:[4.5,13.75],l:'max AP = MP (L=4,5)',ldy:18}]}),
+ s10c:chart({W:420,H:280,x:[0,5],y:[0,40],xl:'Q',yl:'Kč',xt:[1,2,3,4,5],yt:[6,12,18,30],items:[
+   {f:Q=>30-24*Q+6*Q*Q,c:C2,l:'MC',lx:4.2,la:'end'},{f:Q=>30-12*Q+2*Q*Q,c:C1,l:'AVC',lx:4.9,la:'end'},
+   {pt:[2,6],l:'min MC (Q=2)',ldy:16},{pt:[3,12],l:'MC=AVC, min AVC (Q=3)',ldy:-8}]}),
+ pilny:chart({W:460,H:330,x:[0,16],y:[0,1900],xl:'R – volný čas (h/den)',yl:'C – spotřeba (Kč/den)',xt:[0,4,7,8.25,12,16].map(v=>[v,v===8.25?'8¼':v]),yt:[200,731,1100,1800],items:[
+   {h:200,from:0,to:16,c:C1,l:'w = 0',lx:16},
+   {pts:[[0,1800],[16,200]],c:C2,l:'w = 100',lp:[1.3,1700],la:'start'},
+   {pts:[[0,1350],[16,150]],c:C3,l:'w = 100, daň 25 %',lp:[0.4,1220],la:'start',ldy:10},
+   {f:R=>200+10*(12-R)**2,from:7.2,to:16,c:CM,w:1.3,d:1},
+   {f:R=>850+10*(12-R)**2,from:2.3,to:15,c:CM,w:1.3,d:1},
+   {f:R=>590.625+10*(12-R)**2,from:2,to:15.5,c:CM,w:1.3,d:1},
+   {pt:[12,200],l:'b) R=12, C=200',ldy:18},{pt:[7,1100],l:'e) R=7, C=1100'},{pt:[8.25,731.25],l:'h) R=8¼, C=731,25',ldy:18}]}),
+ hw2d:chart({W:360,H:260,x:[0,12],y:[0,6],xl:'x₁',yl:'x₂',xt:[5,10],yt:[2.5,4,5],items:[
+   {poly:[[0,0],[0,4],[2,4],[10,0]]},{pts:[[0,5],[10,0]],c:C1,l:'x₁+2x₂=10',lp:[6.5,1.8],la:'start'},{h:4,c:C2,l:'x₂=4',lx:12},
+   {f:x=>12.5/x,from:2.2,to:12,c:C3,l:'x₁x₂ = 12,5',lx:11.8,ldy:-8},{pt:[5,2.5],l:'optimum (5; 2,5)'}]}),
+ varB4:chart({W:420,H:300,x:[0,190],y:[0,190],xl:'x₁',yl:'x₂',xt:[50,120,125,175],yt:[125,175],items:[
+   {pts:[[0,125],[50,0]],c:C1,l:'výchozí: 5x₁+2x₂=250',lp:[52,8],la:'start'},
+   {pts:[[0,125],[125,0]],c:C2,d:1,l:'a) p₁=2',lp:[80,50],la:'start'},
+   {pts:[[0,175],[175,0]],c:C3,l:'b) M=350',lp:[130,50],la:'start'},
+   {pts:[[0,175],[120,55],[120,0]],c:C4,w:3.5,d:'2 3',l:'c) příděl x₁ ≤ 120',lp:[122,64],la:'start'}]}),
+ rp:(()=>{const P={A:[1,4,20,5],B:[6,18,35,5],C:[3,3,15,10],D:[10,5,5,35],E:[8,2,5,20]};const it=[];const cols={A:C1,B:C2,C:C3,D:C4,E:CM};
+   for(const k in P){const [p1,p2,x1,x2]=P[k],M=p1*x1+p2*x2;it.push({pts:[[0,M/p2],[M/p1,0]],c:cols[k],w:1.6});it.push({pt:[x1,x2],l:k,c:cols[k]})}
+   return chart({W:400,H:380,x:[0,52],y:[0,50],xl:'x₁',yl:'x₂',xt:[10,20,30,40,50],yt:[10,20,30,40,50],items:it})})(),
+};
+
+/* ---------- data ---------- */
+const S=[];
+function sec(id,title,desc){S.push({id,title,desc,items:[]})}
+function q(o){S[S.length-1].items.push(o)}
+const T='mikro2/test_riesenia.pdf – oficiální řešení (podtrženo)';
+const P='Test P – sken (scan0001–0007); kroužky jsou odpovědi studenta, správnost ověřena';
+const EQ='eko_otazky (4).doc';
+
+sec('test','Test z Ekonomie (mikro) – s oficiálním řešením','35 otázek z cvičného testu; správná odpověď je převzatá z PDF s řešením.');
+q({q:'V případě, že se při výrobě projevuje zákon klesajících výnosů, znamená to, že pokud chce podnik zvýšit výstup o jednu dodatečnou jednotku, musí',o:['s každou dodatečnou jednotkou výstupu přidávat stále menší a menší množství variabilního vstupu','náklady na dodatečnou jednotku variabilního vstupu stále růst','s každou dodatečnou jednotkou výstupu přidávat stále větší a větší množství variabilního vstupu','s každou dodatečnou jednotkou výstupu přidávat stále větší množství všech vstupů','nic z výše uvedeného nemusí nutně platit'],a:[2],e:'Klesá mezní produkt variabilního vstupu ⇒ na každou další jednotku výstupu je potřeba víc vstupu.',src:T});
+q({q:'Ekonomický problém CO vyrábět',o:['řeší každá firma maximalizující zisk, ale netýká se to společnosti jako celku','lze převést na problém výběru optimálního bodu na křivce produkčních možností','vzniká za situace, kdy jsou disponibilní zdroje velmi malé, a tudíž musí být využity k výrobě nejnutnějších statků','se objevuje pouze v případě, že každý vstup je natolik specializován, že může být použit k výrobě pouze jednoho druhu statků'],a:[1],src:T});
+q({q:'Všechny vstupy ve výrobním procesu byly zvýšeny o 100 % a v důsledku toho vzrostl výstup o 80 %. Znamená to tedy, že',o:['působí v tomto případě zákon klesajících výnosů','v tomto případě neplatí zákon klesajících výnosů','se zde projevují klesající výnosy z rozsahu','nebyly použité vstupy efektivně využity'],a:[2],e:'Zvětšení <b>všech</b> vstupů = otázka výnosů z rozsahu; výstup roste pomaleji než vstupy ⇒ klesající výnosy z rozsahu.',src:T});
+q({q:'Náklady příležitosti daného statku lze určit',o:['podle sklonu křivky produkčních možností (PPF)','podle vzdálenosti PPF od počátku souřadnic','podle sklonu přímky vedoucí od počátku souřadnic k danému bodu na PPF','podle rychlosti s jakou se PPF posunuje směrem od počátku souřadnic'],a:[0],src:T});
+q({q:'Tenisové rakety a míčky jsou',o:['substituty','komplementy','inferiorní statky','nezávislé statky'],a:[1],src:T});
+q({q:'Jestliže na dokonale konkurenčním trhu si při ceně 5 kupující přejí nakupovat 4 000 jednotek týdně a prodávající chtějí prodávat 5 000 jednotek týdně, pak',o:['cena postupně klesne pod 5 a prodávající budou nabízet méně než 5 000 jednotek týdně','cena postupně vzroste nad 5 a prodávající budou chtít nabízet více než 5 000 jednotek týdně','cena postupně klesne pod 5 a kupující budou chtít kupovat méně než 4 000 jednotek týdně','tento trh nefunguje dobře, protože na dokonale konkurenčním trhu by k této situaci nemohlo dojít'],a:[0],e:'Převis nabídky (5 000 > 4 000) ⇒ cena klesá, nabízené množství klesá (pohyb po S), poptávané roste.',src:T});
+q({q:'Spotřebitel má k dispozici omezené množství peněz, které chce v jistém cenovém intervalu utratit beze zbytku za určitý druh zboží. Jeho poptávka po tomto zboží bude v daném cenovém intervalu',o:['dokonale elastická','dokonale neelastická','velmi neelastická, ale nikoliv dokonale neelastická','jednotkově elastická'],a:[3],note:'Oficiální řešení podtrhuje b), ale to je chyba: konstantní výdaj P·Q = konst. znamená <b>jednotkovou</b> elasticitu (d). U stejné otázky v eko_otazky.doc je i poznámka „měla by být odpověď D“.',src:T});
+q({q:'Jestliže 10%ní snížení cen přinese 5%ní zvýšení tržeb, znamená to, že poptávka je v tomto intervalu',o:['elastická vzhledem k ceně','jednotkově elastická vzhledem k ceně','neelastická vzhledem k ceně ale nikoliv dokonale','neelastická vzhledem k důchodu','o cenové elasticitě poptávky nemůžeme na základě těchto údajů nic říct'],a:[0],note:'Oficiální řešení podtrhuje c), ale to je v rozporu s teorií: když pokles ceny <b>zvýší</b> tržby, je poptávka <b>elastická</b> (|e|>1). Ověření: 0,9·Q₁ = 1,05·Q₀ ⇒ Q roste o 16,7 % při poklesu ceny o 10 % ⇒ |e| ≈ 1,67. Správně je a).',src:T});
+q({q:'V konkurenčním odvětví vláda uvalila daň 5 centů na každou prodanou jednotku zboží. V diagramu nabídky a poptávky se tato daň projeví',o:['posunem původní křivky nabídky doleva v rozsahu 5 centů, ale cena nevzroste (pokud není poptávka dokonale elastická)','posunem původní křivky nabídky nahoru v rozsahu menším než 5 centů a zároveň cena vzroste přesně o 5 centů (pokud není poptávka vysoce elastická)','posunem původní křivky nabídky nahoru v rozsahu 5 centů a zároveň cena vzroste vždy o méně než 5 centů (pokud není poptávka dokonale elastická)','posunem původní křivky poptávky nahoru v rozsahu 5 centů a zároveň cena vzroste přesně o 5 centů'],a:[2],note:'V řešení je u c) zvýrazněno slovo „poptávka“ – pravděpodobně má být „pokud není poptávka dokonale <b>ne</b>elastická“ (při dokonale neelastické poptávce cena vzroste o celých 5 centů).',src:T});
+q({q:'Růst nabídky nepovede k poklesu ceny v případě, že',o:['nabídka je dokonale neelastická','poptávka je dokonale elastická','okamžitě dojde k růstu poptávky','poptávka a nabídka jsou vysoce neelastické'],a:[1],src:T});
+q({q:'Inferiorní statek je takový statek,',o:['který spotřebitel kupuje pouze v případě, že je prodáván za velmi nízkou cenu','jehož se bude kupovat stále méně, pokud jeho cena bude klesat','jehož mezní užitek je nulový nebo záporný','jehož budou spotřebitelé kupovat stále méně, pokud jejich důchod poroste','žádná z výše uvedených definic není správná'],a:[3],src:T});
+q({q:'Spotřebitel je v optimu (v rovnovážné situaci)',o:['pokud vyšší úrovně uspokojení by mohl dosáhnout pouze v případě, že by vzrostl jeho důchod','v každé spotřební situaci, ve které se nachází','v případě, že si již nepřeje spotřebovávat větší množství jakékoliv z nyní spotřebovávaných komodit','v případě, že si již nepřeje mít větší množství jakékoliv komodity'],a:[0],src:T});
+q({q:'Máte týdně k dispozici 20 dolarů a můžete si za ně koupit komodity A a B (tabulka). Abyste dosáhli maximální úrovně užitku, měli byste',fig:'<div class="tw"><table><tr><th></th><th>Cena</th><th>Nakoupené množství</th><th>Celkový užitek</th><th>Mezní užitek</th></tr><tr><th>A</th><td>70 centů</td><td>20</td><td>500</td><td>30</td></tr><tr><th>B</th><td>50 centů</td><td>12</td><td>1000</td><td>20</td></tr></table></div>',o:['nakupovat méně A a více B','nakupovat stejné množství A a méně B','nakupovat více A a méně B','nakupovat více A a stejné množství B','zůstat v současné spotřební situaci, protože váš užitek je zde maximální'],a:[2],e:'MU_A/P_A = 30/0,7 ≈ 42,9 > MU_B/P_B = 20/0,5 = 40 ⇒ přesouvat peníze z B do A (při klesajícím MU se poměry vyrovnají). Utraceno je 20·0,7 + 12·0,5 = 20 $.',src:T});
+q({q:'Jestliže je mezní užitek komodity roven 0, pak',o:['celkový užitek ze spotřeby tohoto statku dosahuje maxima','tato komodita nepřináší spotřebiteli žádný užitek, tj. spotřebitelé ji nechtějí spotřebovávat','se spotřebitel nachází v optimu s ohledem na spotřebu této komodity','se celkový užitek rovná rovněž 0'],a:[0],e:'Za předpokladu klesajícího mezního užitku.',src:T});
+q({q:'Umístění a tvar rozpočtové přímky kteréhokoliv spotřebitele je dán',o:['jeho preferencemi a velikostí jeho důchodu','výhradně cenou nakupovaných statků','jeho preferencemi, velikostí jeho důchodu a cenami nakupovaných statků','cenou nakupovaných statků a velikostí jeho důchodu','pouze jeho preferencemi'],a:[3],e:'Průsečíky s osami jsou M/p₁ a M/p₂ (graf z řešení):',fig2:'budget',src:T});
+q({q:'Které tvrzení se týká <b>akcií</b> (ne obligací)? (Původní úloha: určete u každého tvrzení O / A / obojí.)',o:['důchod generovaný tímto cenným papírem se nazývá úrok','roční výplata představuje pro firmu povinný závazek v pevně stanoveném objemu','majitel cenného papíru získává podíl na vlastnictví podniku','ve stanovený termín vykoupí podnik za předem stanovenou cenu cenný papír zpět'],a:[2],e:'Řešení: úrok (O), dividenda (A), podíl na vlastnictví (A), povinný pevný závazek (O), zpětný výkup (O), důchod podléhá dani z příjmu (O i A).',src:T});
+q({q:'Který z následujících zdrojů financování investic patří mezi vnitřní (vlastní) zdroje financování podniku:',o:['prodej akcií','bankovní úvěry','odpisy','prodej obligací','žádný z výše uvedených'],a:[2],e:'Odpisy snižují daňový základ, ale nepředstavují peněžní výdaj ⇒ vlastní zdroj. Dalším je zisk.',src:T});
+q({q:'V rozvaze podniku musí platit, že',o:['čisté jmění = aktiva + pasíva','aktiva = čisté jmění – pasíva','aktiva = pasíva – čisté jmění','aktiva = pasíva + čisté jmění','zisk = tržby – odpisy'],a:[3],src:T});
+q({q:'Které z následujících položek najdeme ve výsledovce podniku',o:['odpisy','zisk před zdaněním','zisk po zdanění','vše výše uvedené','žádnou položku z výše uvedených'],a:[3],src:T});
+q({q:'Mezní náklady podniku představují',o:['nárůst v nákladech oproti normální úrovni nákladů v některých mimořádných situacích (přesčasy apod.)','náklady firmy, když je její výstup roven nule','nárůst celkových nákladů v důsledku zvýšení výstupu o jednotku','množství vstupů nutné ke zvýšení výstupu o jednotku','nárůst celkových nákladů v důsledku zvýšení výstupu o jednu či více jednotek'],a:[2],src:T});
+q({q:'Jestliže jsou v určitém intervalu úrovně výstupu mezní náklady vyšší než průměrné náklady (AC), musí v tomto intervalu se zvyšováním produkce',o:['AC růst','AC klesat','AC růst nebo klesat','AC zůstat konstantní'],a:[0],src:T});
+q({q:'Když podnik vyrábí 400 jednotek výstupu týdně, jsou jeho mezní náklady 2 Kč. Když zvýší výstup na 500 jednotek, jeho mezní náklady budou 2,50 Kč. Bude-li se produkce zvyšovat ze 400 na 500 jednotek, budou v tomto intervalu průměrné náklady',o:['muset růst','muset klesat','muset zůstat konstantní','buď růst, nebo klesat a nebo obojí, ale nebudou moci v celém intervalu zůstati konstantní'],a:[3],src:T});
+q({q:'Podnik vyrábí v podmínkách dokonalé konkurence. Cena je 10. Když firma vyráběla 2000 jednotek výstupu denně, byly její celkové náklady 19 000. Nyní zvýšila výstup na 2001 jednotek a její celkové náklady jsou 19 010. Podnik',o:['dosáhne maximálního zisku, když ještě zvýší výrobu','dosáhne maximálního zisku, pokud objem výstupu sníží','bude minimalizovat svoji ztrátu, pokud přestane vyrábět','maximalizuje při této úrovni výstupu svůj zisk'],a:[3],e:'MC = 19 010 − 19 000 = 10 = P.',src:T});
+q({q:'V dokonalé konkurenci bod vyrovnání odpovídá výrobní situaci, kde',o:['mezní náklady = průměrné náklady','průměrné variabilní náklady = průměrné fixní náklady','mezní náklady = průměrné variabilní náklady','průměrné náklady = průměrné variabilní náklady','mezní náklady = průměrné fixní náklady'],a:[0],src:T});
+q({q:'V dokonalé konkurenci bod ukončení činnosti odpovídá výrobní situaci, kde',o:['mezní náklady = průměrné náklady','průměrné variabilní náklady = průměrné fixní náklady','mezní náklady = průměrné variabilní náklady','průměrné náklady = průměrné variabilní náklady','mezní náklady = průměrné fixní náklady'],a:[2],src:T});
+q({q:'Ke vzniku monopolu dojde pravděpodobně v případě, že',o:['průměrné náklady klesají při nízké úrovni výstupu','průměrné náklady klesají až do bodu, kdy jsou rovny mezním nákladům','průměrné náklady klesají při takových úrovních výstupu, které by mohly být poptávány na existujícím trhu','nic z výše uvedeného'],a:[3],note:'Oficiální řešení: d) („k vzniku monopolu dojde, když existují významné úspory z výroby ve velkém rozsahu“). Formulace c) ale přesně popisuje přirozený monopol – je to sporná otázka.',src:T});
+q({q:'Poptávka po zboží vyráběném monopolem je',o:['totožná s celkovou tržní poptávkou po tomto statku','nalevo od tržní poptávkové křivky po tomto statku','dokonale elastická','elastičtější než celková tržní poptávka'],a:[0],src:T});
+q({q:'Jestliže monopolista vyrábí více, než by odpovídalo úrovni produkce odpovídající maximálnímu zisku, pak',o:['bude jeho mezní příjem vyšší než cena','budou jeho mezní náklady vyšší než cena','budou jeho mezní náklady vyšší než jeho mezní příjem','bude jeho mezní příjem vyšší než průměrné náklady'],a:[2],src:T});
+q({q:'V případě monopolistické konkurence',o:['je na trhu jen několik málo prodejců','není možné, aby na trh vstoupily nové firmy','každá firma prodává diferencovaný produkt','vše výše uvedené platí','nic z výše uvedeného není pravda'],a:[2],src:T});
+q({q:'Jestliže všechny firmy na trhu prodávají za stejnou cenu,',o:['musí na trhu existovat dominantní firma','musí na trhu existovat koluzivní dohody','musí být tento trh dokonale konkurenční','musí se jednat o případ oligopolu','nic z výše uvedeného'],a:[2],note:'Takto podtrženo v oficiálním řešení. Logicky „musí“ neplatí nic (stejnou cenu může mít i kartel nebo oligopol), takže e) je obhajitelná.',src:T});
+q({q:'Ve společnosti, kde jsou důchody rozděleny absolutně rovnoměrně, bude Lorenzova křivka',fig2:'lorenz',o:['velmi vychýlena od diagonály','umístěna velmi blízko diagonále','splývat s pravou a dolní osou','splývat s diagonálou','nic z výše uvedeného'],a:[3],e:'Lorenzova křivka: na jedné ose kumulativní % lidí (od nejnižších příjmů), na druhé kumulativní % příjmů. Čím větší nerovnost, tím níž pod diagonálou. Gini = podíl plochy mezi křivkou a diagonálou na celé ploše pod diagonálou (0 = rovnost, 1 = absolutní nerovnost).',src:T});
+q({q:'V případě, že firma využívá všechny výrobní vstupy v takovém množství, že poměr mezního produktu k ceně vstupu je pro všechny vstupy stejný, pak to znamená, že podnik vyrábí takové množství výstupu,',o:['aby se příjem z mezního produktu každého vstupu rovnal ceně vstupu','které odpovídá maximálnímu zisku a je vyrobeno s minimálními náklady','které může, ale nemusí odpovídat maximálnímu zisku, ale je vyrobeno s minimálními náklady','které může, ale nemusí odpovídat maximálnímu zisku a může, ale nemusí být vyrobeno s minimálními náklady'],a:[2],e:'MP₁/w₁ = MP₂/w₂ je podmínka minimalizace nákladů pro daný výstup; maximum zisku navíc vyžaduje optimální výstup.',src:T});
+q({q:'Sklon izokosty je dán',fig2:'isocost',o:['poměrem ceny výrobního faktoru na vertikální ose k ceně faktoru na horizontální ose','poměrem ceny výrobního faktoru na horizontální ose k ceně faktoru na vertikální ose','celkovými náklady na výrobu daného množství výstupu','mezní produktivitou jednoho z výrobních faktorů'],a:[1],e:'w₁x₁ + w₂x₂ = C ⇒ x₂ = C/w₂ − (w₁/w₂)·x₁; sklon je w₁/w₂.',src:T});
+q({q:'Ramseyho daně',o:['jsou tím vyšší čím je poptávka neelastičtější','jsou považovány za nespravedlivé, jelikož poptávka po nejnutnějších statcích je zpravidla neelastická','jsou nízké v případě vysoce elastické nabídky','jsou navrženy tak, aby maximalizovaly daňové příjmy a minimalizovaly ztrátu spotřebitelského přebytku','vše z výše uvedeného platí'],a:[4],e:'Viz Samuelson (1995), s. 668–669.',src:T});
+q({q:'Na trhu práce se bude monopolista snažit dosáhnout zvýšení mezd, zatímco monopsonista bude usilovat o jejich snížení.',o:['Toto tvrzení je pravdivé.','Toto tvrzení je nepravdivé.','Nemáme dostatek informací, abychom mohli posoudit pravdivost tohoto tvrzení.'],a:[0],e:'Pro monopolistu (jediný prodávající práce) je mzda cena produktu, pro monopsonistu (jediný kupující) vstupuje mzda do nákladů.',src:T});
+
+sec('testp','Test P – úvod, mikroekonomie (sken)','40 otázek z naskenovaného testu. Správné odpovědi jsem ověřil; kde se liší od kroužku studenta, je to napsáno.');
+q({q:'Předpokládejme, že sklon izokvant zisku není shodný se sklonem úsečky E₁E₂ na obrázku (y je objem výstupu, x objem vstupu, f(x) produkční funkce). Pak o optimální výrobní situaci (y,x) výrobce maximalizujícího zisk na výrobní množině Y platí:',fig:'prodset',o:['může jí být libovolná výrobní situace na úsečce E₁E₂','je to v každém případě bod E₂','je to v každém případě jeden z bodů E₁, E₂','je to bod (x,b) pro maximálně možné x','optimální výrobní situace nemusí existovat'],a:[2],e:'Izokvanty zisku jsou přímky se sklonem w/p. Je-li strmější než E₁E₂ ⇒ optimum E₁ (nevyrábět), je-li plošší ⇒ E₂. Za E₂ už výstup neroste, jen rostou náklady.',src:P});
+q({q:'Které z následujících obrázků funkcí <b>mohou</b> být grafem křivky produkčních možností PPF?',fig:'ppf4',o:['pouze obrázek I, ostatní ne','pouze obrázek III, ostatní ne','pouze obrázek IV, ostatní ne','obrázky II, III a IV, obrázek I ne','obrázky III a IV, ostatní ne'],a:[4],note:'Student zakroužkoval d). PPF ale nemůže mít rostoucí část (víc obou statků zároveň by znamenalo, že bod vlevo nebyl efektivní), takže II ne. III i IV jsou klesající ⇒ e).',src:P});
+q({q:'Zavedení minimální mzdy teoreticky sníží v tržním prostředí zaměstnanost',o:['vždy','jen pokud je stanovená minimální mzda nad průměrnou mzdou','jen pokud je stanovená minimální mzda vyšší než je hodnota mezního produktu (vyjádřená v peněžních jednotkách) u zaměstnanců s nejnižší mzdou','jen pokud je stanovené minimum pod toho času nejnižší vyplácenou mzdou','jen pokud jde nahradit práci výkonnějším strojním zařízením'],a:[2],src:P});
+q({q:'Zavedení dodatečné spotřební daně pocítí jako újmu',o:['vždy ve větší míře výrobce než spotřebitel','vždy ve větší míře spotřebitel než výrobce','ve stejné míře výrobce i spotřebitel','někdy více výrobce, někdy spotřebitel','více tuzemští výrobci než dovozci'],a:[3],e:'Dopad daně závisí na poměru elasticit nabídky a poptávky.',src:P});
+q({q:'Má-li poptávková křivka jednotkovou elasticitu, pak nutně:',o:['při změně ceny o (malou) jednotku se úhrnný příjem výrobců nezmění','při zvýšení ceny o (malou) jednotku se úhrnný příjem výrobců zvýší rovněž o jednotku','při zvýšení ceny o 1 % se úhrnný příjem výrobců zvýší rovněž o 1 %','změna ceny o 1 % vyvolá změnu poptávky o částku rovnající se množství v průsečíku nabídky a poptávky','nic z uvedeného'],a:[0],src:P});
+q({q:'Důchodová elasticita poptávky:',o:['je vždy nezáporná','je vždy nižší než cenová elasticita','vyjadřuje skutečnost, že s růstem ceny jedné komodity lidé přecházejí k jiné, levnější komoditě','nikdy se nemůže změnit, nezmění-li se reálný důchod obyvatel','je vyšší u luxusnějších komodit'],a:[4],e:'a) neplatí pro inferiorní statky.',src:P});
+q({q:'Cenová elasticita poptávky po cigaretách je 0,4. Vzroste-li cena cigaret z 20,0 Kč na 20,2 Kč, poklesne prodávané množství:',o:['o 1 %','o 0,4 %','o 4 %','o 100,4 %','z uvedených údajů nelze určit'],a:[1],e:'Cena +1 % ⇒ množství −0,4·1 % = −0,4 %.',src:P});
+q({q:'A a B jsou komplementární statky a cena statku B prudce vzroste. Co se stane se statkem A?',o:['poptávka po statku A vzroste','cena statku A klesne','cena statku A poroste','nabídka statku A poroste','nic z uvedeného'],a:[1],e:'Dražší B ⇒ kupuje se méně B ⇒ klesne poptávka po komplementu A ⇒ cena A klesne.',src:P});
+q({q:'Spotřebitel je v rovnováze, pokud',o:['cena všech komodit je rovna jejich meznímu užitku','podíl mezního užitku a ceny je pro všechny spotřebovávané komodity stejný','mezní užitek je pro všechny komodity shodný','při zvýšení důchodu celou navýšenou částku uspoří','nic z uvedeného'],a:[1],src:P});
+q({q:'Indiferenční křivky užitku daného subjektu se',o:['mohou protnout, pouze jde-li o Giffenův statek','mohou protnout i pro luxusní statek','nemohou protnout s rozpočtovou přímkou','nikdy nemohou protínat','nic z uvedeného'],a:[3],src:P});
+q({q:'Rozpočtová přímka protíná osy x, y v bodech (80,0) a (0,40). Cena komodity na ose x je pₓ = 8. Určete důchod Y spotřebitele a cenu p_y druhé komodity.',fig:'b8040',o:['Y=640, p_y=16','Y=640, p_y=8','Y=120, p_y=16','Y=120, p_y=4','Y=120, p_y=8'],a:[0],e:'Y = 80·8 = 640; p_y = 640/40 = 16.',src:P});
+q({q:'Kardinální a ordinální teorie spotřebitelského užitku se liší:',o:['předpokladem o maximalizaci užitku, který obsahuje pouze kardinální teorie','rozdílnou sítí izokvant užitku','tím, že v ordinální teorii (na rozdíl od kardinální) není stanoveno, o kolik resp. kolikrát se liší užitek ze dvou kombinací výrobků','rozdílným zadáním rozpočtové množiny','vším uvedeným v bodech a) – d)'],a:[2],src:P});
+q({q:'Engelova křivka',o:['vyjadřuje závislost poptávky po statku na důchodu','vyjadřuje míru nerovnosti v příjmech','spojuje situace, které přicházejí v úvahu pro rovnováhu mezi dvěma spotřebiteli','popisuje situace, kdy poptávka po dané komoditě klesá při poklesu její ceny','je nelineární hranicí rozpočtové množiny pro případ měnících se cen komodit'],a:[0],src:P});
+q({q:'Mezní užitek ze spotřeby dané komodity je:',o:['situace, kdy spotřeba další jednotky nepřináší spotřebiteli zvýšení užitku','převis užitku spotřebitele nad standard, daný trhem','zvýšení spotřeby komodity v důsledku jednoprocentního nárůstu důchodu','zvýšení užitku spotřebitele při zvýšení spotřeby komodity o (malou) jednotku','nic z uvedeného'],a:[3],src:P});
+q({q:'V optimu spotřebitele (v modelu se dvěma komoditami):',o:['je sklon izokvanty užitku totožný se sklonem rozpočtové přímky','je sklon izokvanty užitku dán podílem důchodu a ceny','je možné zvýšit užitek bez zvýšení důchodu substitucí','je sklon rozpočtové přímky dán disponibilním důchodem','neplatí nic z uvedeného'],a:[0],src:P});
+q({q:'Které z následujících tvrzení a) – d) <b>není</b> správné:',o:['dividendy mají být vypláceny až po zaplacení úroků vlastníkům obligací','ačkoliv korporace zaplatila daň z příjmu, musí příjemce dividend zaplatit další daň','tržní hodnota akcií nesmí klesnout pod vlastní jmění firmy, neboť by se jednalo o záporný goodwill a firma by musela bankrotovat','akcie akciové společnosti nemusí být veřejně obchodovatelné','vše výše uvedené je správné'],a:[2],src:P});
+q({q:'Která z následujících podmínek <b>nepatří</b> mezi nutné podmínky pro dokonale konkurenční trh?',o:['nemožnost záměrného ovlivnění ceny kterýmkoli z výrobců','homogenní produkt','neexistence kartelových dohod','svislá křivka poptávky po produktech každého výrobce','neexistence bariér vstupu do odvětví'],a:[3],e:'V DK čelí výrobce <b>vodorovné</b> poptávkové křivce, ne svislé.',src:P});
+q({q:'Mezní produkt dělníka je v tabulce, cena produktu je 200 Kč za jednotku, mzda dělníka je 800 Kč. Kolik dělníků firma maximalizující zisk najme?',fig:'<div class="tw"><table><tr><th>počet dělníků</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr><tr><th>mezní produkt</th><td>3</td><td>3</td><td>8</td><td>6</td><td>4</td><td>2</td></tr></table></div>',o:['2 dělníky','4 dělníky','5 dělníků','3 dělníky','6 dělníků'],a:[1,2],e:'Hodnota MP = 200·MP: 600, 600, 1600, 1200, 800, 400. Zisk (tržby − mzdy): −200, −400, 400, 800, <b>800</b>, 400. Pátý dělník přinese přesně 800 = mzdě, takže 4 i 5 dávají stejný maximální zisk. Student zakroužkoval c) 5; uznávám obojí.',src:P});
+q({q:'Izokvanty zisku jsou',o:['vzájemně se neprotínající hyperboly','přímky rovnoběžné s grafem produkční funkce','rovnoběžky s kladnou směrnicí','rovnoběžky se zápornou směrnicí','křivky vzniklé posunem produkční funkce'],a:[2],e:'π = py − wx ⇒ y = π/p + (w/p)·x: rovnoběžné přímky se sklonem w/p > 0.',src:P});
+q({q:'Goodwill firmy je',o:['rozdíl mezi tržní hodnotou a účetní hodnotou firmy','úhrnnou hodnotou nakoupených patentů a licencí','rozdíl mezi hodnotou aktiv v zůstatkové hodnotě a hodnotou cizích pasiv','úhrn zisku po zdanění a odpisů pro dané období','úhrn diskontovaných předpokládaných zisků v budoucnosti'],a:[0],src:P});
+q({q:'V dokonalé konkurenci pro optimum výrobce platí:',o:['y = f(x), tj. výrobce je na horní hranici produkční množiny','výrobce je v konkávní části produkční funkce (v oblasti klesajících mezních výnosů z rozsahu) nebo nevyrábí vůbec','hodnota mezního produktu je v optimu pro každý vstup rovna jeho ceně','směrnice tečny k produkční funkci a směrnice izokvant zisku je v optimu shodná','všechna uvedená tvrzení jsou správná'],a:[4],src:P});
+q({q:'Pro mezní produkt platí:',o:['v podmínkách dokonalé konkurence vždy klesá při zvyšujícím se objemu daného vstupu','v podmínkách nedokonalé konkurence vždy roste při zvyšujícím se objemu daného vstupu','je v optimu shodný pro všechny vstupy','vždy existuje objem výroby, při jehož překročení mezní produkt každého vstupu při zvyšujícím se objemu vstupu klesá','všechna uvedená tvrzení jsou správná'],a:[3],src:P});
+q({q:'Klesá-li (při růstu objemu výroby) průměrný produkt, pak:',o:['mezní produkt je nižší než průměrný produkt','mezní produkt je vyšší než průměrný produkt','nelze jednoznačně určit, zda je mezní produkt vyšší nebo nižší než průměrný produkt','mezní a průměrný produkt jsou shodné nezávisle na tom, zda průměrný produkt roste nebo klesá','nic z uvedeného není pravda'],a:[0],e:'Průměr klesá, když je mezní hodnota pod průměrem (graf u Semináře 10).',src:P});
+q({q:'Pro firmu působící na dokonale konkurenčním trhu <b>pod bodem vyrovnání</b> platí:',o:['má průměrné náklady vyšší než mezní náklady','má průměrné náklady shodné s mezními náklady','má průměrné náklady nižší než mezní náklady','má někdy průměrné náklady nižší a někdy vyšší než mezní náklady','otázka nemá smysl, neboť pod bodem vyrovnání nelze definovat mezní a průměrné náklady'],a:[0],e:'Bod vyrovnání = minimum AC (MC = AC). Pod ním AC klesají, takže MC < AC.',src:P});
+q({q:'Předpokládejme konvexně-konkávní tvar produkční funkce (obr.). V bodě, kde jsou průměrné náklady minimální, jsou mezní náklady',fig:'scurve',o:['klesající','nulové','konstantní','rostoucí','záporné'],a:[3],e:'MC protíná AC zdola v jejich minimu ⇒ MC tam rostou.',src:P});
+q({q:'Které z následujících obrázků funkcí <b>nemohou</b> být grafem produkční funkce?',fig:'pf4',o:['pouze obrázek II','pouze obrázek IV','obrázky II a IV','obrázky II a III','pouze obrázek III'],a:[2],e:'Produkční funkce je neklesající (víc vstupu nemůže dát méně výstupu, nadbytečný vstup lze nevyužít). II a IV mají klesající část.',src:P});
+q({q:'Izokosta je',o:['spojnice výrobních situací se shodnou ziskovostí','rozpočtová množina výrobce v podmínkách dokonalé konkurence','konkávní část produkční funkce','spojnice stejně nákladných kombinací vstupů','tečna k produkční funkci v optimu'],a:[3],src:P});
+q({q:'Poptávkovou funkcí (poptávkou, které čelí firma) pro případ dokonalé konkurence je:',fig:'dem5',o:['a)','b)','c)','d)','e)'],a:[3],e:'Při ceně nad tržní cenou p₀ firma neprodá nic (svislý úsek na ose p), za p₀ prodá libovolné množství (vodorovná přímka). To je obrázek d).',src:P});
+q({q:'Pro bod vyrovnání v podmínkách dokonalé konkurence platí, že:',o:['vyrovnávají se průměrné a mezní náklady','je zde nulový zisk (ve smyslu nadstandardní zisk)','jsou zde minimální průměrné náklady','křivka průměrných nákladů se zde dotýká vodorovné přímky p = p₀, kde p₀ je tržní cena výstupu','vše výše uvedené platí'],a:[4],src:P});
+q({q:'Firma maximalizující zisk teoreticky okamžitě ukončí činnost:',o:['když je zisk záporný','když je křivka průměrných nákladů nad přímkou p = p₀','když je křivka průměrných variabilních nákladů nad přímkou p = p₀, kde p₀ je tržní cena výstupu','když mezní příjem nedosahuje mezních nákladů','když se dostane do oblasti klesajících výnosů z rozsahu'],a:[2],src:P});
+q({q:'Leontiefská produkční funkce y = min(c₁x₁, c₂x₂) má izokvanty ve tvaru:',fig:'leon5',o:['a)','b)','c)','d)','e)'],a:[4],e:'Pravoúhlé „L“ s vrcholy na paprsku c₁x₁ = c₂x₂ (dokonalé komplementy).',src:P});
+q({q:'Giniho koeficient souvisí s:',o:['relací mezi elasticitou nabídky a poptávky','ukončením činnosti firmy','mírou koncentrace v odvětví','nerovností v příjmech','mírou využití výrobních faktorů'],a:[3],src:P});
+q({q:'Lorenzova křivka ve tvaru úhlopříčky jednotkového čtverce popisuje situaci',o:['s naprosto rovnoměrným rozdělením důchodu nebo bohatství','s absolutně nerovnoměrným rozdělením důchodu nebo bohatství (vše vlastní jediný subjekt)','s rozdělením v průměru vyspělých zemí','s dlouhodobě stabilním rozdělením','kdy průměr nadprůměrných důchodů představuje přesně dvojnásobek průměru podprůměrných důchodů'],a:[0],src:P});
+q({q:'Cena výrobního faktoru je v tržní ekonomice teoreticky dána zejména:',o:['náklady na jeho pořízení','náklady na jeho obnovu','peněžní hodnotou jeho mezního produktu','velikostí odpisů','ničím z uvedeného'],a:[2],src:P});
+q({q:'Regulace nájemného vyvolává na trhu bytů',o:['krátkodobě převis poptávky nad nabídkou, dlouhodobě při příznivém makroekonomickém vývoji vyrovnání nabídky a poptávky na úrovni regulované ceny','převis poptávky nad nabídkou krátkodobě i dlouhodobě','převis nabídky nad poptávkou krátkodobě i dlouhodobě','krátkodobě převis nabídky nad poptávkou, dlouhodobě naopak','krátkodobě převis poptávky nad nabídkou, dlouhodobě naopak'],a:[1],e:'Strop pod rovnovážnou cenou ⇒ trvalý nedostatek; dlouhodobě je nabídka elastičtější, takže se převis spíš zvětšuje.',src:P});
+q({q:'Výrok „cena obilí není vysoká kvůli vyplácené rentě, naopak vysoká renta je vyplácena, protože cena obilí je vysoká“ prvně vyslovil:',o:['K. Marx','A. Smith','P. A. Samuelson','D. Ricardo','L. Walras'],a:[3],src:P});
+q({q:'Výrobce v podmínkách monopolistické konkurence',o:['v porovnání s dokonalou konkurencí vyrábí méně a stejně draho','má někdy vyšší nadstandardní zisk než oligopolista','má poptávkovou křivku ve tvaru přímky rovnoběžné s vodorovnou osou','musí překonávat bariéry vstupu do odvětví','nic z uvedeného'],a:[4],note:'Zakroužkováno e). a) neplatí (vyrábí méně a dráž), c) a d) jsou znaky DK / oligopolu. b) by šlo hájit pro krátké období, standardní odpověď je ale e).',src:P});
+q({q:'Který z uvedených paradoxů standardní mikroekonomická teorie firmy <b>vylučuje</b>?',o:['pokles nabídky práce při růstu mzdy','záporný mezní produkt','rostoucí výnosy z rozsahu','pokles poptávky po statku při snížení důchodů obyvatelstva','nic z uvedeného'],a:[4],e:'Všechno a)–d) je v teorii možné (zpět zakřivená nabídka práce, záporný MP, IRS, normální statek).',src:P});
+q({q:'Mezní příjem pro případ klesající poptávkové křivky',o:['je roven ceně p výstupní komodity','je vždy nižší než cena p výstupní komodity','je vždy vyšší než cena p výstupní komodity','je někdy vyšší, jindy nižší než cena p výstupní komodity','nelze porovnávat s cenou p, protože jde o veličiny v odlišných jednotkách'],a:[1],e:'MR = p + q·dp/dq < p, protože dp/dq < 0 (pro q > 0).',src:P});
+q({q:'Bod E na obrázku představuje situaci s minimálními náklady:',fig:'corner',o:['pro výrobce s leontiefskou produkční funkcí','pro výrobce, jehož technologie vykazuje dokonalou substituovatelnost vstupů','pro výrobce s technologií vůbec neumožňující substituovat vstupy','pro spotřebitele s jednotkovou elasticitou substituce mezi oběma vstupy','pro spotřebitele s nulovou elasticitou substituce mezi oběma vstupy'],a:[1],e:'Izokvanta je přímka (dokonalé substituty) strmější než izokosty ⇒ rohové řešení, používá se jen vstup x₁.',src:P});
+
+sec('sem','Semináře 9–11 (sken)','Otázky ze seminárních listů. U Semináře 9 je zachované i ručně psané řešení „Úloha 9.12.2005“.');
+q({q:'Produkční funkce říká firmě:',o:['kolik ji bude stát výroba různého množství výstupu','hodnotu výstupu, při kterém je maximální zisk','kolik je schopna vyrobit při různém množství použitého vstupu','hodnotu výstupu, při které jsou minimální náklady','nic z výše uvedeného'],a:[2],src:'Seminář 9, ot. 1'});
+q({q:'Která z odpovědí na předchozí otázku popisuje <b>nákladovou</b> funkci firmy?',o:['kolik ji bude stát výroba různého množství výstupu','hodnotu výstupu, při kterém je maximální zisk','kolik je schopna vyrobit při různém množství použitého vstupu','hodnotu výstupu, při které jsou minimální náklady','nic z výše uvedeného'],a:[0],src:'Seminář 9, ot. 2'});
+q({q:'Pokud platí zákon klesajících mezních výnosů (produktů), pak',o:['celkový produkt jakéhokoliv vstupu musí dosáhnout svého maxima a poté klesat','průměrný produkt jakéhokoliv vstupu musí dosáhnout svého minima a poté začít růst','mezní produkt jakéhokoliv vstupu musí klesat s rostoucím využitím tohoto vstupu','mezní produkt jakéhokoliv vstupu klesá s rostoucím využitím všech vstupů','nic z výše uvedeného'],a:[2],src:'Seminář 9, ot. 3'});
+q({q:'Pokud výroba vykazuje klesající mezní produkt u všech vstupů, pak',o:['nemůže dosahovat konstantních výnosů z rozsahu','musí dosahovat klesajících výnosů z rozsahu','nemůže vykazovat rostoucí výnosy z rozsahu','vše výše uvedené platí','nic z výše uvedeného neplatí'],a:[4],e:'Např. y = x₁^0,5·x₂^0,5 má klesající MP obou vstupů a konstantní výnosy z rozsahu; y = x₁^0,6·x₂^0,6 má klesající MP a rostoucí výnosy. Nic tedy „musí“ neplatí.',src:'Seminář 9, ot. 4'});
+const S9T='<div class="tw"><table><tr><th rowspan=2>Práce L</th><th colspan=3>Zásoba kapitálu</th></tr><tr><th>K=2</th><th>K=3</th><th>K=4</th></tr>'+[[0,0,0,0],[1,10,16,20],[2,19,29,38],[3,27,41,54],[4,34,52,68],[5,40,62,80],[6,45,71,90]].map(r=>'<tr>'+r.map(v=>`<td>${v}</td>`).join('')+'</tr>').join('')+'</table></div>';
+q({q:'Výroba je dána tabulkou. Pokud využíváme tři jednotky kapitálu, pak průměrný produkt čtvrté jednotky práce je',fig:S9T,o:['11','12','13'],a:[2],e:'K=3, L=4: Q = 52 ⇒ AP = 52/4 = 13.',src:'Seminář 9, ot. 5a'});
+q({q:'(Stejná tabulka.) Pokud využíváme pět jednotek práce, pak mezní produkt třetí jednotky kapitálu je',fig:S9T,o:['10','16','22'],a:[2],e:'L=5: Q(K=3) − Q(K=2) = 62 − 40 = 22.',src:'Seminář 9, ot. 5b'});
+q({q:'(Stejná tabulka.) Produkce vykazuje klesající mezní produkt u',fig:S9T,o:['L','K','L i K'],a:[2],e:'L (K=2): 10, 9, 8, 7, 6, 5 klesá. K (L=5): 22, 18 klesá.',src:'Seminář 9, ot. 5c'});
+q({q:'(Stejná tabulka.) Produkce vykazuje (klesající / konstantní / rostoucí) výnosy z rozsahu?',fig:S9T,o:['klesající','konstantní','rostoucí'],a:[2],e:'(L,K) = (1,2) → 10, (2,4) → 38; (3,2) → 27, (6,4) → 90. Zdvojnásobení vstupů víc než zdvojnásobí výstup.',src:'Seminář 9, ot. 5d'});
+q({q:'Pokud firma využívá všechny své vstupy tak, že poměr mezního produktu a ceny je stejný pro všechny vstupy, pak',o:['Mezní produkt každého vstupu je roven jeho ceně','Firma dosahuje maximálního zisku při minimálních nákladech','Firma dosahuje maximálního zisku, ale neminimalizuje náklady','Firma nemaximalizuje zisk, pouze minimalizuje náklady','Nemusí maximalizovat zisk ani minimalizovat náklady'],a:[3],note:'Stejná myšlenka jako v testu s řešením („může, ale nemusí maximalizovat zisk; vyrábí s minimálními náklady“). Z nabídnutých možností tomu nejlépe odpovídá d) – zakroužkováno i studentem. Přesně řečeno: náklady minimalizuje, zisk maximalizovat nemusí.',src:'Seminář 9, ot. 6'});
+const S9Q7='<div class="tw"><table><tr><th></th><th>A</th><th>B</th><th>C</th></tr><tr><th>množství</th><td>10</td><td>30</td><td>20</td></tr><tr><th>cena</th><td>2 Kč</td><td>1 Kč</td><td>3 Kč</td></tr><tr><th>MP</th><td>2</td><td>3</td><td>1</td></tr></table></div>';
+q({q:'Vyrábí se 200 jednotek Y pomocí vstupů A, B a C (tabulka). Jaké jsou celkové náklady na produkci 200 jednotek Y?',fig:S9Q7,o:['90','100','110','120','130'],a:[2],e:'2·10 + 1·30 + 3·20 = 110.',src:'Seminář 9, ot. 7a + Úloha 9.12.2005'});
+q({q:'(Stejná tabulka.) Je splněn zákon rovnosti mezní produkce z jednoho dolaru vstupu (pravidlo nejmenších nákladů)?',fig:S9Q7,o:['ano','ne'],a:[1],e:'MP/P: A = 2/2 = 1, B = 3/1 = 3, C = 1/3.',src:'Seminář 9, ot. 7b'});
+q({q:'(Stejná tabulka.) Poslední jednotka vstupu B přidala ? jednotky výstupu Y, což znamená, že průměrný náklad na dosažení jedné z těchto dodatečných jednotek výstupu byl ? haléřů.',fig:S9Q7,o:['1 jednotku; 100 haléřů','2 jednotky; 50 haléřů','3 jednotky; 33 haléřů','4 jednotky; 25 haléřů'],a:[2],e:'MP_B = 3, cena B = 1 Kč ⇒ 1/3 Kč ≈ 33 haléřů za jednotku Y.',src:'Seminář 9, ot. 7c'});
+q({q:'(Stejná tabulka.) Celkové náklady lze při zachování stejného objemu Y snížit tak, že zvýšíme využití vstupu ? a snížíme využití vstupu ?',fig:S9Q7,o:['zvýšit A, snížit B','zvýšit B, snížit C','zvýšit C, snížit B','zvýšit A, snížit C'],a:[1],e:'B má nejvyšší MP na korunu (3), C nejnižší (1/3).',src:'Seminář 9, ot. 7d'});
+q({q:'(Stejná tabulka.) Stejného výstupu 200 jednotek Y lze dosáhnout tak, že snížíme využití vstupu C o tři jednotky a zvýšíme využití vstupu B o jednu jednotku. Celkové náklady klesnou ze 110 Kč na',fig:S9Q7,o:['100','102','106','108'],a:[1],e:'−3 jednotky C: výstup −3·1 = −3, náklady −9 Kč; +1 jednotka B: výstup +3, náklady +1 Kč ⇒ 110 − 9 + 1 = 102. (V ručním řešení je překlep „snížíme B o tři“.)',src:'Seminář 9, ot. 7e + Úloha 9.12.2005'});
+q({q:'Cena práce se zdvojnásobí. V důsledku toho se:',o:['MC i AC posunou dolů','MC i AC posunou nahoru','MC se posune nahoru a AC se nezmění','AC se posune nahoru a MC se nezmění'],a:[1],e:'Práce je variabilní vstup ⇒ roste VC, tedy MC i AC.',src:'Seminář 9, ot. I'});
+q({q:'Pokud se zdvojnásobí cena <b>půdy</b> (v příkladu fixní vstup), které tvrzení z předchozí otázky je pravdivé?',o:['MC i AC posunou dolů','MC i AC posunou nahoru','MC se posune nahoru a AC se nezmění','AC se posune nahoru a MC se nezmění'],a:[3],e:'Půda je v tabulce ot. 8 fixní (15 jednotek) ⇒ roste jen FC ⇒ AC nahoru, MC beze změny.',src:'Seminář 9, ot. II'});
+q({q:'Pokud se produktivita obou vstupů zdvojnásobí, která odpověď z ot. I je pravdivá?',o:['MC i AC posunou dolů','MC i AC posunou nahoru','MC se posune nahoru a AC se nezmění','AC se posune nahoru a MC se nezmění'],a:[0],src:'Seminář 9, ot. III'});
+q({q:'Nechť jsou průměrné variabilní náklady (AVC) výrobce minimalizovány při výrobě množství Y₀. Které tvrzení je v tomto bodě pravdivé?',o:['AVC jsou rovny FC','Zisk firmy je v tomto bodě maximalizován','MC jsou rovny AVC','MC jsou rovny AC','Nic z výše uvedeného'],a:[2],src:'Seminář 9, ot. 9'});
+q({q:'Pokud je mezní náklad vyšší než průměrný náklad, růst výstupu průměrné náklady',o:['zvyšuje','snižuje','nemění'],a:[0],src:'Seminář 9, ot. 10'});
+q({q:'V diagramu, na jehož osách jsou množství dvou vstupů A a B, křivka stejných nákladů (izokosta) značí:',o:['různé množství výstupu, které odpovídají proporcionálnímu zvýšení obou vstupů','různá množství vstupu A a B, které lze koupit při dané úrovni výdajů','různé kombinace A a B, při kterých lze vyrobit dané množství výstupu','nic z výše uvedeného'],a:[1],src:'Seminář 11, ot. 1'});
+q({q:'Která z odpovědí předchozí otázky je správná pro křivku stejné produkce (izokvantu)?',o:['různé množství výstupu, které odpovídají proporcionálnímu zvýšení obou vstupů','různá množství vstupu A a B, které lze koupit při dané úrovni výdajů','různé kombinace A a B, při kterých lze vyrobit dané množství výstupu','nic z výše uvedeného'],a:[2],src:'Seminář 11, ot. 2'});
+q({q:'Sklon křivky stejných nákladů odpovídá:',o:['poměru ceny vstupu na vertikální ose a ceny vstupu na horizontální ose','poměru ceny vstupu na horizontální ose a ceny vstupu na vertikální ose','celkovým nákladům na produkci daného výstupu','celkovému výstupu, který může být vyroben při daném množství vstupů','meznímu produktu vstupu na vertikální ose'],a:[1],src:'Seminář 11, ot. 3'});
+q({q:'Pro vztah krátkodobé křivky průměrných nákladů a dlouhodobé křivky průměrných nákladů platí:',o:['krátkodobé křivky jsou níže než dlouhodobá křivka a protínají se s ní','krátkodobé křivky jsou výše než dlouhodobá křivka a neprotínají se s ní','krátkodobé křivky jsou výše i níže než dlouhodobá křivka a protínají se tedy s ní','krátkodobé křivky jsou výše než je dlouhodobá křivka a mají s ní společný vždy jen jeden bod','nic z výše uvedeného'],a:[3],e:'LAC je obálka SAC: každá SAC se jí dotýká v jednom bodě a jinde leží nad ní.',src:'Seminář 11, ot. 4'});
+q({q:'Pokud je produkční funkce konvexní, funkce celkových nákladů musí být:',o:['konvexní','přímka','konkávní','nic z výše uvedeného'],a:[2],e:'Nákladová funkce je „inverzní“ k produkční: rostoucí výnosy ⇒ náklady rostou pomaleji.',src:'Seminář 11, ot. 5'});
+q({q:'Která z odpovědí předchozí otázky by platila, pokud bychom uvažovali <b>konkávní</b> produkční funkci?',o:['konvexní','přímka','konkávní','nic z výše uvedeného'],a:[0],src:'Seminář 11, ot. 6'});
+q({q:'Celkový příjem (TR) je roven:',o:['součinu množství vyrobené produkce a ceny za jednu jednotku výstupu','… od kterého odečteme celkové náklady na produkci','… od kterého odečteme fixní náklady na produkci','… od kterého odečteme variabilní náklady na produkci','nic z výše uvedeného'],a:[0],src:'Seminář 11, ot. 7'});
+q({q:'Graf ukazuje mezní náklady, průměrné náklady a průměrný příjem firmy v dokonalé konkurenci, která maximalizuje zisk. <b>I.</b> Jaké množství výstupu bude firma vyrábět?',fig:'s11',o:['0G','0H','0J','0K','B0'],a:[2],e:'P = MR = MC: AR protne MC v bodě Q nad J.',src:'Seminář 11, ot. 9'});
+q({q:'(Stejný graf.) <b>II.</b> Za jakou cenu bude firma prodávat?',fig:'s11',o:['PH','VJ','SK','DV','B0'],a:[4],src:'Seminář 11, ot. 9'});
+q({q:'(Stejný graf.) <b>III.</b> Jak vysoké budou průměrné náklady v optimu?',fig:'s11',o:['PH','VJ','SK','DV','B0'],a:[1],note:'Student zakroužkoval d) DV – to je ale vodorovná úsečka, její délka je množství 0J. Výška AC v optimu je svislá úsečka VJ (= D0).',src:'Seminář 11, ot. 9'});
+q({q:'(Stejný graf.) <b>IV.</b> Jak vysoké budou mezní náklady v optimu?',fig:'s11',o:['PH','VJ','SK','DV','B0'],a:[4],e:'MC = QJ = B0 = cena.',src:'Seminář 11, ot. 9'});
+q({q:'(Stejný graf.) <b>V.</b> Který obdélník určuje celkovou výši nákladů na zisk maximalizující produkci?',fig:'s11',o:['DVJ0','BQJ0','BPH0','BSK0','BQVD'],a:[0],e:'TC = AC · q = VJ · 0J.',src:'Seminář 11, ot. 9'});
+q({q:'(Stejný graf.) <b>VI.</b> Který obdélník určuje celkové příjmy v optimu?',fig:'s11',o:['DVJ0','BQJ0','BPH0','BSK0','BQVD'],a:[1],src:'Seminář 11, ot. 9'});
+q({q:'(Stejný graf.) <b>VII.</b> Který obdélník odpovídá výši zisku v optimu?',fig:'s11',o:['DVJ0','BQJ0','BPH0','BSK0','BQVD'],a:[4],e:'Zisk = (P − AC)·q = BQJ0 − DVJ0.',src:'Seminář 11, ot. 9'});
+q({q:'Ekonomové označují za bod vyrovnání (break-even) v dokonalé konkurenci takovou situaci, ve které:',o:['MC se rovnají AC','AVC se rovnají AFC','MC se rovnají AVC','AC se rovnají AVC','MC se rovnají AFC'],a:[0],note:'Student zakroužkoval c) – to je ale bod <b>ukončení činnosti</b> (další otázka).',src:'Seminář 11, ot. 10'});
+q({q:'Která z odpovědí předchozí otázky odpovídá bodu ukončení činnosti (shut-down)?',o:['MC se rovnají AC','AVC se rovnají AFC','MC se rovnají AVC','AC se rovnají AVC','MC se rovnají AFC'],a:[2],src:'Seminář 11, ot. 11'});
+
+sec('notes','Pojmy z poznámek k seminářům 11 a 12','Otázky sestavené z textu naskenovaných poznámek (ekonomie0001–0003). Odpovědi jsou přímo z nich.');
+const N='poznámky „k seminářům 11 a 12“ (sken)';
+q({q:'Nabídková křivka firmy v dokonalé konkurenci v <b>krátkém</b> období je',o:['křivka MC nad bodem ukončení činnosti','křivka MC nad bodem vyrovnání','křivka AC nad bodem vyrovnání','vodorovná přímka na úrovni ceny'],a:[0],e:'V dlouhém období (všechny vstupy variabilní) je to MC nad bodem vyrovnání.',src:N});
+q({q:'Monopol maximalizuje zisk v bodě MR = MC. Jaký je v tomto bodě vztah ceny a MC?',o:['P = MC','P > MC','P < MC','záleží na elasticitě'],a:[1],e:'Cena se odvodí z poptávkové křivky na úrovni q z podmínky MR = MC; v tom bodě je P > MC (rozdíl proti DK, kde MC = P = MR).',src:N});
+q({q:'V neelastické části poptávky je mezní příjem monopolu',o:['kladný','záporný','nulový','roven ceně'],a:[1],e:'Růst Q (doprovázený poklesem P) tam snižuje TR.',src:N});
+q({q:'Herfindahlův index je',o:['podíl výstupu 4 největších firem','součet čtverců tržních podílů všech firem','dvojnásobek plochy odchylky Lorenzovy křivky od diagonály','poměr ceny a mezních nákladů'],a:[1],e:'H = Σ sᵢ²; u monopolu = 1, u DK → 0. Vznikl jako odpověď na kritiku koncentračních poměrů.',src:N});
+q({q:'Cournotův duopol: firmy předpokládají, že konkurent bude držet konstantní …',o:['cenu','objem výstupu','zisk','podíl na trhu'],a:[1],e:'Bertrandův duopol: konstantní <b>cenu</b> konkurenta.',src:N});
+q({q:'Fúze firem z různých fází výrobního procesu je',o:['horizontální','vertikální','konglomerátní','kartelová'],a:[1],e:'Horizontální = konkurenti ze stejné fáze, konglomerátní = nesouvisející obory.',src:N});
+q({q:'Důchod vs. bohatství:',o:['důchod je stav, bohatství je tok','důchod je tok, bohatství je stav','obojí jsou toky','obojí jsou stavy'],a:[1],e:'Důchod = peníze obdržené za období (mzdy, renty, úroky, dividendy, transfery). Bohatství = čistá hodnota aktiv k určitému okamžiku.',src:N});
+q({q:'Oligopol s dominantní firmou, která přenechá část trhu konkurenčnímu lemu: poptávková křivka dominantní firmy je',o:['méně elastická než tržní poptávka','elastičtější než tržní poptávka','dokonale neelastická','totožná s tržní poptávkou'],a:[1],e:'Když dominantní firma zvýší cenu, ztrácí trh ve prospěch konkurenčního lemu.',src:N});
+
+sec('bank','Banka otázek eko_otazky.doc – mikro','V souboru jsou poznámky typu „ODPOVĚĎ D JE SPRÁVNÁ“; kde chybí, odpověď je moje (napsáno u vysvětlení).');
+const MY='<span class="note">Odpověď moje (v souboru není).</span> ';
+q({q:'Spotřebitel vydá (v určitém cenovém rozpětí) na určitý statek pevnou částku nezávisle na ceně komodity. Jeho poptávka po této komoditě',o:['je cenově elastická','má cenovou elasticitu rostoucí nade všechny meze','je cenově neelastická','má jednotkovou cenovou elasticitu','z uvedeného nelze usuzovat na elasticitu'],a:[3],e:'P·Q = konst. ⇒ |e| = 1. V souboru: „měla by být odpověď D“.',src:EQ});
+q({q:'Vzroste-li cena benzínu z 30 Kč na 30,3 Kč, o kolik poklesne prodávané množství, je-li cenová elasticita poptávky 0,4?',o:['o 1 %','o 0,4 %','o 4 %','o 100,4 %','z uvedených údajů nelze určit'],a:[1],e:MY+'+1 % ceny · 0,4 = −0,4 % množství.',src:EQ});
+q({q:'Spotřebitel je při volbě mezi nákupem zboží A a B v rovnováze, pokud:',o:['průměrný užitek z jednotky A mu přináší stejné uspokojení jako průměrný užitek z jednotky B','nákup poslední jednotky A zvýší jeho uspokojení stejně jako nákup poslední jednotky B','poslední koruna, kterou použil na nákup A, mu přinesla stejný užitek jako poslední koruna použitá na nákup B','při zvýšení spotřeby A o jednotku a současném snížení B o jednotku zůstane na stejné izokvantě užitku','při zvýšení spotřeby A o 1 % a současném snížení B o 1 % zůstane na stejné izokvantě užitku'],a:[2],e:MY+'MU_A/P_A = MU_B/P_B.',src:EQ});
+q({q:'Pokles poptávky po standardním zboží může být vyvolán',o:['poklesem ceny substitutu','poklesem ceny komplementu','růstem ceny substitutu','růstem disponibilního důchodu','ničím z uvedeného'],a:[0],e:MY,src:EQ});
+q({q:'Pravidlo, že hodnota mezního produktu zdroje je v optimu rovna ceně tohoto zdroje, platí:',o:['jen v dokonalé konkurenci','jen v dokonalé a monopolní konkurenci, ne u monopolu a oligopolu','pro každého výrobce, který maximalizuje zisk','pro každého výrobce, který má klesající výnosy z rozsahu','neplatí ani v dokonalé konkurenci'],a:[0],note:'V souboru: „není si jistá, ale asi C“. Hodnota MP = p·MP; firma s klesající poptávkou ale najímá do bodu MR·MP = w &lt; p·MP. Rovnost platí jen při ceně dané trhem ⇒ a).',src:EQ});
+q({q:'Lineární poptávková křivka',o:['má ve všech bodech konstantní elasticitu','má ve všech bodech vyšší elasticitu než poptávková křivka ve tvaru rovnoběžky, ležící nad ní','má ve všech bodech vyšší elasticitu než poptávková křivka ve tvaru rovnoběžky, ležící pod ní','odpovídá lineární funkci užitku','nic z uvedeného'],a:[4],note:'V souboru „správná odpověď je D“ – pravděpodobně myšleno „nic z uvedeného“ (5. možnost). Při stejné ceně má nižší rovnoběžka vyšší elasticitu, při stejném množství nižší – „ve všech bodech“ tedy neplatí ani b), ani c).',src:EQ});
+q({q:'Goodwill akciové společnosti je',o:['tržní hodnota akcií minus účetní hodnota aktiv plus účetní hodnota cizích pasiv','úhrn hodnoty patentů a ochranných značek ve vlastnictví firmy','rozdíl aktuální hodnoty celkových aktiv a cizích pasiv','úhrn tržní hodnoty účetně plně odepsaných základních prostředků a PPS','nic z uvedeného'],a:[0],e:MY+'Tržní hodnota − (aktiva − cizí pasiva) = tržní − účetní hodnota vlastního kapitálu (srovnej Test P, ot. 20).',src:EQ});
+q({q:'Nově vzniklé náklady příležitosti:',o:['neovlivní rozhodnutí, pouze je třeba odečíst je od finančního efektu akce','vždy ovlivní rozhodnutí rozhodovacího subjektu','někdy ovlivní rozhodnutí rozhodovacího subjektu, jindy ne','spolu s původními náklady příležitosti tvoří hodnotu goodwillu firmy','mohou ovlivnit rozhodnutí výrobce, spotřebitele nikdy'],a:[2],e:MY+'Rozhodnutí se změní, jen pokud nová alternativa převýší tu dosud zvolenou.',src:EQ});
+q({q:'Křížová elasticita poptávky:',o:['je vždy kladné číslo nebo nula','je vždy nenulová, záporná pro komplementy, kladná pro substituty','popisuje závislost ceny statku na průměrných nákladech','udává procentní změnu poptávky při jednoprocentní změně ceny jiné komodity','popisuje závislost poptávky při jednoprocentním snížení resp. zvýšení objemu prodejů příbuzného statku'],a:[3],e:'V souboru: „D je správná“.',src:EQ});
+q({q:'Zvýší-li se o stejné % cena jedné komodity a klesne cena druhé komodity v modelu spotřebitele (n=2), pak:',o:['původní optimum se nezmění','původní optimum se v každém případě, kdy platí předpoklad klesajícího mezního užitku, změní','původní optimum se (předpokládáme-li klesající mezní užitek) může a nemusí změnit','rozpočtová přímka se rovnoběžně posune','nic z uvedeného'],a:[2],e:MY+'Sklon rozpočtové přímky se změní; podle tvaru preferencí (např. rohové řešení, zlom indiferenční křivky) se optimum změnit může, ale nemusí.',src:EQ});
+q({q:'Které z následujících tvrzení a) – d) <b>není</b> správné:',o:['Rozpočtová množina se při zvýšení jedné z cen (ostatní ceny a důchod beze změny) zúží','Sklon rozpočtové přímky je dán poměrem cen komodit zobrazených na osách','Rozpočtová přímka se při zvýšení disponibilního důchodu rovnoběžně posune','Zvýší-li se cena první komodity o stejné %, o jaké se sníží cena druhé, sklon rozpočtové přímky se nezmění','Všechna tvrzení a) – d) jsou pravdivá'],a:[3],e:MY+'p₁(1+k)/p₂(1−k) ≠ p₁/p₂.',src:EQ});
+q({q:'Zvýšení důchodu v modelu spotřebitele',o:['posouvá izokvanty užitku tak, že luxusní komodity budou hodnoceny lépe','vyvolá nutně nárůst spotřeby všech komodit','změní sklon rozpočtové přímky','nemusí změnit vektor spotřeby ani v jediné položce','nic z uvedeného není pravda'],a:[4],e:MY+'Při nenasycenosti spotřebitel vyšší důchod utratí, takže aspoň jedna položka se změní ⇒ d) neplatí; inferiorní statky vylučují b).',src:EQ});
+q({q:'Změní-li se ve standardním modelu spotřebitele ceny všech komodit o stejné (nenulové) procento a důchod zůstane beze změny, pak:',o:['optimální spotřební situace se v žádném případě nezmění','optimální spotřební situace se v každém případě změní','někdy se změní, jindy ne – záleží na sklonu izokvant užitku','někdy se změní, jindy ne – záleží na tom, zda jde o standardní nebo inferiorní komodity','někdy se změní, jindy ne – záleží na sklonu rozpočtové přímky'],a:[1],e:'V souboru: „B je správná“. Rozpočtová přímka se rovnoběžně posune.',src:EQ});
+q({q:'Spotřebitel je v rovnováze, pokud:',o:['cena preferované komodity je rovna součtu cen vstupů využitých k jednotce její výroby','mezní užitek jedné koruny vynaložené na nákup komodity je pro všechny komodity stejný','navýšení jeho důchodu nepovede ke zvýšení jeho užitku','mezní užitek je pro všechny komodity shodný','nic z uvedeného'],a:[1],e:MY,src:EQ});
+q({q:'Příkladem normativního výroku je',o:['reálná mzda by dosáhla úrovně Rakouska při zachování současných trendů za 14 let','míra znečištění ovzduší se v roce 1995 přiblížila normám ES','míra inflace u nás je nižší než v ostatních postkomunistických zemích','neznepokojujme se inflací, je-li jednociferná','všechny výroky a) – d) jsou normativní'],a:[3],e:MY,src:EQ});
+q({q:'Výrobní množina je',o:['množinou výrobních situací modelovaným výrobcem technologicky realizovatelných','prostor na rozpočtové přímce a pod ní','výrobní situace realizovaná výrobcem v daném období','nic z uvedeného','výčtem kombinací výrobků realizovaných na trhu'],a:[0],e:MY,src:EQ});
+q({q:'Pro indiferenční křivky (izokvanty) užitku platí',o:['žádná nemůže protnout jinou','mohou se protnout pouze, jde-li o inferiorní komoditu','mohou se protnout pouze, jde-li o luxusní statek','protnou se vždy, jde-li o subjekt maximalizující svůj užitek','mohou se protnout pouze, jde-li o Giffenův statek'],a:[0],e:MY,src:EQ});
+q({q:'Snížení důchodu způsobí v chování spotřebitele vždy:',o:['nerovnoměrné snížení spotřeby všech komodit','rovnoměrné snížení spotřeby všech komodit','snížení spotřeby luxusních komodit','nic z uvedeného nemusí nastat','změnu poměru mezních užitků'],a:[2],e:'V souboru: „C je asi správná, E určitě ne“. Luxusní statek má důchodovou elasticitu &gt; 1 &gt; 0, takže s poklesem důchodu jeho spotřeba klesá.',src:EQ});
+q({q:'Mezní užitek je',o:['zvýšení spotřeby komodit v důsledku jednoprocentního nárůstu důchodu','užitek subjektu, pro kterého spotřeba další jednotky nepřináší zvýšení užitku','převis užitku daného spotřebitele nad standard daný trhem','zvýšení užitku při zvýšení spotřeby jedné komodity o (malou) jednotku','nic z uvedeného'],a:[3],e:'V souboru: „D je správná“.',src:EQ});
+q({q:'Zvýšení cen všech vstupů výrobce o stejné % ceteris paribus',o:['posune produkční funkci doprava','rozšíří výrobní množinu','zúží výrobní množinu','nezmění sklon izokvant zisku','nezmění sklon izokost'],a:[4],e:MY+'Sklon izokosty w₁/w₂ zůstane; výrobní množina je technologická (ceny ji nemění) – v souboru u c) poznámka „blbě“.',src:EQ});
+q({q:'Důsledkem hlasovacího paradoxu je:',o:['nemonotónnost preferencí','hlasování v souladu s voličem – mediánem','nespojitost preferencí','netranzitivita preferencí','neshoda privátního a společenského optima'],a:[3],e:'V souboru: „D je správná“.',src:EQ});
+q({q:'Externalitou rozumíme',o:['situaci, kdy újma nebo užitek z cizích aktiv nejsou finančně kompenzovány','rozšiřování výroby kooperací s vnějšími subdodavateli','efekt ze zahraničního obchodu a z turistiky','koluzi více než dvou firem','náklady nutné k obnově kvality životního prostředí'],a:[0],e:'V souboru: „A je správná“.',src:EQ});
+q({q:'Poskytuje-li továrna vlastníkovi ročně P korun, pak její tržní hodnotu V lze odhadnout takto:',o:['V = P·N, kde N je doba životnosti','V = P/i, kde i je roční úroková míra','V = F·(P+C)/C','V = P/(1+i)','nic z uvedeného'],a:[1],e:'V souboru: „B je správná“ (perpetuita; viz příklad pana Boháčka níže).',src:EQ});
+q({q:'Uvalení dodatečné spotřební daně dopadne:',o:['výhradně na spotřebitele','výhradně na výrobce','vždy více na spotřebitele než na výrobce','vždy více na výrobce než na spotřebitele','nic z uvedeného nemusí platit'],a:[4],e:'V souboru: „E je správná“.',src:EQ});
+q({q:'Arrowův paradox se týká:',o:['rozdílu mezi zamýšlenou a realizovanou spotřebou domácností','vytlačení soukromých investic vládními výdaji','zpět zakřivené nabídkové křivky na trhu práce','kolektivního rozhodování','neshody privátního a společenského optima pro ekologické investice'],a:[3],e:'V souboru: „D je správná“.',src:EQ});
+q({q:'Teorie efektivního kapitálového trhu tvrdí, že:',o:['cena akcií nezávisí na exogenních faktorech','cenu akcií ovlivňuje pouze očekávání, nikoliv průběh v čase','události, které lze předvídat, jsou zohledněny v cenách, a proto je efektivní spekulace při všeobecné dostupnosti informací prakticky nemožná','cena kapitálu je určena výhradně jeho ziskovostí','nic z uvedeného'],a:[2],e:'V souboru: „C je správná“.',src:EQ});
+q({q:'Podle teorie komparativní výhody mohou vzájemně výhodně obchodovat země A a B:',o:['existuje-li alespoň jeden výrobek efektivněji vyráběný v A a zároveň alespoň jeden efektivněji vyráběný v B','jen pokud mají srovnatelnou ekonomickou výkonnost','prakticky vždy','jen pokud je zahraniční obchod obou zemí koordinován','jen jsou-li obě země ve stejné fázi hospodářského cyklu'],a:[2],note:'V souboru je „A je správná“, ale a) popisuje <b>absolutní</b> výhodu. Podle komparativní výhody se obchod vyplatí, kdykoli se liší relativní náklady, tj. prakticky vždy ⇒ c).',src:EQ});
+
+sec('macro','Banka otázek – makro (starší kurz)','Tyto otázky jsou ze stejného souboru, ale týkají se makroekonomie (pravděpodobně ze staršího kurzu). Sporné otázky, kde nešlo rozhodnout, jsem vynechal.');
+q({q:'Přirozená míra nezaměstnanosti je:',o:['míra odpovídající podílu lidí, kteří mění zaměstnání','míra odpovídající průměru pro vyspělé tržní ekonomiky','míra, která (hypoteticky) odstraní inflaci','míra, při které se inflace nesnižuje ani nezvyšuje','míra po odečtení dobrovolně nezaměstnaných'],a:[3],e:'V souboru: „D je správná“.',src:EQ});
+q({q:'Zvýšení dovozů ceteris paribus výdajový multiplikátor',o:['sníží','zvýší','nezmění','někdy zvýší, někdy sníží','v konjunktuře zvýší, v depresi sníží'],a:[0],e:MY+'Dovoz je únik z koloběhu jako úspory.',src:EQ});
+q({q:'Identita úspor a investic je',o:['testem rozumné hospodářské politiky vlády','podmínkou rovnováhy na trhu peněz','víceméně tautologickým vyjádřením skutečnosti, že co se nespotřebuje, je investicí (v širším smyslu) do budoucnosti','nereálný ideál','podmínkou rovnováhy komerční banky'],a:[2],e:MY,src:EQ});
+q({q:'Označme P počet práceschopných, D počet dobrovolně nezaměstnaných, N počet nedobrovolně nezaměstnaných, Z počet zaměstnaných. Mírou nezaměstnanosti je:',o:['vše uvedené v bodech b) – d)','N/(P−D)','(P−Z−D)/(Z+N)','N/(Z+N)','nic z uvedeného'],a:[0],e:MY+'P = Z + N + D ⇒ P − D = Z + N a P − Z − D = N, takže b), c) i d) jsou totéž.',src:EQ});
+q({q:'Peněžní nabídku nemusí ovlivnit',o:['změna podílu povinných rezerv','úrokový strop','rozsáhlý prodej vládních obligací centrální bankou','rozsáhlý výkup vládních obligací centrální bankou','změna mezního sklonu k úsporám u domácností'],a:[4],e:MY,src:EQ});
+q({q:'Lafferova křivka je funkcí',o:['klesající v celém definičním oboru','rostoucí v celém definičním oboru','rostoucí vlevo od svého maxima, klesající vpravo od svého maxima','klesající vlevo od minima, klesající vpravo od minima','nic z uvedeného'],a:[2],e:'V souboru: „C je správná“.',src:EQ});
+q({q:'Lafferova křivka udává',o:['závislost míry inflace na úrokové míře','souvislost inflace a míry nezaměstnanosti','závislost příjmů státního rozpočtu na míře zdanění','průběh míry inflace v čase'],a:[2],e:MY,src:EQ});
+q({q:'Nerovnoměrná inflace je:',o:['inflace postihující různě různé komodity','inflace s proměnlivým tempem v čase','inflace neodpovídající na Phillipsově křivce přirozené míře nezaměstnanosti','inflace výrazně převyšující úrokovou míru','inflace výrazně vyšší než průměr vyspělých ekonomik'],a:[0],note:'V souboru: „C, D, E určitě ne – není si jistá, ale řekla by B“. Nerovnoměrná (nevyvážená) inflace = mění se relativní ceny, tj. různé komodity zdražují různě ⇒ a).',src:EQ});
+q({q:'Strukturálním deficitem státního rozpočtu rozumíme:',o:['deficit po odečtení vlivu automatických stabilizátorů','deficit odpovídající potenciálnímu produktu','deficit plynoucí z podpor při strukturální nezaměstnanosti','deficit v důsledku nepružného trhu práce','deficit daný změnou poměru vnitřního a vnějšího dluhu'],a:[1],e:'V souboru: „B je správná“.',src:EQ});
+q({q:'Automatickým stabilizátorem ve fiskální politice je:',o:['progresivní důchodová daň','zvýšení vládních výdajů na veřejné služby v době krize','snížení úrokové míry v depresi','odstranění bariér zahraničního obchodu','nic z uvedeného'],a:[0],e:MY,src:EQ});
+q({q:'Keynesiánská doporučení pro období krize obsahují',o:['snížení resp. odstranění bariér dovozu','snížení výdajů domácností a zvýšení vládních výdajů','zvýšení vládních výdajů a snížení sklonu k úsporám domácností','snížení všech výdajů doprovázené monetární expanzí','restriktivní monetární politiku'],a:[2],e:MY,src:EQ});
+q({q:'Jedním z předpokladů monetaristického experimentu v USA 80. let byla:',o:['nezávislost poptávky po penězích na nominální úrokové míře','schopnost fiskální politiky eliminovat projevy deprese','neměnná rychlost oběhu peněz','regulovaná nerovnovážnost peněžního trhu','nic z uvedeného'],a:[2],e:MY,src:EQ});
+q({q:'IS-LM analýza hledá:',o:['optimální objem vládních výdajů','rovnovážnou úrokovou míru a důchod','přirozenou míru nezaměstnanosti','úrokovou míru vedoucí k nulovému nárůstu inflace','optimální míru zdanění'],a:[1],e:'V souboru: „B je správná“.',src:EQ});
+q({q:'Součástí hodnoty přidané zpracováním jsou:',o:['vše uvedené v bodech b) – d)','mzdy','odpisy','zisk','nic z uvedeného'],a:[0],e:MY,src:EQ});
+q({q:'Jako jedno z vysvětlení pro pokles mezního sklonu k úsporám koncem 80. let lze uvést:',o:['vše uvedené v bodech b) – d)','deficit státního rozpočtu','rostoucí kvalitu úvěrové soustavy','zvýšení sociálních podpor','nic z uvedeného'],a:[0],e:'V souboru: „A je správná“.',src:EQ});
+q({q:'Teorie investičního akcelerátoru předpokládá, že investice jsou ovlivněny zejména',o:['GNP','přírůstkem GNP','reálnou úrokovou mírou','nominální úrokovou mírou','očekáváním subjektu'],a:[1],e:MY,src:EQ});
+q({q:'Princip akcelerátoru v sobě obsahuje předpoklad, že',o:['zvýšení spotřebních výdajů zvýší multiplikovaně GNP','zvýšení vládních výdajů vyvolá zrychlení nárůstu investic','růst výdajů může vyvolat zrychlení růstu cenové hladiny','úroveň investic je dána tempem růstu GNP','nárůst investic může vyvolat akceleraci inflace'],a:[3],e:MY,src:EQ});
+q({q:'Pesimistické očekávání vede k:',o:['posunu po křivce investiční poptávky doleva','zvýšení tržní úrokové míry','zvýšení rozdílu mezi nominální a reálnou úrokovou mírou','posunu celé křivky investiční poptávky doprava','posunu celé křivky investiční poptávky doleva'],a:[4],e:'V souboru: „E je správná“.',src:EQ});
+q({q:'Zvýšení úspor',o:['tlumí výdajový multiplikátor','zvýší výdajový multiplikátor','neovlivní výdajový multiplikátor','tlumí v konjunktuře, zvyšuje v recesi','tlumí v recesi, zvyšuje v konjunktuře'],a:[0],e:'V souboru: „A je správná“.',src:EQ});
+q({q:'Paradoxem spořivosti nazýváme',o:['snížení úspor při růstu disponibilního důchodu pro vysoký objem důchodu','snížení mezního sklonu ke spotřebě v důsledku rostoucího deficitu','pokles (resp. nezvýšení) realizovaných úspor při zamýšleném zvýšení úspor domácností','pokles realizovaných úspor při zamýšleném zvýšení spotřeby','skutečnost, že peníze jsou nejméně luxusní komoditou'],a:[2],e:MY,src:EQ});
+q({q:'Charakteristickým rysem pro každou hospodářskou recesi je:',o:['vše uvedené v bodech b) – d)','pokles reálné úrokové míry','růst cenové hladiny','pokles nominálního GNP','nic z uvedeného'],a:[1],e:'V souboru: „B je správná“.',src:EQ});
+q({q:'Výrok „vyrobí se tolik, kolik se poptává“ vysloví nejspíše',o:['monetarista','keynesiánec','představitel ekonomie strany nabídky','zastánce teorie racionálního očekávání','všichni uvedení'],a:[1],e:MY,src:EQ});
+q({q:'Které z následujících tvrzení <b>není</b> pravdivé',o:['M1 obsahuje mince, papírové peníze a depozita na požádání','M1 je částí M2','termínovaná depozita patří do M2, ale nikoli do M1','peněžní agregáty představují složky poptávky po penězích','všechna tvrzení a) – d) jsou pravdivá'],a:[3],e:MY+'Agregáty měří zásobu (nabídku) peněz.',src:EQ});
+q({q:'Která z uvedených položek <b>není</b> součástí GNP?',o:['nákup plnícího pera pro státního úředníka','plat učitele','nákup vojenského letadla','mateřský příspěvek','všechny se do GNP započítávají'],a:[3],e:MY+'Transfer, ne platba za statek či službu.',src:EQ});
+q({q:'Práceschopný člověk v produktivním věku, který přestal hledat práci a nechá se dlouhodobě vyživovat',o:['pokládá se za strukturálně nezaměstnaného','pokládá se za frikčně nezaměstnaného','nezapočítává se do čitatele ani do jmenovatele při výpočtu míry nezaměstnanosti','započítává se do jmenovatele, ale ne do čitatele','pokládá se za sezónně nezaměstnaného'],a:[2],e:'V souboru: „C je správná“.',src:EQ});
+q({q:'Když vynásobíme přírůstek investic výdajovým multiplikátorem, dostaneme tímto přírůstkem vyvolaný:',o:['přírůstek spotřeby','přírůstek úspor','nárůst poptávky po penězích','nárůst fixního kapitálu','přírůstek agregátní poptávky'],a:[4],e:'V souboru: „nejspíš E“.',src:EQ});
+q({q:'Při výpočtu indexu spotřebitelských cen jako váženého průměru indexů jednotlivých komodit se jako váhy používají',o:['relativní ceny komodit ve spotřebním koši','váhy stanovené Statistickým úřadem s přihlédnutím k cenovým pohybům','relace cen ke světovým cenám','podíly výdajů domácností na jednotlivé komodity ve spotřebním koši','objemy spotřeby v naturálních jednotkách'],a:[3],e:MY,src:EQ});
+q({q:'Když se celá spotřební křivka posune nahoru, znamená to, že se spotřebitelé rozhodli',o:['zvýšit mezní sklon ke spotřebě','zvýšit spotřebu v reakci na zvýšení disponibilního důchodu','snížit objem úspor při každé úrovni důchodu v důsledku jiných faktorů než disponibilní důchod','snížit úspory jen pod bodem vyrovnání','nic z uvedeného'],a:[2],e:MY,src:EQ});
+q({q:'Ropné šoky v 70. letech vyvolaly tendenci k:',o:['zvýšení inflace, zvýšení nezaměstnanosti','zvýšení inflace, snížení nezaměstnanosti','snížení inflace, zvýšení nezaměstnanosti','propadu GNP při nezměněné inflaci i nezaměstnanosti','nic z uvedeného'],a:[0],e:MY+'Nabídkový šok – stagflace.',src:EQ});
+q({q:'Agregátní poptávková funkce udává závislost hodnoty celkového produktu, který jsou subjekty ochotny nakoupit, na',o:['objemu investic','cenové hladině','disponibilním důchodu','čase','deficitu veřejných rozpočtů'],a:[1],e:MY,src:EQ});
+q({q:'Vytlačováním soukromých investic se rozumí',o:['snížení investic v důsledku záporných čistých vývozů','omezení investic v důsledku cenové a mzdové regulace','omezení poptávky po soukromých investicích v důsledku krize','omezení soukromých investic v důsledku expanzivní fiskální politiky vlády','důsledek přílivu zahraničního kapitálu'],a:[3],e:MY,src:EQ});
+q({q:'Politika snadno dostupných peněz prostřednictvím operací na volném trhu spočívá v:',o:['nákupu vládních cenných papírů, následném zvýšení rezerv bank a zvýšení peněžní nabídky','prodeji vládních CP, zvýšení rezerv a zvýšení peněžní nabídky','nákupu vládních CP, snížení rezerv a zvýšení peněžní nabídky','prodeji vládních CP, snížení rezerv a zvýšení peněžní nabídky','změně % vyplácených úroků podle fáze cyklu'],a:[0],note:'V souboru je „C je správná“, ale nákup CP centrální bankou rezervy bank <b>zvyšuje</b> ⇒ a).',src:EQ});
+q({q:'V ekonomice, nacházející se v depresi',o:['roste tempo inflace','klesá tempo inflace','záleží, zda jde o nákladovou nebo poptávkovou inflaci','tempo inflace stoupá nebo klesá podle toho, zda jde o recesi z nabídkového šoku nebo z poklesu agregátní poptávky','nic z uvedeného neplatí'],a:[3],e:'V souboru: „D je správná“.',src:EQ});
+q({q:'Ekonomie strany nabídky',o:['popírá, že rovnováha nastává v průsečíku nabídky a poptávky','je teorií, propagující snížení daní, které vede ke zvýšení nabídky výrobních faktorů a zvýšení celkového produktu','argumentuje pro státní dotace perspektivních podniků','tvrdí, že inflaci ovlivňuje dlouhodobě pouze agregátní nabídka','popírá vliv vládních výdajů na inflaci'],a:[1],e:MY,src:EQ});
+q({q:'MPC je',o:['mezinárodní rada odborů','označení pro mezní poptávkovou křivku','označení pro mezní čistý příjem','označení pro mezní sklon ke spotřebě','nic z uvedeného'],a:[3],src:EQ});
+q({q:'Multiplikátor (výdajový, investiční)',o:['udává, nakolik se zvýší investice při snížení úrokové míry o 1 %','vyjadřuje, kolikrát se musí zvýšit příjem průměrné rodiny …','vyjadřuje, kolikrát se sníží soukromé investice při zvýšení vládních výdajů o jednotku','vyjadřuje zvýšení GNP připadající na zvýšení výdajů o jednu peněžní jednotku','vyjadřuje závislost investic na přírůstku GNP'],a:[3],e:MY,src:EQ});
+q({q:'Je-li nabídka peněz zafixována, pak zvýšení poptávky po penězích v tržních podmínkách',o:['vyvolá růst úrokové míry','vyvolá růst nebo pokles úrokové míry podle elasticity','vyvolá pokles poptávky po investicích','vyvolá pokles úspor domácností','nic z uvedeného'],a:[0],e:MY,src:EQ});
+q({q:'O kolik se podle Keynese zvýší agregátní poptávka, zvýší-li se vládní výdaje o 100 mil. Kč a mezní sklon k úsporám je 0,25?',o:['o 100 mil. Kč','o 250 mil. Kč','o 25 mil. Kč','o 40 mil. Kč','nic z uvedeného'],a:[4],e:MY+'Multiplikátor = 1/MPS = 4 ⇒ +400 mil. Kč, což mezi možnostmi není.',src:EQ});
+q({q:'Výše multiplikátoru peněžní nabídky je dána zejména:',o:['výší reálné úrokové míry','výší nominální úrokové míry','poměrem bankovních rezerv k bankovním vkladům','poměrem transakční a majetkové poptávky po penězích','mezním sklonem k úsporám'],a:[2],e:'V souboru: „C je správná“.',src:EQ});
+q({q:'Je-li nominální úroková míra 100 % a inflace 60 %, je reálná úroková míra přesně',o:['40 %','25 %','16,67 %','160 %','nic z uvedeného'],a:[1],e:MY+'(1 + 1,00)/(1 + 0,60) − 1 = 0,25.',src:EQ});
+q({q:'Výrok „výdaje jsou motorem ekonomiky“ je:',o:['charakteristický pro monetaristickou koncepci','charakteristický pro teorii racionálního očekávání','podstatným předpokladem ekonomie strany nabídky','součástí keynesiánského vidění ekonomiky','marxistickým omylem'],a:[3],e:MY,src:EQ});
+q({q:'Jako argument pro předpoklad rostoucího tvaru křivky agregátní nabídky lze použít:',o:['vše uvedené v bodech b) – d)','fixní výdaje typu nájemné','zpoždění růstu mezd za růstem ostatních cen','rychlejší růst nominálních tržeb v porovnání s nominálními náklady firem','nic z uvedeného, AS s růstem cenové hladiny klesá'],a:[0],e:'V souboru: „A je správná“.',src:EQ});
+
+/* ---------- počtové příklady ---------- */
+const CALC=[];
+function calc(o){CALC.push(o)}
+calc({t:'Pan Boháček a zateplení domu (současná hodnota, NPV)',src:'příklady ze stránek.doc – zadání i řešení ze souboru',
+q:`Roční výdaje na otop 30 000 Kč. Nabídky: <b>A</b> střecha – úspora 15 %, náklady 30 000 Kč; <b>B</b> střecha + zdi – úspora 20 %, 50 000 Kč; <b>C</b> střecha, zdi + solární vytápění – výdaje na otop 0 Kč, 750 000 Kč. Dům i investice slouží napořád.<br>
+a) PV úspor při r = 10 %; b) NPV; c) kterou investici si vybere; d) totéž při r = 5 %; e) stát hradí polovinu nákladů, r = 10 %; f) totéž při r = 5 %; g)–i) bez dotace, ceny energií rostou o 5 % ročně, r = 10 %; j) totéž při r = 5 %.`,
+s:`<b>a)</b> PV = R/r: PV<sub>A</sub> = 4 500/0,1 = 45 000; PV<sub>B</sub> = 6 000/0,1 = 60 000; PV<sub>C</sub> = 30 000/0,1 = 300 000 Kč.<br>
+<b>b)</b> NPV = PV − C: A = 15 000; B = 10 000; C = −450 000 Kč.<br>
+<b>c)</b> nejvyšší NPV ⇒ <b>A</b>.<br>
+<b>d)</b> r = 5 %: A = 90 000 − 30 000 = 60 000; B = 120 000 − 50 000 = 70 000; C = 600 000 − 750 000 = −150 000 ⇒ <b>B</b>.<br>
+<b>e)</b> NPV = PV − C/2: A = 30 000; B = 35 000; C = −75 000 ⇒ <b>B</b>.<br>
+<b>f)</b> r = 5 %: A = 75 000; B = 95 000; C = 225 000 ⇒ <b>C</b>.<br>
+<b>g)</b> PV = k·E₀/ρ, kde ρ = (r − 0,05)/1,05 = 0,04762 (reálná úroková míra vzhledem k cenám energií): PV<sub>A</sub> = 94 498; PV<sub>B</sub> = 125 997; PV<sub>C</sub> = 629 987 Kč.<br>
+<b>h)</b> NPV: A = 64 498; B = 75 997; C = −120 012 Kč. <b>i)</b> ⇒ <b>B</b>.<br>
+<b>j)</b> r = 5 % = růst cen ⇒ diskontovaná úspora je každý rok stejná (k·E₀), součet do nekonečna je nekonečný ⇒ NPV<sub>C</sub> > NPV<sub>B</sub> > NPV<sub>A</sub> > 0 ⇒ <b>C</b>.`});
+calc({t:'Pan Pilný – práce vs. volný čas',src:'příklady ze stránek.doc – zadání i řešení ze souboru; graf překreslený',
+q:`u(R,C) = C − 10(12 − R)², R = volný čas (h/den), C = spotřeba v Kč, p<sub>C</sub> = 1. K rozdělení má 16 h/den, mimopracovní důchod 200 Kč/den.<br>
+a) mezní užitek volného času a práce; b) w = 0: optimum; c) kdy nebude pracovat vůbec; d)–e) w = 100 Kč/h; f) důchod klesne na 50 Kč; g)–h) daň 25 % ze všech příjmů.`,fig:'pilny',
+s:`<b>a)</b> MU<sub>R</sub> = 20(12 − R); MU<sub>L</sub> = −20(L − 4) (liší se jen znaménkem, R = 16 − L).<br>
+<b>b)</b> Omezení C + 0·R ≤ 200. MRS = 20(12 − R) = w = 0 ⇒ R* = 12, L* = 4, C* = 200. Pro L ≤ 4 je MU<sub>L</sub> ≥ 0 – práce sama zvyšuje užitek (volný čas nad 12 h je „zlo“, nudí se).<br>
+<b>c)</b> Indiferenční křivka optima: C = 200 + 10(12 − R)². Pracovat vůbec nebude jen pro w ≤ −80 (musel by za práci platit 80 Kč/h a víc) – při kladné mzdě nenastane.<br>
+<b>d)</b> C + 100R ≤ 1800.<br>
+<b>e)</b> 20(12 − R) = 100 ⇒ R* = 7, L* = 9, C* = 200 + 900 = 1100. V poslední hodině je práce „zlo“, které vyvažuje mzda.<br>
+<b>f)</b> MRS nezávisí na C ⇒ R* = 12 − w/20, L* = 4 + w/20. Při 50 Kč důchodu se nabídka práce <b>nezmění</b> (L* = 9); závisí jen na reálné mzdě (pro −80 ≤ w ≤ 240).<br>
+<b>g)</b> C ≤ 0,75·[200 + 100(16 − R)] ⇒ C + 75R ≤ 1350.<br>
+<b>h)</b> 20(12 − R) = 75 ⇒ R* = 8 h 15 min, L* = 7 h 45 min, C* = 150 + 75·7,75 = 731,25 Kč. Spotřeba klesne o (1100 − 731,25)/1100 ≈ 33,5 %. Daňový příjem = (975 − 731,25)/1100 ≈ 22 % původního důchodu.`});
+calc({t:'Seminář 10, př. 1 – produkční funkce Q = 7L + 3L² − (1/3)L³',src:'Seminář 10 (sken, ručně psané řešení – ověřeno)',
+q:'a) funkce mezního produktu práce; b) funkce průměrného produktu; c) MP při L = 3; d) AP při L = 3; e) od jakého L klesající výnosy; f) od kterého bodu klesá AP.',fig:'s10p',
+s:`<b>a)</b> MP = dQ/dL = 7 + 6L − L². <b>b)</b> AP = Q/L = 7 + 3L − L²/3.<br>
+<b>c)</b> MP(3) = 7 + 18 − 9 = 16. <b>d)</b> AP(3) = 7 + 9 − 3 = 13.<br>
+<b>e)</b> MP klesá, když MP′ = 6 − 2L &lt; 0 ⇒ <b>L &gt; 3</b>.<br>
+<b>f)</b> AP′ = 3 − (2/3)L &lt; 0 ⇒ <b>L &gt; 4,5</b> (tam MP = AP: 7 + 27 − 20,25 = 13,75).`});
+calc({t:'Seminář 10, př. 2 – nákladová funkce TC = 3000 + 30Q − 12Q² + 2Q³',src:'Seminář 10 (sken, ručně psané řešení – ověřeno)',
+q:'a) FC při 1000 jednotkách; b) FC při 3000 jednotkách; c) AFC při 1000; d) AFC při 3000; e) AVC při Q = 3; f) MC při Q = 3; g) závěr z e) a f); h) od jakého Q rostou MC.',fig:'s10c',
+s:`<b>a), b)</b> FC = 3000 (nezávisí na Q). <b>c)</b> AFC = 3000/1000 = 3. <b>d)</b> 3000/3000 = 1.<br>
+<b>e)</b> AVC = 30 − 12Q + 2Q² ⇒ AVC(3) = 30 − 36 + 18 = 12.<br>
+<b>f)</b> MC = 30 − 24Q + 6Q² ⇒ MC(3) = 30 − 72 + 54 = 12.<br>
+<b>g)</b> MC = AVC ⇒ Q = 3 je minimum AVC = <b>bod ukončení činnosti</b>.<br>
+<b>h)</b> MC′ = −24 + 12Q &gt; 0 ⇒ <b>Q &gt; 2</b>.`});
+calc({t:'Seminář 9, př. 8 – celkové, průměrné a mezní náklady',src:'Seminář 9 (sken, bez řešení – dopočteno)',
+q:`<div class="tw"><table><tr><th>výstup (t)</th><th>půda</th><th>pracovníci</th><th>cena půdy</th><th>cena práce</th></tr>${[[0,0],[1,6],[2,11],[3,15],[4,21],[5,31],[6,45],[7,63]].map(r=>`<tr><td>${r[0]}</td><td>15</td><td>${r[1]}</td><td>12</td><td>5</td></tr>`).join('')}</table></div>Spočtěte TC, MC, AC a zakreslete AC a MC.`,fig:'s9c',
+s:`TC = 15·12 + 5·L = 180 + 5L.<div class="tw"><table><tr><th>Q</th><th>TC</th><th>MC</th><th>AC</th></tr>${[[0,180,'–','–'],[1,210,30,210],[2,235,25,117.5],[3,255,20,85],[4,285,30,71.25],[5,335,50,67],[6,405,70,67.5],[7,495,90,70.71]].map(r=>'<tr>'+r.map(v=>`<td>${v}</td>`).join('')+'</tr>').join('')}</table></div>Minimum AC je u Q ≈ 5–6, kde ho MC protíná zdola.`});
+calc({t:'Seminář 11, př. 8 – doplňte tabulku nákladů a tržeb',src:'Seminář 11 (sken, bez řešení – dopočteno)',
+q:`Q = 10, 12, …, 20; TC = 100,5 / 111,5 / 124,5 / 140,5 / 162,5 / 202,5 $. Doplňte AC, MC, tržby a zisk při ceně 11,20 $ a 8,80 $. a) Jaký výstup maximalizuje zisk při ceně 11,20 (12/14/16/18/20), kolik jsou AC a přibližně MC? b) Totéž při ceně 8,80.`,
+s:`<div class="tw"><table><tr><th>Q</th><th>TC</th><th>AC</th><th>MC (na jednotku)</th><th>TR (11,20)</th><th>zisk</th><th>TR (8,80)</th><th>zisk</th></tr>
+${[[10,100.5,10.05,'–',112,11.5,88,-12.5],[12,111.5,9.29,5.5,134.4,22.9,105.6,-5.9],[14,124.5,8.89,6.5,156.8,32.3,123.2,-1.3],[16,140.5,8.78,8,179.2,38.7,140.8,0.3],[18,162.5,9.03,11,201.6,39.1,158.4,-4.1],[20,202.5,10.13,20,224,21.5,176,-26.5]].map(r=>'<tr>'+r.map(v=>`<td>${v}</td>`).join('')+'</tr>').join('')}</table></div>
+MC = ΔTC/2 mezi sousedními řádky.<br><b>a)</b> Q = <b>18</b>, AC ≈ 9,03, MC ≈ 11 (≈ cena 11,20). <b>b)</b> Q = <b>16</b>, AC ≈ 8,78, MC mezi 8 a 11 (≈ cena 8,80), zisk téměř nulový – blízko bodu vyrovnání.`});
+calc({t:'Domácí úkol 3A – poptávkové funkce',src:'Varianta A.pdf (3. domácí úkol) – bez řešení, dopočteno',
+q:`1. U(x₁,x₂) = 2x₁ + 3x₂: poptávkové funkce.<br>2. U(x₁,x₂) = (x₁ + 2)(x₂ + 10): b) poptávkové funkce; c) M = 100, p₁ = 2, p₂ = 4; d) M = 120; e) důchodové elasticity; h) p₁ vzroste na 4 (M = 120, p₂ = 4): nová poptávka, celkový efekt a rozklad podle Slutského.`,
+s:`<b>1.</b> Dokonalé substituty (MRS = 2/3): je-li p₁/p₂ &lt; 2/3 ⇒ x₁ = M/p₁, x₂ = 0; je-li p₁/p₂ &gt; 2/3 ⇒ x₁ = 0, x₂ = M/p₂; při rovnosti libovolný bod rozpočtové přímky.<br>
+<b>2b)</b> MRS = (x₂+10)/(x₁+2) = p₁/p₂ ⇒ x₁ = (M − 2p₁ + 10p₂)/(2p₁), x₂ = (M + 2p₁ − 10p₂)/(2p₂) (pokud vyjdou nezáporné).<br>
+<b>c)</b> x₁ = (100 − 4 + 40)/4 = <b>34</b>, x₂ = (100 + 4 − 40)/8 = <b>8</b> (kontrola 68 + 32 = 100).<br>
+<b>d)</b> x₁ = 156/4 = <b>39</b>, x₂ = 84/8 = <b>10,5</b>.<br>
+<b>e)</b> e<sub>M</sub>¹ = M/(M − 2p₁ + 10p₂) &gt; 0, e<sub>M</sub>² = M/(M + 2p₁ − 10p₂) &gt; 0 ⇒ oba statky normální (v bodě c: 0,74 a 1,56).<br>
+<b>h)</b> x₁ = (120 − 8 + 40)/8 = <b>19</b>, x₂ = 88/8 = 11; celkový efekt Δx₁ = 19 − 39 = <b>−20</b>.<br>
+Slutského kompenzace (původní koš zůstane dostupný za nových cen): M′ = 120 + 39·2 = 198 ⇒ x₁(4; 4; 198) = 230/8 = 28,75 ⇒ substituční efekt −10,25, důchodový −9,75.<br>
+Varianta „za starých cen dostupný nový koš“: M″ = 120 − 19·2 = 82 ⇒ x₁(2; 4; 82) = 118/4 = 29,5 ⇒ substituční efekt −10,5, důchodový −9,5.<br>
+<span class="note">Který z těchto výpočtů je v kurzu označen jako EV a který jako CV, záleží na definici z přednášky – ověř si to.</span>`});
+calc({t:'Domácí úkol 2D – Kuhn-Tucker a transformace užitku',src:'Ukol_2d.pdf – bez řešení, dopočteno',
+q:`Př. 2: Které z funkcí u<sup>A</sup> = 50/(√x₁ + √x₂), u<sup>B</sup> = 7x₁ + 14√(x₁x₂) + 7x₂, u<sup>C</sup> = ln x₁ + ln x₂ mají stejné indiferenční křivky jako u = √x₁ + √x₂ a které vyjadřují totéž preferenční uspořádání?<br>
+Př. 4: max f = x₁<sup>1/3</sup>x₂<sup>1/3</sup> za podmínek x₁ + 2x₂ ≤ 10, x₂ ≤ 4, x₁, x₂ ≥ 0.`,fig:'hw2d',
+s:`<b>Př. 2:</b> u<sup>A</sup> = 50/u – klesající transformace ⇒ <b>stejné křivky, ale opačné pořadí</b>. u<sup>B</sup> = 7(√x₁ + √x₂)² = 7u² – rostoucí transformace (u ≥ 0) ⇒ stejné křivky <b>i</b> stejné uspořádání. u<sup>C</sup> má jiné křivky (Cobb-Douglas).<br>
+<b>Př. 4:</b> Se stejnými exponenty se utratí polovina rozpočtu za každý statek: x₁ = 5, x₂ = 2,5; f = (12,5)<sup>1/3</sup> ≈ 2,32. Omezení x₁ + 2x₂ ≤ 10 platí jako rovnost (λ₁ &gt; 0), x₂ ≤ 4 jako ostrá nerovnost (λ₂ = 0). K-T: x₂/3·(x₁x₂)<sup>−2/3</sup>·… = λ₁ a analogicky; konkávnost (kvazikonkávnost) f a lineární omezení zaručují globální maximum.`});
+calc({t:'Varianta B, př. 4 – rozpočtové omezení s přídělem',src:'Varianta B.pdf – bez řešení, dopočteno',
+q:'Důchod 250 $, p₁ = 5 $, p₂ = 2 $. a) p₁ klesne o 3 $; b) důchod se (při nových cenách) zvýší o 100 $; c) přídělový systém – max. 120 kusů x₁, později 400 kusů.',fig:'varB4',
+s:`Výchozí: 5x₁ + 2x₂ = 250 (průsečíky 50 a 125).<br><b>a)</b> p₁ = 2: přímka se otočí kolem bodu (0; 125) na x₁ = 125.<br><b>b)</b> 2x₁ + 2x₂ = 350: rovnoběžný posun, průsečíky 175 a 175.<br><b>c)</b> x₁ ≤ 120: rozpočtová množina se uřízne svislou čarou x₁ = 120 (bod zlomu (120; 55)). Limit 400 kusů je nad maximem 175, takže omezení přestane působit – zůstane přímka z b).`});
+calc({t:'Domácí úkol 5A – projevené preference a cenové indexy',src:'Ukol_5a.doc – bez řešení, dopočteno',
+q:`<b>Př. 1</b><div class="tw"><table><tr><th>situace</th><th>p₁</th><th>p₂</th><th>x₁</th><th>x₂</th></tr><tr><td>A</td><td>1</td><td>4</td><td>20</td><td>5</td></tr><tr><td>B</td><td>6</td><td>18</td><td>35</td><td>5</td></tr><tr><td>C</td><td>3</td><td>3</td><td>15</td><td>10</td></tr><tr><td>D</td><td>10</td><td>5</td><td>5</td><td>35</td></tr><tr><td>E</td><td>8</td><td>2</td><td>5</td><td>20</td></tr></table></div>Zakreslete čáry rozpočtu, je chování konzistentní s teorií projevené preference? Kde leží body určitě horší než C, a kde body alespoň tak dobré jako C?<br>
+<b>Př. 2</b> 1. týden p = (10, 10), x = (10, 10); 2. týden p = (5, 20), x = (20, 5). Změnil se důchod? LPI, PPI, porovnání s indexem důchodu.`,fig:'rp',
+s:`<b>Př. 1</b> – cena koše j za cen situace i:<div class="tw"><table><tr><th>ceny \\ koš</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+${[['A',40,55,55,145,85],['B',210,300,270,660,390],['C',75,120,75,120,75],['D',225,375,200,225,150],['E',170,290,140,110,80]].map(r=>'<tr>'+r.map((v,i)=>i?`<td>${v}</td>`:`<th>${v}</th>`).join('')+'</tr>').join('')}</table></div>
+(diagonála = důchod). Přímo projeveně preferováno: B ≻ A, B ≻ C, C ≽ A, C ≽ E, D ≻ A, D ≻ C, D ≻ E. Žádná dvojice se neprojevuje oboustranně a nevzniká cyklus ⇒ <b>chování je konzistentní</b>.<br>
+Určitě horší než C: rozpočtová množina C (x₁ + x₂ ≤ 25) mimo C a díky tranzitivitě i rozpočtová množina E (8x₁ + 2x₂ ≤ 80).<br>
+Alespoň tak dobré jako C (konvexní a monotónní preference): B a D jsou projeveně lepší ⇒ jejich konvexní obal s C a vše severovýchodně od něj.<br>
+<b>Př. 2:</b> M₁ = 10·10 + 10·10 = 200, M₂ = 5·20 + 20·5 = 200 ⇒ důchod se <b>nezměnil</b> (MII = 1).<br>
+LPI = Σp₁q₀/Σp₀q₀ = (50 + 200)/200 = <b>1,25</b> (životní náklady +25 %). PPI = Σp₁q₁/Σp₀q₁ = 200/250 = <b>0,8</b> (−20 %).<br>
+PPI &lt; MII &lt; LPI ⇒ nelze říct, který koš spotřebitel preferuje (žádný nebyl dostupný v situaci, kdy byl zvolen ten druhý).`});
+
+/* ---------- render ---------- */
+const app=document.getElementById('app'),nav=document.getElementById('nav');
+let n=0;const st={};
+const figHTML=k=>k?(F[k]!==undefined?F[k]:k):'';
+S.forEach(s=>{
+  nav.insertAdjacentHTML('beforeend',`<a href="#${s.id}">${s.title.split(' – ')[0]} (${s.items.length})</a>`);
+  let h=`<h2 id="${s.id}">${s.title}</h2><p class="sub">${s.desc}</p>`;
+  s.items.forEach((it,i)=>{const id='q'+(n++);
+    h+=`<div class="q" id="${id}"><div class="qt"><span class="num">${i+1}.</span>${it.q}</div>${figHTML(it.fig)}<div class="opts">`+
+      it.o.map((o,j)=>`<button data-q="${id}" data-j="${j}">${String.fromCharCode(97+j)}) ${o}</button>`).join('')+
+      `</div><div class="ex">Správně: <b>${it.a.map(j=>String.fromCharCode(97+j)+')').join(' nebo ')}</b>${it.e?' – '+it.e:''}${it.note?`<div class="note">${it.note}</div>`:''}${figHTML(it.fig2)}</div><div class="src">Zdroj: ${it.src}</div></div>`;
+    st[id]={a:it.a,done:false,ok:false};
+  });
+  app.insertAdjacentHTML('beforeend',h);
+});
+nav.insertAdjacentHTML('beforeend',`<a href="#calc">Počtové příklady (${CALC.length})</a>`);
+app.insertAdjacentHTML('beforeend',`<h2 id="calc">Počtové příklady s řešením</h2><p class="sub">Nejdřív zkus spočítat, pak rozklikni řešení.</p>`+
+  CALC.map((c,i)=>`<div class="q"><div class="qt"><span class="num">${i+1}.</span>${c.t}</div><div>${c.q}</div>${c.fig?figHTML(c.fig):''}<details><summary>Ukázat řešení</summary><div class="sol">${c.s}</div></details><div class="src">Zdroj: ${c.src}</div></div>`).join(''));
+function upd(){const v=Object.values(st);document.getElementById('sc').textContent=`Zodpovězeno ${v.filter(x=>x.done).length} / ${v.length} · správně ${v.filter(x=>x.ok).length}`}
+app.addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const id=b.dataset.q,s=st[id];if(s.done)return;
+  const j=+b.dataset.j;s.done=true;s.ok=s.a.includes(j);const card=document.getElementById(id);card.classList.add('done');
+  card.querySelectorAll('button[data-q]').forEach(x=>{const k=+x.dataset.j;if(s.a.includes(k))x.classList.add('ok');else if(k===j)x.classList.add('bad');x.disabled=true});upd()});
+function resetAll(){for(const id in st){st[id].done=st[id].ok=false;const c=document.getElementById(id);c.classList.remove('done');c.querySelectorAll('button[data-q]').forEach(x=>{x.className='';x.disabled=false})}upd();scrollTo(0,0)}
+upd();
+</script>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p class="disclaimer">Otázky, vysvětlení a shrnutí jsem připravoval s pomocí AI z materiálů k předmětu (přednášky, semináře, staré testy). Odpovědi jsem kontroloval, ale za jejich správnost neručím — ber je jako pomůcku k učení, ne jako oficiální řešení. Čísla v počítacích příkladech kvízu se generují náhodně.</p>
+    <span>Ekonomie I · JEB003 · IES FSV UK</span>
+    <a href="./">Ekonomie I</a>
+    <a href="../">Další předměty</a>
+    <a href="../../">Martin Bezák →</a>
+  </div>
+</footer>
+<script>
+  document.getElementById('btn-theme').onclick = function () {
+    var h = document.documentElement;
+    var cur = h.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    h.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  };
+</script>
+</body>
+</html>

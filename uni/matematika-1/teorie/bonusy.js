@@ -183,7 +183,7 @@ const BONUSY = [
   tv: [R`\(f\) má asymptotu v \(+\infty\).`, R`Existuje vlastní limita \(\lim_{x\to+\infty}\frac{f(x)}x\).`, R`Existuje vlastní limita \(\lim_{x\to+\infty}f'(x)\).`, R`Existuje vlastní limita \(\lim_{x\to+\infty}\big(f(x+1)-f(x)\big)\).`],
   imp: {
     12: [1, R`Tvrzení 50: limita je směrnice \(k\) asymptoty.`],
-    13: [0, R`\(f(x)=\frac{\sin(x^2)}x\to0\), takže asymptota je \(y=0\). Ale \(f'(x)=2\cos(x^2)-\frac{\sin(x^2)}{x^2}\) limitu nemá: druhý člen jde k 0 ale pro \(x_k=\sqrt{2k\pi}\) je \(2\cos(x_k^2)=2\) a pro \(y_k=\sqrt{(2k+1)\pi}\) je \(2\cos(y_k^2)=-2\).`],
+    13: [0, R`\(f(x)=\frac{\sin(x^2)}x\to0\), takže asymptota je \(y=0\). Ale \(f'(x)=2\cos(x^2)-\frac{\sin(x^2)}{x^2}\) limitu nemá: druhý člen jde k 0, ale pro \(x_k=\sqrt{2k\pi}\) je \(2\cos(x_k^2)=2\) a pro \(y_k=\sqrt{(2k+1)\pi}\) je \(2\cos(y_k^2)=-2\).`],
     14: [1, R`Označím \(r(x)=f(x)-kx-q\to0\). Pak \(f(x+1)-f(x)=k+r(x+1)-r(x)\to k\).`],
     21: [0, R`\(f(x)=\sqrt x\): \(\frac{f(x)}x\to0\), takže \(k=0\), ale \(f(x)-0\cdot x\to+\infty\).`],
     23: [0, R`\(f(x)=\frac{\sin(x^2)}x\): \(\frac{f(x)}x\to0\), ale \(\lim f'\) neexistuje.`],

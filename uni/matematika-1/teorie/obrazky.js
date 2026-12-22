@@ -32,38 +32,38 @@ const seqPts = (F, f, from, to, cls, r = 3.6) => { for (let i = from; i <= to; i
 const FIGS = {
   demorgan: () => {
     const pat = `<pattern id="h1" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" class="hatch1"/></pattern><pattern id="h2" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="8" class="hatch2"/></pattern>`;
-    const L = `<svg class="fg" viewBox="0 0 320 250" role="img" aria-label="Levá strana: B bez sjednocení"><defs><mask id="dm1"><rect width="320" height="250" fill="white"/><circle cx="215" cy="100" r="70" fill="black"/><circle cx="200" cy="170" r="62" fill="black"/></mask></defs>
+    const L = `<svg class="fg" viewBox="0 0 320 250" role="img" aria-label="Levá strana: S bez sjednocení"><defs><mask id="dm1"><rect width="320" height="250" fill="white"/><circle cx="215" cy="100" r="70" fill="black"/><circle cx="200" cy="170" r="62" fill="black"/></mask></defs>
 <circle cx="125" cy="130" r="95" class="area" mask="url(#dm1)"/><circle cx="125" cy="130" r="95" class="cv"/><circle cx="215" cy="100" r="70" class="cv2"/><circle cx="200" cy="170" r="62" class="cv2"/>
-<text class="lab strong" x="50" y="58">B</text><text class="lab strong cv2-t" x="262" y="42">A₁</text><text class="lab strong cv2-t" x="262" y="240">A₂</text>
-<text class="lab strong" x="160" y="18" text-anchor="middle">B ∖ (A₁ ∪ A₂)</text></svg>`;
+<text class="lab strong" x="50" y="58">S</text><text class="lab strong cv2-t" x="262" y="42">A₁</text><text class="lab strong cv2-t" x="262" y="240">A₂</text>
+<text class="lab strong" x="160" y="18" text-anchor="middle">S ∖ (A₁ ∪ A₂)</text></svg>`;
     const Rr = `<svg class="fg" viewBox="0 0 320 250" role="img" aria-label="Pravá strana: průnik rozdílů"><defs>${pat}<mask id="mB1"><rect width="320" height="250" fill="white"/><circle cx="215" cy="100" r="70" fill="black"/></mask><mask id="mB2"><rect width="320" height="250" fill="white"/><circle cx="200" cy="170" r="62" fill="black"/></mask></defs>
 <circle cx="125" cy="130" r="95" fill="url(#h1)" mask="url(#mB1)"/><circle cx="125" cy="130" r="95" fill="url(#h2)" mask="url(#mB2)"/>
 <circle cx="125" cy="130" r="95" class="cv"/><circle cx="215" cy="100" r="70" class="cv2 thin"/><circle cx="200" cy="170" r="62" class="cv2 thin"/>
-<text class="lab strong" x="50" y="58">B</text><text class="lab strong" x="160" y="18" text-anchor="middle">(B∖A₁) ∩ (B∖A₂)</text></svg>`;
-    return `<div class="fpair">${L}<span class="feq" aria-hidden="true">=</span>${Rr}</div>` + legend([['area', 'levá strana'], ['h1', 'B ∖ A₁'], ['h2', 'B ∖ A₂']]) + howRead(['Vlevo je modře B bez celého sjednocení A₁ ∪ A₂.', 'Vpravo je B∖A₁ šrafované jedním směrem a B∖A₂ druhým. Jejich průnik (šrafovaný oběma směry) je přesně modrá oblast vlevo.']);
+<text class="lab strong" x="50" y="58">S</text><text class="lab strong" x="160" y="18" text-anchor="middle">(S∖A₁) ∩ (S∖A₂)</text></svg>`;
+    return `<div class="fpair">${L}<span class="feq" aria-hidden="true">=</span>${Rr}</div>` + legend([['area', 'levá strana'], ['h1', 'S ∖ A₁'], ['h2', 'S ∖ A₂']]) + howRead(['Vlevo je modře S bez celého sjednocení A₁ ∪ A₂.', 'Vpravo je S∖A₁ šrafované jedním směrem a S∖A₂ druhým. Jejich průnik (šrafovaný oběma směry) je přesně modrá oblast vlevo.']);
   },
-  sup: () => `<div class="fgi" data-fi="sup"></div><label class="frow"><span>Posuň G′ blíž ke G:</span><input type="range" min="0" max="1000" value="500" data-r="g" aria-label="Poloha G′"></label>` + legend([['band', 'množina M'], ['cv', 'G = sup M'], ['pt2', 'G′ a nalezené x']]) + howRead(['Ať je G′ < G kdekoli, vždy najdeš prvek x ∈ M, který je větší než G′.', 'Dole je zrcadlová množina P = −M. Její infimum je α = −G. Tak se na přednášce supremum získá z axiomu infima.']),
+  sup: () => `<div class="fgi" data-fi="sup"></div><label class="frow"><span>Posuň G′ blíž ke G:</span><input type="range" min="0" max="1000" value="500" data-r="g" aria-label="Poloha G′"></label>` + legend([['band', 'množina M'], ['cv', 'G = sup M'], ['pt2', 'G′ a nalezené x']]) + howRead(['Ať je G′ < G kdekoli, vždy najdeš prvek x ∈ M, který je větší než G′.', 'Dole je zrcadlová množina −M. Její infimum je g = −G. Tak se supremum získá z axiomu infima.']),
   dense: () => {
     const F = mkFig(640, 150, [0, 2], [-1, 1.5], { l: 16, r: 16, t: 10, b: 10 }), a = .83, b = 1.12, n = 6;
     F.line(0, 0, 2, 0, 'ax'); F.band(-.32, .32, 'band', a, b);
     for (let k = 0; k <= 12; k++) { F.line(k / n, -.15, k / n, .15, 'tick'); if (F.w > 500 || k % 2 === 0) F.text(k / n, -.62, k === 0 ? '0' : `${k}/${n}`, 'middle', 'lab small'); }
     const m = Math.floor(n * a) + 1; F.dot(m / n, 0, 'pt3', 6).text(m / n, 1.1, 'r = m/n', 'middle', 'lab strong cv-t');
     F.text(a, .52, 'a', 'middle', 'lab strong').text(b, .52, 'b', 'middle', 'lab strong');
-    const s = m / n + Math.SQRT2 / 30; F.dot(s, 0, 'pt2', 5);
-    return F.svg('Číselná osa') + legend([['band', 'interval (a, b)'], ['pt3', 'racionální r = m/n'], ['pt2', 's = r + √2/l']]) + howRead(['Svislé čárky jsou násobky 1/n. Krok 1/n je kratší než interval, takže do něj aspoň jedna čárka padnout musí.', 'Oranžový bod je r posunuté o malé √2/l. Je pořád v intervalu, ale je iracionální.']);
+    const s = m / n + (1 - m / n) / Math.SQRT2; F.dot(s, 0, 'pt2', 5);
+    return F.svg('Číselná osa') + legend([['band', 'interval (a, b)'], ['pt3', 'racionální r = m/n'], ['pt2', 's = r + (r′ − r)/√2']]) + howRead(['Svislé čárky jsou násobky 1/n. Krok 1/n je kratší než interval, takže do něj aspoň jedna čárka padnout musí.', 'Oranžový bod s leží mezi r a dalším racionálním číslem r′ z intervalu a je iracionální.']);
   },
   unique: () => {
     const F = mkFig(640, 260, [0, 30], [-.2, 4]); const A = 1.2, B = 2.8, e = .8;
     F.band(A - e, A + e, 'band').band(B - e, B + e, 'band2').axes('n', 'aₙ').hline(A, 'cv', 'A').hline(B, 'cv2', 'B');
     seqPts(F, i => A + 1.35 * Math.pow(-.86, i), 1, 29, 'pt');
-    return F.svg('Dvě limity') + legend([['band', 'pás kolem A'], ['band2', 'pás kolem B'], ['pt', 'členy aₙ']]) + howRead(['Pásy mají šířku ε = (B − A)/2, takže se jen dotýkají a nepřekrývají.', 'Od jistého indexu jsou všechny členy v modrém pásu. V oranžovém pásu tedy být nemůžou, a B nemůže být limita.']);
+    return F.svg('Dvě limity') + legend([['band', 'pás kolem A'], ['band2', 'pás kolem B'], ['pt', 'členy aₙ']]) + howRead(['Kdyby byly dvě různé limity A < B, nakreslím kolem nich pásy o poloměru (B − A)/2. Jen se dotýkají, nepřekrývají se.', 'Od jistého indexu jsou všechny členy v modrém pásu. V oranžovém tedy být nemůžou, a B nemůže být limita.', 'Důkaz říká totéž nerovností: |A − B| je menší než každé ε > 0, takže A = B.']);
   },
   bounded: () => {
-    const F = mkFig(640, 260, [0, 30], [-1.5, 4.5]); const a = 1.5, n0 = 8, f = i => a + 2.6 * Math.cos(i * 1.3) / Math.sqrt(i);
-    F.band(a - 1, a + 1, 'band', n0, 30).axes('n', 'aₙ', { y0: -1.5 }).hline(a, 'cv', 'a').vline(n0, 'dash', 'n₀');
-    const first = [...Array(n0 - 1).keys()].map(i => f(i + 1)), M = Math.max(...first, a + 1), m = Math.min(...first, a - 1);
-    F.hline(M, 'cv3', 'horní mez').hline(m, 'cv3', 'dolní mez'); seqPts(F, f, 1, 29, 'pt');
-    return F.svg('Omezenost') + legend([['band', 'pás (a − 1, a + 1)'], ['cv3', 'meze celé posloupnosti']]) + howRead(['Napravo od n₀ jsou všechny členy v pásu šířky 1 kolem limity a.', 'Nalevo je jen konečně mnoho členů. Horní mez je větší z jejich maxima a a + 1, dolní mez obdobně.']);
+    const F = mkFig(640, 280, [0, 30], [-3.3, 3.6]); const a = 1.5, n0 = 8, f = i => a + 2.6 * Math.cos(i * 1.3) / Math.sqrt(i);
+    F.band(a - 1, a + 1, 'band', n0, 30).axes('n', 'aₙ', { y0: 0 }).hline(a, 'cv', 'A').vline(n0, 'dash', 'n₀');
+    const hh = Math.max(...[...Array(n0).keys()].map(i => Math.abs(f(i + 1))), Math.abs(a - 1), Math.abs(a + 1));
+    F.hline(hh, 'cv3', 'h').hline(-hh, 'cv3', '−h'); seqPts(F, f, 1, 29, 'pt');
+    return F.svg('Omezenost') + legend([['band', 'pás (A − 1, A + 1)'], ['cv3', 'meze h a −h celé posloupnosti']]) + howRead(['Napravo od n₀ jsou všechny členy v pásu (A − 1, A + 1), takže |aₙ| ≤ h₁.', 'Prvních n₀ členů je konečně mnoho, takže jejich absolutní hodnoty mají maximum h₂. Mez pro všechny členy je h = max{h₁, h₂}.']);
   },
   order: () => {
     const F = mkFig(640, 260, [0, 30], [0, 4]); const A = 1.1, B = 2.9, e = .9;
@@ -83,14 +83,14 @@ const FIGS = {
     const n0 = Math.ceil(2.2 / e) + 1; F.vline(n0, 'dash', 'n₀');
     return F.svg('Monotónní posloupnost') + legend([['pt', 'neklesající aₙ'], ['band', 'pás (S − ε, S)']]) + howRead(['Od indexu n₀ jsou členy nad S − ε (vstoupily do pásu). Další členy jsou ještě výš (posloupnost neklesá), ale nad S nevyskočí (S je horní závora).']);
   },
-  bw: () => `<div class="fgi" data-fi="bw"></div><div class="frow"><button class="pill sm" data-fa="bw-step">Další půlení</button><button class="pill sm ghost" data-fa="bw-reset">Od začátku</button><span class="fstatus" data-fo="bw"></span></div>` + legend([['band', 'aktuální interval ⟨aₖ, bₖ⟩'], ['pt2', 'vybraná podposloupnost'], ['pt', 'ostatní členy']]) + howRead(['Klikej na „Další půlení“. Interval se rozpůlí a zůstane ta polovina, kde je víc členů.', 'Pokaždé se vybere první člen v novém intervalu s větším indexem než ten předchozí (oranžové body jdou zleva doprava).', 'Interval se zužuje k jednomu bodu, takže vybrané členy jsou k sobě čím dál blíž.']),
+  bw: () => `<div class="fgi" data-fi="bw"></div><div class="frow"><button class="pill sm" data-fa="bw-step">Další půlení</button><button class="pill sm ghost" data-fa="bw-reset">Od začátku</button><span class="fstatus" data-fo="bw"></span></div>` + legend([['band', 'aktuální interval ⟨aₖ, bₖ⟩'], ['pt2', 'vybraná podposloupnost'], ['pt', 'ostatní členy']]) + howRead(['Klikej na „Další půlení“. V důkazu vezmu levou polovinu, pokud v ní leží xₙ pro nekonečně mnoho indexů n, jinak pravou. Obrázek má jen konečně mnoho členů, proto bere tu polovinu, kde jich zbývá víc (při shodě levou).', 'Pokaždé se vybere první člen v novém intervalu s větším indexem než ten předchozí (oranžové body jdou zleva doprava).', 'Interval se zužuje k jednomu bodu, takže vybrané členy jsou k sobě čím dál blíž.']),
   composite: () => {
     const L = mkFig(310, 210, [-1, 2], [-.4, 2], { l: 30, r: 10, t: 12, b: 26 }), Rr = mkFig(310, 210, [-.5, 2.5], [-.4, 2.6], { l: 30, r: 10, t: 12, b: 26 });
     L.axes('x', 'g(x)').hline(1, 'cv', 'g ≡ A').vline(.5, 'dash', 'c');
     Rr.axes('y', 'f(y)').path(y => .8 + .4 * Math.sin(2 * y), -.5, 2.5).vline(1, 'dash', 'A').dot(1, .8 + .4 * Math.sin(2), 'hole', 5).dot(1, 2.2, 'pt2', 5).text(1, 2.2, 'f(A)', 'start', 'lab strong', 4, 10).text(1, .8 + .4 * Math.sin(2), 'B', 'start', 'lab strong', 26, 12);
     return `<div class="fpair">${L.svg('Vnitřní funkce')}${Rr.svg('Vnější funkce')}</div>` + howRead(['Vlevo: vnitřní funkce g je konstantně A, takže g(x) = A pořád (podmínka P neplatí).', 'Vpravo: vnější f má v A limitu B (prázdné kolečko), ale hodnotu f(A) jinde (oranžový bod), takže není spojitá (podmínka S neplatí).', 'Pak f(g(x)) = f(A) ≠ B a věta bez (P) i (S) neplatí.']);
   },
-  ivt: () => `<div class="fgi" data-fi="ivt"></div><label class="frow"><span>Hodnota c:</span><input type="range" min="0" max="1000" value="450" data-r="c" aria-label="Úroveň c"></label>` + legend([['cv', 'graf f'], ['ch2', 'úroveň c'], ['mset', 'množina M (f < c)'], ['pt2', 'ξ = sup M']]) + howRead(['Posouvej úroveň c. Oranžové úseky na ose jsou body, kde je f pod c.', 'ξ je pravý konec poslední oranžové části. V něm je f(ξ) = c přesně.']),
+  ivt: () => `<div class="fgi" data-fi="ivt"></div><label class="frow"><span>Hodnota C:</span><input type="range" min="0" max="1000" value="450" data-r="c" aria-label="Úroveň C"></label>` + legend([['cv', 'graf f'], ['ch2', 'úroveň C'], ['mset', 'množina M (f < C)'], ['pt2', 'ξ = sup M']]) + howRead(['Posouvej úroveň C. Oranžové úseky na ose jsou body, kde je f pod C.', 'ξ je pravý konec poslední oranžové části. V něm je f(ξ) = C přesně.']),
   extrema: () => {
     const p = [mkFig(210, 170, [0, 1.2], [0, 1.25], { l: 22, r: 8, t: 10, b: 20 }), mkFig(210, 170, [0, 1.2], [0, 1.65], { l: 22, r: 8, t: 10, b: 20 }), mkFig(210, 170, [0, 1.2], [0, 1.25], { l: 22, r: 8, t: 10, b: 20 })];
     p[0].axes().path(x => .2 + 2.4 * x * (1 - x), .1, 1.1).dot(.1, .2 + 2.4 * .09, 'pt', 4).dot(1.1, .2 + 2.4 * 1.1 * -.1, 'pt', 4).dot(.5, .8, 'pt-ok', 5);
@@ -138,27 +138,27 @@ const FI = {
     const F = mkFig(640, 190, [-4, 4], [-1.2, 1.5], { l: 14, r: 14, t: 10, b: 10 });
     F.line(-4, .6, 4, .6, 'ax').band(.45, .75, 'band', M0, G).line(G, .32, G, .88, 'cv').text(G, 1.15, 'G = sup M', 'middle', 'lab strong').text(M0, 1.15, 'M', 'start', 'lab strong');
     F.line(Gp, .32, Gp, .88, 'cv2').text(Gp, 1.15, 'G′', 'middle', 'lab strong cv2-t'); const x = Math.max(M0 + .05, (Gp + G) / 2); F.dot(x, .6, 'pt2', 6).line(x, .5, x, .2, 'dash').text(x, .02, 'x ∈ M, x > G′', 'middle', 'lab');
-    F.line(-4, -.65, 4, -.65, 'ax').band(-.8, -.5, 'band', -G, -M0).line(-G, -.88, -G, -.42, 'cv').text(-G, -1.1, 'α = inf P = −G', 'middle', 'lab').text((-M0 - G) / 2, -.25, 'P = −M', 'middle', 'lab strong');
+    F.line(-4, -.65, 4, -.65, 'ax').band(-.8, -.5, 'band', -G, -M0).line(-G, -.88, -G, -.42, 'cv').text(-G, -1.1, 'g = inf(−M) = −G', 'middle', 'lab').text((-M0 - G) / 2, -.25, '−M', 'middle', 'lab strong');
     el.innerHTML = F.svg('Supremum');
   },
   bw(el, st) {
     const N = 64, xs = [...Array(N)].map((_, i) => Math.sin((i + 1) * 2.3) * .7 + .25 * Math.cos((i + 1) * 0.71));
-    const k = st.k ?? 0; let a = Math.min(...xs), b = Math.max(...xs); const sel = []; let last = -1;
+    const k = st.k ?? 0; let a = Math.min(...xs), b = Math.max(...xs); const sel = [0]; let last = 0;
     for (let j = 1; j <= k; j++) {
       const m = (a + b) / 2, lo = xs.filter((x, i) => i > last && x >= a && x <= m).length, hi = xs.filter((x, i) => i > last && x >= m && x <= b).length;
       if (lo >= hi) b = m; else a = m;
       const idx = xs.findIndex((x, i) => i > last && x >= a && x <= b); if (idx < 0) break; sel.push(idx); last = idx;
     }
     const F = mkFig(640, 280, [0, N + 1], [-1.05, 1.05]);
-    F.band(a, b, 'band').axes('n', 'xₙ', { y0: -1.05 }).hline(a, 'cv', k ? `a${'₀₁₂₃₄₅₆₇₈'[k]}` : 'a₀').hline(b, 'cv', k ? `b${'₀₁₂₃₄₅₆₇₈'[k]}` : 'b₀');
+    F.band(a, b, 'band').axes('n', 'xₙ', { y0: -1.05 }).hline(a, 'cv', `a${'₁₂₃₄₅₆₇₈'[k]}`).hline(b, 'cv', `b${'₁₂₃₄₅₆₇₈'[k]}`);
     xs.forEach((x, i) => { if (!sel.includes(i)) F.dot(i + 1, x, 'pt faint', 3); });
     sel.forEach((i, j) => { F.dot(i + 1, xs[i], 'pt2', 6).text(i + 1, xs[i], `${j + 1}`, 'middle', 'lab tiny on', 4); });
     el.innerHTML = F.svg('Bolzano–Weierstrass');
-    const o = el.closest('figure').querySelector('[data-fo="bw"]'); if (o) o.textContent = k ? `Krok ${k}: šířka intervalu ${(b - a).toFixed(3)}, vybráno ${sel.length} ${sel.length === 1 ? 'člen' : sel.length < 5 ? 'členy' : 'členů'}` : 'Krok 0: interval od nejmenšího po největší člen';
+    const o = el.closest('figure').querySelector('[data-fo="bw"]'); if (o) o.textContent = k ? `Interval k = ${k + 1}: šířka ${(b - a).toFixed(3)}, vybráno ${sel.length} ${sel.length === 1 ? 'člen' : sel.length < 5 ? 'členy' : 'členů'}` : 'Interval k = 1: ⟨a₁, b₁⟩ obsahuje všechny členy, vybrán je první člen';
   },
   ivt(el, st) {
     const f = x => .6 * x + .55 * Math.sin(2.6 * x) + .2, a = 0, b = 3.2, fa = f(a), fb = f(b), c = fa + .05 + (fb - fa - .1) * (st.c ?? .45);
-    const F = mkFig(640, 300, [-.3, 3.5], [-.45, 2.9]); F.axes('x', 'y', { y0: -.3 }).path(f, a, b).hline(c, 'ch2', 'c');
+    const F = mkFig(640, 300, [-.3, 3.5], [-.45, 2.9]); F.axes('x', 'y', { y0: -.3 }).path(f, a, b).hline(c, 'ch2', 'C');
     let xi = a, s0 = null; const N = 1400, segs = [];
     for (let i = 0; i <= N; i++) { const x = a + (b - a) * i / N; if (f(x) < c) { if (s0 == null) s0 = x; xi = x; } else if (s0 != null) { segs.push([s0, x]); s0 = null; } }
     if (s0 != null) segs.push([s0, b]);

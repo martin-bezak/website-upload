@@ -46,13 +46,13 @@ const KEYS = [
 { id: 'okoli', t: 'Okolí bodu', short: 'body blízko c; prstencové je bez c',
   def: R`<p>Pro \(c\in\mathbb R\) a \(\varepsilon>0\) je <b>okolí</b> \(B(c,\varepsilon)=(c-\varepsilon,c+\varepsilon)\) a <b>prstencové okolí</b> \(P(c,\varepsilon)=B(c,\varepsilon)\setminus\{c\}\).</p>
 <p>Okolí nekonečna: \(B(+\infty,\varepsilon)=P(+\infty,\varepsilon)=(\frac1\varepsilon,+\infty)\), \(B(-\infty,\varepsilon)=P(-\infty,\varepsilon)=(-\infty,-\frac1\varepsilon)\).</p>
-<p>Jednostranná: \(B^+(c,\varepsilon)=\langle c,c+\varepsilon)\), \(B^-(c,\varepsilon)=(c-\varepsilon,c\rangle\), \(P^+(c,\varepsilon)=(c,c+\varepsilon)\), \(P^-(c,\varepsilon)=(c-\varepsilon,c)\).</p>`,
+<p>Jednostranná: \(B^+(c,\varepsilon)=\langle c,c+\varepsilon)\), \(B^-(c,\varepsilon)=(c-\varepsilon,c\rangle\), \(P^+(c,\varepsilon)=(c,c+\varepsilon)\), \(P^-(c,\varepsilon)=(c-\varepsilon,c)\). V nekonečnu je \(B^-(+\infty,\varepsilon)=P^-(+\infty,\varepsilon)=(\frac1\varepsilon,+\infty)\) a \(B^+(-\infty,\varepsilon)=P^+(-\infty,\varepsilon)=(-\infty,-\frac1\varepsilon)\).</p>`,
   say: R`Okolí jsou body, které jsou od \(c\) blíž než \(\varepsilon\). Prstencové okolí je totéž bez samotného bodu \(c\): u limity nás hodnota v \(c\) nezajímá. Okolí \(+\infty\) jsou „dost velká čísla“; čím menší \(\varepsilon\), tím je okolí \((\frac1\varepsilon,+\infty)\) menší. Díky tomu stačí <b>jedna definice limity</b> pro všechny případy v \(\mathbb R^*\).`,
   ex: R`\(B(2,\frac1{10})=(1{,}9;\,2{,}1)\), \(P(2,\frac1{10})=(1{,}9;\,2)\cup(2;\,2{,}1)\), \(B(+\infty,\frac1{100})=(100,+\infty)\).`,
   non: R`\(\langle c-\varepsilon,c+\varepsilon\rangle\) není okolí v tomto smyslu (okolí je otevřený interval). A \(P(c,\varepsilon)\) není interval: má díru v \(c\).`,
   ask: [['Proč je v definici limity prstencové okolí?', 'Protože f(c) nemusí být definované (sin x/x v 0) a i když je, limita na něm nemá záviset.'],
     ['Proč je okolí +∞ zrovna (1/ε, +∞)?', 'Aby menší ε dávalo menší okolí jako u reálných bodů. Pak definice ∀ε ∃δ funguje beze změny i pro c = ±∞ a A = ±∞.'],
-    ['K čemu je, že dva různé body ℝ* mají disjunktní malá okolí?', 'Na tom stojí jednoznačnost limity: kdyby funkce měla dvě limity, musela by na malém okolí ležet v obou disjunktních okolích naráz.']],
+    ['K čemu je, že dva různé body ℝ* mají disjunktní malá okolí?', 'Je v tom celá myšlenka jednoznačnosti limity: kdyby funkce měla dvě limity, musela by na malém okolí ležet v obou disjunktních okolích naráz.']],
   pit: R`V definici spojitosti je \(B(c,\delta)\) (s bodem \(c\)), v definici limity \(P(c,\delta)\) (bez něj). To je přesně rozdíl mezi oběma pojmy.`,
   rel: ['v20', 'v9'] },
 
@@ -65,16 +65,16 @@ const KEYS = [
   non: R`\(\mathrm{sgn}\,x\) nemá v 0 limitu (zprava 1, zleva −1). \(\sin\frac1x\) nemá v 0 limitu: podle Heineho věty dají posloupnosti \(\frac1{2k\pi}\) a \(\frac1{2k\pi+\pi/2}\) hodnoty 0 a 1. \(\sqrt x\) v 0 oboustrannou limitu nemá definovanou (není definovaná na \(P(0,\eta)\)), jen limitu zprava.`,
   neg: R`\(\lim_{x\to c}f(x)\neq A\): \(\ \exists\varepsilon>0\ \forall\delta>0\ \exists x\in P(c,\delta):\ f(x)\notin B(A,\varepsilon)\).`,
   ask: [['Má hodnota f(c) vliv na limitu?', 'Ne. V definici je prstencové okolí P(c, δ), bod c se vůbec nepoužije.'],
-    ['Jak souvisí limita funkce s limitou posloupnosti?', 'Heineho věta (Věta 27): lim f(x) = A právě když pro každou posloupnost xₙ → c, xₙ ≠ c, je f(xₙ) → A. Na zkoušce stačí znění (polovina bez důkazu).'],
+    ['Jak souvisí limita funkce s limitou posloupnosti?', 'Věta 27: je-li lim f(x) = A a posloupnost splňuje xₙ ∈ D_f, xₙ ≠ c a xₙ → c, pak f(xₙ) → A. Je to jedna polovina Heineho věty. Celá Heineho věta je ekvivalence, v požadavcích je ale jen tato polovina. Ekvivalenci pro spojitost najdeš u Heineho věty pro spojitost.'],
     ['Jak dokážeš, že limita neexistuje?', 'Najdu dvě posloupnosti xₙ, yₙ → c (různé od c), pro které f(xₙ) a f(yₙ) mají různé limity, nebo ukážu, že se liší jednostranné limity.'],
     ['Je limita jednoznačná?', 'Ano, Věta 20. Dvě různé hodnoty v ℝ* mají disjunktní malá okolí a funkce nemůže na malém prstencovém okolí ležet v obou.']],
   pit: R`Funkce musí být definovaná na nějakém prstencovém okolí. Kdo napíše \(\forall x\in B(c,\delta)\), definuje něco jiného (spojitost, a to ještě jen pro \(A=f(c)\)).`,
   rel: ['v20', 'v22', 'v25', 'v27'] },
 
 { id: 'limj', t: 'Limita funkce zprava a zleva', short: 'limita při blížení jen z jedné strany',
-  def: R`<p>Je-li \(f\) definována na nějakém pravém prstencovém okolí \(P^+(c,\eta)\), \(c\in\mathbb R\), pak</p>
+  def: R`<p>Nechť \(A\in\mathbb R^*\), \(c\in\mathbb R\cup\{-\infty\}\) a \(f\) je definována na nějakém pravém prstencovém okolí \(P^+(c,\eta)\). Pak</p>
 \[\lim_{x\to c^+}f(x)=A\ \iff\ \forall\varepsilon>0\ \exists\delta>0\ \forall x\in P^+(c,\delta):\ f(x)\in B(A,\varepsilon).\]
-<p>Limitu zleva definujeme stejně s \(P^-(c,\delta)=(c-\delta,c)\). Pro \(c\in\mathbb R\) platí: \(\lim_{x\to c}f(x)=A\) právě když existují obě jednostranné limity a obě jsou rovny \(A\).</p>`,
+<p>Limitu zleva definujeme stejně pro \(c\in\mathbb R\cup\{+\infty\}\) s levým prstencovým okolím \(P^-(c,\delta)\). Pro \(c\in\mathbb R\) platí: \(\lim_{x\to c}f(x)=A\) právě když existují obě jednostranné limity a obě jsou rovny \(A\).</p>`,
   say: R`Je to limita, při které se k \(c\) blížím jen z jedné strany, tedy jen přes \(x>c\) (zprava) nebo \(x\lt c\) (zleva). Hodí se u funkcí, které se v bodě „lámou“ nebo mají různý předpis vlevo a vpravo, a u funkcí definovaných jen na jedné straně.`,
   ex: R`\(\lim_{x\to0^+}e^{1/x}=+\infty\), \(\lim_{x\to0^-}e^{1/x}=0\). \(\lim_{x\to0^+}\sqrt x=0\) (zleva není funkce definovaná).`,
   non: R`\(\lim_{x\to0^\pm}\mathrm{sgn}\,x=\pm1\): jednostranné limity existují, ale liší se, takže oboustranná limita v 0 <b>neexistuje</b>. \(\frac1x\) v 0: zprava \(+\infty\), zleva \(-\infty\).`,
@@ -85,24 +85,24 @@ const KEYS = [
   rel: ['v26', 'v23'] },
 
 { id: 'spoj', t: 'Spojitost funkce v bodě', short: 'limita v bodě se rovná hodnotě',
-  def: R`<p>Funkce \(f\) je spojitá v bodě \(c\in D_f\), jestliže</p>
-\[\forall\varepsilon>0\ \exists\delta>0\ \forall x\in B(c,\delta)\cap D_f:\ |f(x)-f(c)|\lt\varepsilon.\]
-<p>Je-li \(f\) definována na celém okolí \(c\), je to totéž jako \(\lim_{x\to c}f(x)=f(c)\).</p>`,
-  say: R`Malá změna \(x\) způsobí jen malou změnu \(f(x)\): hodnota v \(c\) souhlasí s tím, kam se funkce v okolí \(c\) blíží. Pro funkci definovanou na okolí bodu jsou to tři věci naráz: \(f(c)\) existuje, \(\lim_{x\to c}f(x)\) existuje a obě se rovnají.`,
+  def: R`<p>Nechť \(c\in\mathbb R\). Funkce \(f\) je <b>spojitá v bodě</b> \(c\), jestliže</p>
+\[\lim_{x\to c}f(x)=f(c).\]
+<p>Ekvivalentně: \(\forall\varepsilon>0\ \exists\delta>0\ \forall x\in B(c,\delta):\ f(x)\in B(f(c),\varepsilon)\). Funkce tedy musí být definovaná na celém nějakém okolí bodu \(c\).</p>`,
+  say: R`Malá změna \(x\) způsobí jen malou změnu \(f(x)\): hodnota v \(c\) souhlasí s tím, kam se funkce v okolí \(c\) blíží. Jsou to tři věci naráz: \(f(c)\) existuje, \(\lim_{x\to c}f(x)\) existuje a obě se rovnají.`,
   ex: R`Polynomy, \(e^x\), \(\sin x\), \(|x|\) jsou spojité v každém bodě. \(|x|\) je spojitá i v 0, přestože tam má „zlom“.`,
   non: R`\(f(x)=1\) pro \(x\neq0\), \(f(0)=0\): limita v 0 je 1, hodnota 0, funkce není v 0 spojitá. \(\mathrm{sgn}\,x\) v 0: limita neexistuje. Dirichletova funkce (1 na \(\mathbb Q\), 0 jinde) není spojitá nikde.`,
-  neg: R`\(f\) není spojitá v \(c\): \(\ \exists\varepsilon>0\ \forall\delta>0\ \exists x\in B(c,\delta)\cap D_f:\ |f(x)-f(c)|\ge\varepsilon\).`,
+  neg: R`\(f\) není spojitá v \(c\): \(\ \exists\varepsilon>0\ \forall\delta>0\ \exists x\in B(c,\delta):\ |f(x)-f(c)|\ge\varepsilon\) (pro \(f\) definovanou na okolí \(c\)).`,
   ask: [['Je funkce 1/x spojitá?', 'Ano, je spojitá v každém bodě svého definičního oboru ℝ∖{0}. V 0 o spojitosti nemá smysl mluvit, protože tam funkce není definovaná. Na ℝ∖{0} ale nejde použít věty o intervalu (to není interval).'],
     ['Jak spojitost souvisí s posloupnostmi?', 'f je spojitá v c (na okolí c) právě když pro každou xₙ → c je f(xₙ) → f(c). To je Heineho věta pro spojitost.'],
     ['Zachovává se spojitost při operacích?', 'Ano: součet, součin a podíl (pro g(c) ≠ 0) spojitých funkcí je spojitý (Důsledek věty 22). Složení spojitých funkcí je spojité (důsledek Věty 25).'],
     ['Plyne ze spojitosti derivace?', 'Ne. |x| je v 0 spojitá, ale derivaci nemá. Naopak vlastní derivace spojitost zaručuje (Věta 36).']],
-  pit: R`Spojitost se definuje jen v bodech, kde je funkce definovaná. „\(\frac1x\) je v 0 nespojitá“ je u zkoušky chyták: v 0 není definovaná vůbec.`,
+  pit: R`Spojitost se definuje jen v bodech, kde je funkce definovaná. „\(\frac1x\) je v 0 nespojitá“ je u zkoušky chyták: v 0 není definovaná vůbec. A v krajním bodě definičního oboru (\(\sqrt x\) v 0) mluv o spojitosti <b>zprava</b> nebo <b>zleva</b>.`,
   rel: ['d22', 'd25', 'v36'] },
 
 { id: 'spojj', t: 'Spojitost funkce v bodě zprava a zleva', short: 'jednostranná limita se rovná hodnotě',
-  def: R`<p>Funkce \(f\) je v bodě \(c\in D_f\) <b>spojitá zprava</b>, jestliže \(\lim_{x\to c^+}f(x)=f(c)\), a <b>spojitá zleva</b>, jestliže \(\lim_{x\to c^-}f(x)=f(c)\).</p>
-<p>V řeči \(\varepsilon\)–\(\delta\): \(\forall\varepsilon>0\ \exists\delta>0\ \forall x\in B^+(c,\delta)\cap D_f:\ |f(x)-f(c)|\lt\varepsilon\) (zleva s \(B^-\)).</p>`,
-  say: R`Funkce „navazuje“ na svou hodnotu v \(c\) aspoň z jedné strany. Je-li definovaná na okolí \(c\), je v \(c\) spojitá právě tehdy, když je spojitá zprava i zleva.`,
+  def: R`<p>Nechť \(c\in\mathbb R\). Funkce \(f\) je v bodě \(c\) <b>spojitá zprava</b>, jestliže \(\lim_{x\to c^+}f(x)=f(c)\), a <b>spojitá zleva</b>, jestliže \(\lim_{x\to c^-}f(x)=f(c)\).</p>
+<p>V řeči \(\varepsilon\)–\(\delta\): \(\forall\varepsilon>0\ \exists\delta>0\ \forall x\in B^+(c,\delta):\ |f(x)-f(c)|\lt\varepsilon\) (zleva s \(B^-\)).</p>`,
+  say: R`Funkce „navazuje“ na svou hodnotu v \(c\) aspoň z jedné strany. V bodě \(c\) je spojitá právě tehdy, když je tam spojitá zprava i zleva.`,
   ex: R`\(\lfloor x\rfloor\) v bodě \(k\in\mathbb Z\): na \(\langle k,k+1)\) je rovna \(k\), takže je v \(k\) spojitá <b>zprava</b>. Zleva je limita \(k-1\neq k\), takže zleva spojitá není. \(\sqrt x\) je v 0 spojitá zprava.`,
   non: R`\(\mathrm{sgn}\,x\) v 0: hodnota 0, limity \(\pm1\), není spojitá ani zprava, ani zleva.`,
   ask: [['K čemu se jednostranná spojitost potřebuje?', 'Ve spojitosti na intervalu: v levém krajním bodě se požaduje spojitost zprava, v pravém zleva.'],
@@ -111,7 +111,7 @@ const KEYS = [
   rel: ['v26', 'v30'] },
 
 { id: 'spoji', t: 'Spojitost funkce na intervalu', short: 'uvnitř spojitá, na krajích jednostranně',
-  def: R`<p>Funkce \(f:J\to\mathbb R\) je <b>spojitá na intervalu</b> \(J\), je-li spojitá v každém vnitřním bodě \(J\), spojitá zprava v levém krajním bodě (pokud do \(J\) patří) a spojitá zleva v pravém krajním bodě (pokud do \(J\) patří).</p>`,
+  def: R`<p>Nechť \(J\) je nedegenerovaný interval. Funkce \(f:J\to\mathbb R\) je <b>spojitá na intervalu</b> \(J\), je-li spojitá v každém vnitřním bodě \(J\), spojitá zprava v levém krajním bodě (pokud do \(J\) patří) a spojitá zleva v pravém krajním bodě (pokud do \(J\) patří).</p>`,
   say: R`Funkce je spojitá v každém bodě intervalu, jen na krajích se díváme pouze dovnitř intervalu, protože vně nás nic nezajímá. Graf se dá na \(J\) nakreslit „jedním tahem“.`,
   ex: R`\(\sqrt x\) je spojitá na \(\langle0,+\infty)\) (v 0 zprava). \(\frac1x\) je spojitá na \((0,1\rangle\). \(\lfloor x\rfloor\) je spojitá na \(\langle0,1)\).`,
   non: R`\(\lfloor x\rfloor\) není spojitá na \(\langle0,1\rangle\): v pravém krajním bodě 1 je limita zleva 0, ale \(\lfloor1\rfloor=1\).`,
@@ -123,14 +123,14 @@ const KEYS = [
 
 { id: 'extr', t: 'Extrém funkce', short: 'největší nebo nejmenší hodnota na M',
   def: R`<p>Nechť \(M\subset D_f\) a \(x\in M\). Funkce \(f\) nabývá v \(x\) <b>maxima na \(M\)</b>, jestliže \(f(y)\le f(x)\) pro všechna \(y\in M\); <b>minima</b>, platí-li \(f(y)\ge f(x)\) pro všechna \(y\in M\). Extrém je maximum nebo minimum.</p>
-<p><b>Lokální maximum</b> vzhledem k \(M\): existuje \(\delta>0\) s \(f(y)\le f(x)\) pro všechna \(y\in B(x,\delta)\cap M\) (lokální minimum obdobně). <b>Ostré</b>: \(f(y)\lt f(x)\) pro \(y\in P(x,\delta)\cap M\).</p>`,
-  say: R`Maximum na \(M\) je bod, kde má funkce největší hodnotu ze všech bodů \(M\). Lokální maximum je největší hodnota jen v nějakém malém okolí bodu. Každé maximum je lokální, opak neplatí.`,
-  ex: R`\(x^2\) má na \(\mathbb R\) v 0 minimum (ostré), maximum nemá. \(\sin x\) má maximum v bodech \(\frac\pi2+2k\pi\). Konstantní funkce má v každém bodě maximum i minimum (neostré).`,
+<p>Funkce \(f\) nabývá v \(x\) <b>lokálního maxima</b>, jestliže existuje \(\delta>0\) takové, že \(f(y)\le f(x)\) pro všechna \(y\in B(x,\delta)\) (lokální minimum obdobně s \(\ge\)). <b>Ostré</b> lokální maximum: \(f(y)\lt f(x)\) pro všechna \(y\in P(x,\delta)\). Funkce je pak na nějakém okolí bodu \(x\) definovaná.</p>`,
+  say: R`Maximum na \(M\) je bod, kde má funkce největší hodnotu ze všech bodů \(M\). Lokální maximum je největší hodnota jen v nějakém malém okolí bodu. Maximum na intervalu, které leží <b>uvnitř</b> intervalu, je i lokální. V krajním bodě být nemusí a opak neplatí taky.`,
+  ex: R`\(x^2\) má na \(\mathbb R\) v 0 minimum (i ostré lokální), maximum nemá. \(\sin x\) má maximum v bodech \(\frac\pi2+2k\pi\). Konstantní funkce má v každém bodě maximum i minimum (neostré). \(f(x)=x\) má na \(\langle0,1\rangle\) maximum v bodě 1.`,
   non: R`\(f(x)=x\) na \((0,1)\) nemá maximum ani minimum: \(\sup=1\) se nenabývá. \(x^3\) má \(f'(0)=0\), ale v 0 extrém nemá.`,
   ask: [['Kdy má funkce jistě maximum i minimum?', 'Věta 31: je-li spojitá na uzavřeném omezeném intervalu ⟨a, b⟩.'],
-    ['Jak souvisí lokální extrém s derivací?', 'Věta 40: má-li f ve vnitřním bodě lokální extrém a existuje f′(x), pak f′(x) = 0. Opak neplatí (x³ v 0) a extrém může být i tam, kde derivace není (|x| v 0).'],
+    ['Jak souvisí lokální extrém s derivací?', 'Věta 40: má-li f v bodě x lokální extrém a existuje f′(x), pak f′(x) = 0. Opak neplatí (x³ v 0) a extrém může být i tam, kde derivace není (|x| v 0).'],
     ['Je rozdíl mezi maximem funkce a supremem jejích hodnot?', 'Ano. Maximum se nabývá v nějakém bodě, supremum hodnot nemusí: x na (0, 1) má supremum hodnot 1, ale maximum nemá.']],
-  pit: R`Extrém se vždy vztahuje k množině \(M\). A extrém „v bodě“ znamená bod \(x\), kde se nabývá, ne hodnotu \(f(x)\). U nutné podmínky (Věta 40) nezapomeň na <b>vnitřní</b> bod.`,
+  pit: R`Extrém se vždy vztahuje k množině \(M\). A extrém „v bodě“ znamená bod \(x\), kde se nabývá, ne hodnotu \(f(x)\). Lokální extrém vyžaduje nerovnost na <b>celém okolí</b> bodu, takže Věta 40 nic neříká o maximu na \(\langle a,b\rangle\) v krajním bodě. Krajní body kontroluj zvlášť.`,
   rel: ['v31', 'd32', 'v40', 'v41'] },
 
 { id: 'der', t: 'Derivace funkce v bodě', short: 'limita směrnic sečen',
@@ -154,7 +154,7 @@ const KEYS = [
   ex: R`\(|x|\) v 0: \(f'_+(0)=1\), \(f'_-(0)=-1\), takže \(f'(0)\) neexistuje. \(\sqrt x\) v 0: \(f'_+(0)=+\infty\). Pro \(f(x)=x^2\) (\(x\le1\)), \(2x-1\) (\(x>1\)) vyjde \(f'_\pm(1)=2\), tedy \(f'(1)=2\).`,
   non: R`Jednostranná derivace není totéž co jednostranná limita derivace. \(f(x)=x^2\sin\frac1x\), \(f(0)=0\): \(f'(0)=0\), ale \(\lim_{x\to0}f'(x)\) neexistuje.`,
   ask: [['Jak se jednostranná derivace počítá v praxi?', 'Buď z definice, nebo podle Věty 44: je-li f spojitá zprava v a a existuje lim_{x→a+} f′(x), je f′₊(a) rovna této limitě.'],
-    ['Co když je funkce v bodě nespojitá?', 'Pak tam nemá vlastní derivaci (Věta 36). Jednostranná derivace může vyjít nevlastní, nebo neexistovat.']],
+    ['Co když je funkce v bodě nespojitá?', 'Pak tam nemá vlastní derivaci (Věta 36). Jednostranná derivace ale vlastní být může, pokud je funkce z té strany spojitá: ⌊x⌋ v bodě k ∈ ℤ má derivaci zprava 0, zleva +∞. Není-li z té strany spojitá, je jednostranná derivace nevlastní, nebo neexistuje.']],
   pit: R`Při výpočtu z definice dosazuj za \(f(a+h)\) předpis platný na <b>té straně</b>, ze které jdeš, a za \(f(a)\) skutečnou hodnotu v bodě \(a\).`,
   rel: ['v44', 'v36'] },
 
@@ -174,9 +174,9 @@ const KEYS = [
 \[f\big(\lambda x_1+(1-\lambda)x_2\big)\le\lambda f(x_1)+(1-\lambda)f(x_2);\]
 <p><b>konkávní</b>, platí-li opačná nerovnost. <b>Ryze</b> konvexní (konkávní), platí-li ostrá nerovnost pro \(x_1\neq x_2\) a \(\lambda\in(0,1)\).</p>`,
   say: R`Bod \(\lambda x_1+(1-\lambda)x_2\) leží mezi \(x_1\) a \(x_2\). Pravá strana je výška úsečky (sečny) spojující body grafu nad \(x_1\) a \(x_2\). Konvexní tedy znamená: <b>sečna leží nad grafem</b> (nebo na něm), graf je „prohnutý dolů“ jako \(\cup\). Konkávní je obráceně, \(\cap\).`,
-  ex: R`\(x^2\) a \(e^x\) jsou ryze konvexní na \(\mathbb R\), \(\ln x\) je ryze konkávní na \((0,+\infty)\). Lineární funkce je konvexní i konkávní zároveň (ale ne ryze).`,
+  ex: R`\(x^2\) a \(e^x\) jsou ryze konvexní na \(\mathbb R\), \(\log x\) je ryze konkávní na \((0,+\infty)\). Lineární funkce je konvexní i konkávní zároveň (ale ne ryze).`,
   non: R`\(x^3\) není na \(\mathbb R\) konvexní ani konkávní: na \((-\infty,0\rangle\) je konkávní, na \(\langle0,+\infty)\) konvexní, v 0 je inflexe. \(\frac1x\) je konvexní na \((0,+\infty)\), ale ne na \(\mathbb R\setminus\{0\}\) (to není interval).`,
-  ask: [['Jak se konvexita pozná bez definice?', 'Lemma 46: f je konvexní na I, právě když směrnice sečen rostou: pro x₁ < x₂ < x₃ je (f(x₂) − f(x₁))/(x₂ − x₁) ≤ (f(x₃) − f(x₂))/(x₃ − x₂). Věta 47: je-li f″ ≥ 0 na I, je f konvexní (f″ > 0 dá ryze konvexní).'],
+  ask: [['Jak se konvexita pozná bez definice?', 'Lemma 46: f je konvexní na I, právě když směrnice sečen zleva doprava neklesají: pro x₁ < x < x₂ z I je (f(x) − f(x₁))/(x − x₁) ≤ (f(x₂) − f(x))/(x₂ − x). Věta 47: je-li f″ ≥ 0 na I, je f konvexní (f″ > 0 dá ryze konvexní).'],
     ['Je |x| ryze konvexní?', 'Ne. Je konvexní, ale na ⟨0, 1⟩ je lineární a sečna splývá s grafem, takže ostrá nerovnost neplatí.'],
     ['Co je inflexní bod?', 'Bod, kde graf přechází z jedné strany tečny na druhou. Typicky se tam mění konvexita na konkávnost (x³ v 0).']],
   pit: R`Konvexita je vlastnost na <b>intervalu</b>, ne v bodě. A pozor na názvy: konvexní je „\(\cup\)“ (jako \(x^2\)), ne „vypouklý nahoru“.`,

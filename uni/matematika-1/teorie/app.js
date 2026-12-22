@@ -1,0 +1,283 @@
+/* Teorie k ústní zkoušce: router, důkazy, kartičky, náhodná ústní, bonusy. Data jsou v ostatních souborech složky. */
+(function () {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const main = $('#main');
+  const KEY = 'm1-teorie-v1';
+  const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY)); return s && typeof s === 'object' ? s : {}; } catch (e) { return {}; } };
+  const EMPTY = () => ({ known: {}, hist: [], exam: null, bonus: {} });
+  const S = Object.assign(EMPTY(), load());
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+  /* ---------- data ---------- */
+  const DEFS = DEF_GROUPS.flatMap(([g, list]) => list.map(d => Object.assign(d, { g })));
+  const byId = Object.fromEntries(PROOFS.map(p => [p.id, p]));
+  const keyById = Object.fromEntries(KEYS.map(k => [k.id, k])), defById = Object.fromEntries(DEFS.map(k => [k.id, k]));
+  const bonusById = Object.fromEntries(BONUSY.map(b => [b.id, b]));
+  const AI_B = BONUSY.filter(b => !b.official);
+  const KIND = {}; Object.entries(REQ).forEach(([k, l]) => l.forEach(([id]) => { KIND[id] = k; }));
+  const KIND_NAME = { L: 'lehčí důkaz', T: 'těžší důkaz', B: 'jen znění', X: 'mimo seznam' };
+  const kind = id => KIND[id] || 'X';
+  /* věty bez důkazu mají společný záznam s kartičkou znění */
+  const pkey = id => (kind(id) === 'B' ? 'v:' : 'p:') + id;
+  const uniq = a => [...new Set(a)];
+  const ids = k => uniq(REQ[k].map(x => x[0]));
+  const DECKS = {
+    pojmy: { t: 'Klíčové pojmy', sub: 'Neznalost klíčového pojmu znamená neúspěch u zkoušky.', c: KEYS.map(k => 'k:' + k.id) },
+    definice: { t: 'Definice', sub: 'Ostatní definice ze seznamu.', c: DEFS.map(k => 'd:' + k.id) },
+    zneni: { t: 'Věty jen se zněním', sub: 'Věty bez důkazu: stačí přesné znění.', c: ids('B').map(i => 'v:' + i) },
+    vety: { t: 'Znění vět s důkazem', sub: 'Samotné formulace, důkazy jsou zvlášť.', c: [...ids('L'), ...ids('T')].map(i => 'v:' + i) }
+  };
+  const pick = (a, n = 1) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, n); };
+
+  /* ---------- vykreslení textu ---------- */
+  const isMath = /(\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/;
+  const NARROW = () => window.innerWidth < 640;
+  /* mimo matematiku: a_{nₖ} → dolní index, osamocené < → &lt; */
+  const txt = s => String(s ?? '').split(isMath).map((x, i) => i % 2 ? x.replace(/</g, '&lt;') :
+    x.replace(/<(?!\/?(?:b|i|p|br|em|sub|sup|ul|ol|li|strong)\b[^<]*>)/g, '&lt;').replace(/_\{([^}]*)\}/g, '<sub>$1</sub>')).join('');
+  const RELS = ['=', '\\le', '\\ge', '\\lt', '\\gt', '<', '>', '\\to'];
+  function splitTex(tex, onDepth0) {
+    let depth = 0, cur = ''; const out = [];
+    for (let i = 0; i < tex.length; i++) {
+      const ch = tex[i], esc = tex[i - 1] === '\\';
+      if ((ch === '{' && !esc) || /^\\(left|begin)(?![a-zA-Z])/.test(tex.slice(i, i + 7))) depth++;
+      else if ((ch === '}' && !esc) || /^\\(right|end)(?![a-zA-Z])/.test(tex.slice(i, i + 7))) depth--;
+      if (depth === 0 && !esc) { const r = onDepth0(tex, i, cur); if (r) { out.push(r.keep); cur = r.start; i += r.skip; if (r.skip >= 0 && !r.again) continue; } }
+      cur += ch;
+    }
+    out.push(cur); return out.map(x => x.replace(/^(\\quad|\\ |\s)+/, '').replace(/(\\quad|\\ |\s)+$/, '')).filter(Boolean);
+  }
+  const at = (tex, i, o) => tex.startsWith(o, i) && (o.length === 1 || !/[a-zA-Z]/.test(tex[i + o.length] || ''));
+  function brk(tex) {
+    const nar = NARROW();
+    if (tex.length < (nar ? 34 : 90) || /\\begin/.test(tex)) return tex;
+    let parts = splitTex(tex, (t, i, cur) => {
+      if (at(t, i, '\\qquad')) return { keep: cur, start: '', skip: 5 };
+      if (nar && t.startsWith(':\\quad', i)) return { keep: cur + ':', start: '', skip: 5 };
+      const op = cur.trim() && ['\\Longrightarrow', '\\Rightarrow', '\\iff', '\\longrightarrow'].find(o => at(t, i, o));
+      return nar && op ? { keep: cur, start: op, skip: op.length - 1 } : null;
+    });
+    if (nar) parts = parts.flatMap(p => p.length < 40 ? [p] : splitTex(p, (t, i, cur) =>
+      cur.replace(/\\[a-zA-Z]+|[{}\s]/g, 'x').length > 16 && RELS.some(o => at(t, i, o)) ? { keep: cur, start: '', skip: 0, again: true } : null));
+    return parts.length > 1 ? '\\begin{gathered}' + parts.join('\\\\[3pt]') + '\\end{gathered}' : tex;
+  }
+  const disp = m => `<div class="disp">\\[${brk(m).replace(/</g, '\\lt ')}\\]</div>`;
+  function math(root) {
+    if (window.renderMathInElement) renderMathInElement(root, { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false,
+      macros: { '\\tg': '\\operatorname{tg}', '\\cotg': '\\operatorname{cotg}', '\\arctg': '\\operatorname{arctg}', '\\arccotg': '\\operatorname{arccotg}', '\\sgn': '\\operatorname{sgn}', '\\R': '\\mathbb{R}', '\\N': '\\mathbb{N}' } });
+  }
+  const mount = (el, html) => { el.innerHTML = html; math(el); initFigs(el); };
+  const figs = x => (x.figs || []).map(figHTML).join('');
+  const link = id => byId[id] ? `<a href="#/dukaz/${id}">${byId[id].no}${/^(Věta|Příklad)$/.test(byId[id].no) ? ': ' + byId[id].name : ''}</a>` : '';
+  const list = a => { a = [].concat(a || []); return a.length > 1 ? `<ul>${a.map(x => `<li>${txt(x)}</li>`).join('')}</ul>` : `<p>${txt(a[0])}</p>`; };
+  const box = (t, html, c = '') => html ? `<div class="box ${c}"><h4>${t}</h4>${html}</div>` : '';
+  const qa = (a, t = 'Doplňující otázky') => a && a.length ? `<h2 class="sub">${t}</h2>${a.map(([q, o]) => `<details class="qa"><summary>${txt(q)}</summary><div>${txt(o)}</div></details>`).join('')}` : '';
+  const back = (h, t) => `<div class="row backrow"><a class="btn" href="${h}">← ${t}</a></div>`;
+
+  /* ---------- obsah důkazu (sdílí stránka důkazu i zkouška) ---------- */
+  const stmtHTML = p => `<div class="stmt">${/^\s*</.test(p.stmt) ? txt(p.stmt) : `<p>${txt(p.stmt)}</p>`}</div>`;
+  function stepsHTML(p) {
+    let g = null;
+    return p.steps.map(s => {
+      const h = s.g && s.g !== g ? `<h3 class="grp">${txt(s.g)}</h3>` : ''; g = s.g || g;
+      return `<div class="st">${h}<div class="step"><h5>${txt(s.h)}</h5>${s.p ? `<p>${txt(s.p)}</p>` : ''}${s.m ? disp(s.m) : ''}${s.why ? `<p class="why">${txt(s.why)}</p>` : ''}${s.use && s.use.length ? `<p class="why">Používá: ${s.use.map(link).join(', ')}</p>` : ''}</div></div>`;
+    }).join('') + (p.end ? `<p class="qed">${txt(p.end)}</p>` : '');
+  }
+  const termHTML = k => `<div class="stmt">${txt(k.def)}</div>${box('Vlastními slovy', `<p>${txt(k.say)}</p>`)}${box('Příklad', `<p>${txt(k.ex)}</p>`)}${box('Co příklad není', `<p>${txt(k.non)}</p>`)}${k.neg ? box('Negace', `<p>${txt(k.neg)}</p>`) : ''}${box('Pozor', list(k.pit), 'note')}`;
+
+  /* ---------- umím / neumím ---------- */
+  const knownBtn = c => `<button type="button" data-known="${c}" class="${S.known[c] ? 'primary' : ''}" aria-pressed="${!!S.known[c]}">${S.known[c] ? '✓ Umím' : 'Označit jako umím'}</button>`;
+  const cnt = a => a.filter(c => S.known[c]).length;
+  const st = c => S.known[c] ? '<span class="st known">✓ umím</span>' : '<span class="st"></span>';
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-known]'); if (!b) return;
+    const c = b.dataset.known; if (S.known[c]) delete S.known[c]; else S.known[c] = 1; save();
+    b.outerHTML = knownBtn(c); const n = $(`[data-known="${c}"]`); if (n) n.focus();
+  });
+
+  /* ---------- úvod ---------- */
+  function home() {
+    const L = ids('L').map(i => 'p:' + i), T = ids('T').map(i => 'p:' + i), all = [...L, ...T];
+    const row = (h, fig, t, sub, c) => `<a class="lrow" href="${h}"><span class="fig">${fig}</span><span><h3>${t}</h3><span class="sub">${sub}</span>${c ? `<span class="meter" style="display:block"><i style="width:${100 * cnt(c) / c.length}%"></i></span><span class="sub">umím ${cnt(c)} z ${c.length}</span>` : ''}</span></a>`;
+    mount(main, `<section class="head m1-head"><div class="wrap"><p class="kicker">Matematika 1 · FSV UK · ústní část</p><h1>Teorie</h1>
+      <p class="lead">Důkazy krok za krokem, definice na kartičkách a náhodná ústní zkouška podle oficiálního vzoru.</p>
+      <div class="facts"><span><b>${all.length}</b> vět s důkazem</span><span><b>${KEYS.length + DEFS.length}</b> pojmů a definic</span><span><b>${uniq(PROOFS.flatMap(p => p.figs)).length}</b> obrázků k důkazům</span><span><b>${AI_B.length}</b> bonusů od AI</span></div></div></section>
+      <h2 class="sec-title" style="margin-top:0">Důkazy</h2><div class="ledger">
+      ${row('#/dukazy/L', L.length, 'Lehčí důkazy', 'Věty s lehčím důkazem, otázka 3 u zkoušky.', L)}${row('#/dukazy/T', T.length, 'Těžší důkazy', 'Věty s obtížnějším důkazem, otázka 4 u zkoušky.', T)}</div>
+      <h2 class="sec-title">Kartičky</h2><div class="ledger">${Object.entries(DECKS).map(([k, d]) => row('#/karticky/' + k, d.c.length, d.t, d.sub, d.c)).join('')}</div>
+      <section class="testpanel"><div><h2>Náhodná ústní</h2><p>Klíčový pojem, dvě definice a znění věty, jeden lehčí a jeden těžší důkaz. Piš na papír, pak odkryj řešení a oboduj se.</p><a class="btn primary" href="#/ustni">${S.exam && !S.exam.saved ? 'Pokračovat ve zkoušce' : 'Vylosovat zadání'}</a></div><div class="pts">50<small>bodů, na úspěch víc než 25. Příprava 40 minut.</small></div></section>
+      <h2 class="sec-title">Bonusy</h2><div class="ledger">${row('#/bonusy', AI_B.length, 'Které implikace platí?', 'Úlohy vymyslela AI podle jednoho oficiálního vzoru. U zkoušky mohou vypadat úplně jinak.')}</div>
+      <h2 class="sec-title">Další</h2><div class="more"><a class="btn" href="#/dukazy">Všechny věty</a><a class="btn" href="#/pojmy">Všechny pojmy a definice</a><a class="btn" href="index.html">Početní příklady</a><a class="btn" href="https://www2.karlin.mff.cuni.cz/~barta/FSV/mat1/mat1_pozadavky.html">Oficiální požadavky</a></div>`);
+  }
+
+  /* ---------- seznam důkazů ---------- */
+  const F = { k: 'all', ch: 'all', un: false };
+  function proofs(k) {
+    F.k = k && KIND_NAME[k] ? k : 'all';
+    const draw = () => {
+      const show = PROOFS.filter(p => (F.k === 'all' || kind(p.id) === F.k) && (F.ch === 'all' || p.ch === F.ch) && !(F.un && S.known[pkey(p.id)]));
+      let ch = null;
+      mount($('#out'), show.length ? show.map(p => { const h = p.ch !== ch ? `${ch ? '</ul>' : ''}<h2 class="sub">${PROOF_CH[p.ch]}</h2><ul class="items">` : ''; ch = p.ch;
+        return h + `<li><a href="#/dukaz/${p.id}"><span class="no">${p.no}</span><span><b>${p.name}</b><br><span class="no">${KIND_NAME[kind(p.id)]}</span></span>${st(pkey(p.id))}</a></li>`; }).join('') + '</ul>' : '<p class="empty">Nic neodpovídá filtru.</p>');
+      $$('.seg button').forEach(b => { const on = b.dataset.k === F.k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    };
+    mount(main, back('#/', 'Teorie') + `<h1 class="page-title">Věty a důkazy</h1><div class="filters"><div class="seg" role="group" aria-label="Typ věty">${[['all', 'Vše'], ['L', 'Lehčí'], ['T', 'Těžší'], ['B', 'Jen znění'], ['X', 'Mimo seznam']].map(([a, b]) => `<button type="button" data-k="${a}">${b}</button>`).join('')}</div>
+      <label>Kapitola <select id="f-ch"><option value="all">všechny</option>${Object.entries(PROOF_CH).map(([a, b]) => `<option value="${a}"${F.ch === a ? ' selected' : ''}>${b}</option>`).join('')}</select></label>
+      <label><input type="checkbox" id="f-un"${F.un ? ' checked' : ''}> jen to, co ještě neumím</label></div><div id="out" class="col"></div>`);
+    $$('.seg button').forEach(b => b.onclick = () => { F.k = b.dataset.k; history.replaceState(null, '', '#/dukazy' + (F.k === 'all' ? '' : '/' + F.k)); draw(); });
+    $('#f-ch').onchange = e => { F.ch = e.target.value; draw(); }; $('#f-un').onchange = e => { F.un = e.target.checked; draw(); };
+    draw();
+  }
+
+  /* ---------- jeden důkaz ---------- */
+  function proof(id) {
+    const p = byId[id]; if (!p) return notFound();
+    const k = kind(id), fam = PROOFS.filter(q => kind(q.id) === k), i = fam.indexOf(p), hasP = p.steps.length > 0;
+    mount(main, back('#/dukazy' + (F.k === 'all' ? '' : '/' + F.k), 'Věty') + `<article class="col"><div class="meta"><span class="chip">${KIND_NAME[k]}</span><span>${p.no}</span><span>${PROOF_CH[p.ch]}</span></div><h1 class="page-title">${p.name}</h1>
+      ${k === 'X' ? '<p class="notice">Tato věta není v oficiálním seznamu požadavků. Je tu proto, že se o ni opírají jiné důkazy, nebo jako doplněk.</p>' : ''}
+      ${k === 'B' && hasP ? '<p class="notice">U zkoušky stačí znění. Důkaz je tu navíc pro pochopení.</p>' : ''}
+      ${box('Znění', stmtHTML(p), 'answer')}${box('Jednoduše', `<p>${txt(p.plain)}</p>`)}${figs(p)}
+      ${box(hasP ? 'Myšlenka důkazu' : 'Co umět', `<p>${txt(p.idea)}</p>`)}
+      ${p.need && p.need.length ? `<div class="need"><b>Potřebuješ znát:</b>${p.need.map(n => n.ref ? `<a href="#/dukaz/${n.ref}">${txt(n.t)}</a>` : `<span>${txt(n.t)}</span>`).join('')}</div>` : ''}
+      ${hasP ? `<h2 class="sub">Důkaz</h2>${p.method ? `<p class="muted small">Metoda: ${p.method.map(txt).join(', ')}</p>` : ''}${p.goal ? `<p><b>Cíl:</b></p>${disp(p.goal)}` : ''}
+        <div class="actions" style="margin-top:0"><button type="button" id="mode">Krok po kroku</button></div><div class="steps">${stepsHTML(p)}</div>
+        <div class="actions" id="stepper" hidden><button type="button" class="primary" id="next">Další krok</button><span class="muted small" id="pos" aria-live="polite"></span></div>` : ''}
+      ${p.say ? box('Jak to říct u zkoušky', `<p>${txt(p.say)}</p>`) : ''}${p.pit ? box('Pozor', list(p.pit), 'note') : ''}${qa(p.ask)}
+      <div class="actions">${knownBtn(pkey(id))}</div>
+      <nav class="pn" aria-label="Další věty">${i > 0 ? `<a href="#/dukaz/${fam[i - 1].id}">← ${fam[i - 1].no}: ${fam[i - 1].name}</a>` : '<span></span>'}${i < fam.length - 1 ? `<a href="#/dukaz/${fam[i + 1].id}">${fam[i + 1].no}: ${fam[i + 1].name} →</a>` : ''}</nav></article>`);
+    if (!hasP) return;
+    const parts = $$('.steps > *'), N = p.steps.length; let on = false, n = 0;
+    const upd = () => { parts.forEach((x, j) => { x.hidden = on && j >= (n === N ? N + 1 : n); }); $('#stepper').hidden = !on || n === N; $('#pos').textContent = n === N ? '' : `krok ${n} z ${N}, zkus říct další dřív, než ho odkryješ`; $('#mode').textContent = on ? 'Ukázat celý důkaz' : 'Krok po kroku'; };
+    $('#mode').onclick = () => { on = !on; n = on ? 1 : N; upd(); };
+    $('#next').onclick = () => { n++; upd(); if (n === N) $('#mode').focus(); };
+  }
+
+  /* ---------- pojmy ---------- */
+  function terms() {
+    const li = (c, k) => `<li><a href="#/pojem/${c}${k.id}"><span class="no">${c === 'k:' ? 'klíčový pojem' : 'definice'}</span><span><b>${k.t}</b><br><span class="no">${txt(k.short)}</span></span>${st(c + k.id)}</a></li>`;
+    mount(main, back('#/', 'Teorie') + `<h1 class="page-title">Pojmy a definice</h1><div class="col"><h2 class="sub">Klíčové pojmy</h2><ul class="items">${KEYS.map(k => li('k:', k)).join('')}</ul>${DEF_GROUPS.map(([g, l]) => `<h2 class="sub">${g}</h2><ul class="items">${l.map(k => li('d:', k)).join('')}</ul>`).join('')}</div>`);
+  }
+  function term(c) {
+    const isK = c[0] === 'k', k = (isK ? keyById : defById)[c.slice(2)]; if (!k) return notFound();
+    mount(main, back('#/pojmy', 'Pojmy a definice') + `<article class="col"><div class="meta"><span class="chip">${isK ? 'klíčový pojem' : 'definice'}</span>${k.g ? `<span>${k.g}</span>` : ''}</div><h1 class="page-title">${k.t}</h1>${termHTML(k)}${figs(k)}${qa(k.ask)}
+      ${k.rel && k.rel.length ? `<div class="need"><b>Souvisí:</b>${k.rel.map(link).join('')}</div>` : ''}<div class="actions">${knownBtn(c)}</div></article>`);
+  }
+
+  /* ---------- kartičky ---------- */
+  let keys = null;
+  function cards(d) {
+    const D = DECKS[d]; if (!D) return notFound();
+    let all = false, q = [], open = false, done = 0, total = 0;
+    const face = c => { const id = c.slice(2); if (c[0] === 'v') { const p = byId[id]; return { t: p.name, s: p.no, q: 'Řekni přesné znění včetně předpokladů.', b: stmtHTML(p) + box('Jednoduše', `<p>${txt(p.plain)}</p>`), l: `#/dukaz/${id}`, ln: p.steps.length ? 'Důkaz' : 'Detail' }; }
+      const k = (c[0] === 'k' ? keyById : defById)[id]; return { t: k.t, s: c[0] === 'k' ? 'klíčový pojem' : 'definice', q: 'Řekni přesnou definici a jeden příklad.', b: `<div class="stmt">${txt(k.def)}</div>` + box('Vlastními slovy', `<p>${txt(k.say)}</p>`) + box('Příklad', `<p>${txt(k.ex)}</p>`) + box('Co příklad není', `<p>${txt(k.non)}</p>`), l: `#/pojem/${c}`, ln: 'Detail' }; };
+    const start = a => { all = a; q = pick(a ? D.c : D.c.filter(c => !S.known[c]), 999); total = q.length; done = 0; open = false; draw(); };
+    const draw = foc => {
+      const head = back('#/', 'Teorie') + `<h1 class="page-title">${D.t}</h1><p class="muted small">umím ${cnt(D.c)} z ${D.c.length}${q.length ? ` · v tomto kole zbývá ${q.length}` : ''}</p>`;
+      if (!q.length) { mount(main, head + `<div class="flash"><div class="front"><h2>${total ? 'Hotovo' : 'Všechno umíš'}</h2><p>${total ? `Prošel jsi všech ${total} kartiček.` : 'V balíčku nezbývá žádná neznámá kartička.'}</p></div></div><div class="actions"><button type="button" class="primary" id="again">Zopakovat celý balíček</button><a class="btn" href="#/">Zpět</a></div>`); $('#again').onclick = () => start(true); return; }
+      const f = face(q[0]);
+      mount(main, head + `<div class="flash" tabindex="-1">${open ? `<h2 class="back-h">${f.t}</h2><div class="back">${f.b}</div>` : `<div class="front"><span class="muted small">${f.s}</span><h2>${f.t}</h2><span class="muted">${f.q}</span></div>`}</div>
+        <div class="actions">${open ? '<button type="button" id="no">Neumím</button><button type="button" class="primary" id="yes">Umím</button>' : '<button type="button" class="primary" id="flip">Otočit</button>'}<a class="btn" href="${f.l}">${f.ln}</a></div>
+        <p class="muted small">Klávesy: mezerník otočí, 1 = neumím, 2 = umím. Co neumíš, se v kole brzy vrátí.</p>`);
+      if (open) { $('#no').onclick = () => ans(false); $('#yes').onclick = () => ans(true); } else $('#flip').onclick = flip;
+      if (foc) (open ? $('.flash') : $('#flip')).focus({ preventScroll: true });
+    };
+    const flip = () => { open = true; draw(true); };
+    const ans = ok => { const c = q.shift(); if (ok) { S.known[c] = 1; done++; } else { delete S.known[c]; q.splice(Math.min(3, q.length), 0, c); } save(); open = false; draw(true); };
+    keys = e => { if (!q.length || e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === ' ' && !open && !e.target.closest('button, a, input, select')) { e.preventDefault(); flip(); } else if (open && (e.key === '1' || e.key === '2')) ans(e.key === '2'); };
+    start(false);
+  }
+
+  /* ---------- náhodná ústní ---------- */
+  const MIN = 40;
+  function newExam() {
+    const q3 = pick(REQ.L)[0], q4 = pick(REQ.T)[0], not = [q3[0], q4[0]];
+    S.exam = { k: pick(KEYS)[0].id, d: pick(DEFS, 2).map(x => x.id), s: pick(uniq([...ids('L'), ...ids('T'), ...ids('B')]).filter(i => !not.includes(i)))[0], l: q3, t: q4, b: pick(AI_B)[0].id, t0: Date.now(), done: false, sc: { k: null, q2: 0, q3: 0, q4: 0, b: 0 } }; save();
+  }
+  let tick = null;
+  function exam() {
+    const X = S.exam;
+    if (!X || !keyById[X.k] || !byId[X.s] || !X.d.every(i => defById[i]) || !byId[X.l[0]] || !byId[X.t[0]] || !bonusById[X.b]) {
+      S.exam = null;
+      mount(main, back('#/', 'Teorie') + `<article class="card"><h2>Náhodná ústní</h2><p>Zadání má stejnou stavbu jako oficiální vzor. Na přípravu je ${MIN} minut bez pomůcek.</p>
+        <ul><li><b>1.</b> Definice klíčového pojmu. Body nemá, ale bez ní zkouška končí.</li><li><b>2.</b> Dvě definice a znění jedné věty, 14 bodů.</li><li><b>3.</b> Znění a lehčí důkaz, 13 bodů.</li><li><b>4.</b> Znění a těžší důkaz, 23 bodů.</li><li><b>Bonus.</b> Implikace, 10 bodů, počítá se až nad 25 bodů. Zadání bonusu je od AI.</li></ul>
+        <p class="muted small">Bodování je orientační, řiď se tím, co řekne přednášející.</p><div class="actions"><button type="button" class="primary" id="go">Vylosovat zadání</button></div></article>${hist()}`);
+      $('#go').onclick = () => { newExam(); exam(); window.scrollTo(0, 0); }; return;
+    }
+    const head = (n, t, pts) => `<h2 class="q-h">${n}</h2><div class="meta"><span>${pts}</span></div><p class="stmt">${t}</p>`;
+    const sol = h => X.done ? h : '';
+    const range = (k, max) => sol(`<div class="score"><label for="r-${k}">Moje body</label><input type="range" id="r-${k}" data-sc="${k}" min="0" max="${max}" value="${X.sc[k]}"><output>${X.sc[k]}</output><span class="muted">z ${max}</span></div>`);
+    const prf = ([id]) => sol(`${box('Znění', stmtHTML(byId[id]), 'answer')}<h3 class="grp">Důkaz</h3><div class="steps">${stepsHTML(byId[id])}</div><p><a href="#/dukaz/${id}">Celá stránka věty s obrázkem</a></p>`);
+    const K = keyById[X.k], v = byId[X.s];
+    mount(main, back('#/', 'Teorie') + `<div class="testbar row"><span class="timer" id="timer" role="timer"></span><span class="muted small">příprava ${MIN} minut</span><span class="spacer"></span>${X.done ? '' : '<button type="button" class="primary" id="fin">Odkrýt řešení</button>'}<button type="button" id="new">Nové zadání</button></div>
+      <section class="card">${head('Otázka 1', `Definuj pojem: <b>${K.t}</b>.`, 'klíčový pojem, bez bodů, ale povinný')}${sol(`<div class="box answer">${termHTML(K)}</div>${qa(K.ask, 'Možné doplňující otázky')}<div class="score"><span>Uměl(a) jsem to?</span><button type="button" data-k1="1" class="${X.sc.k === true ? 'primary' : ''}" aria-pressed="${X.sc.k === true}">Ano</button><button type="button" data-k1="0" class="${X.sc.k === false ? 'primary' : ''}" aria-pressed="${X.sc.k === false}">Ne</button></div>`)}</section>
+      <section class="card">${head('Otázka 2', `Definuj pojmy: <b>${X.d.map(i => defById[i].t).join('</b> a <b>')}</b>. Vyslov větu: <b>${v.name}</b>.`, '14 bodů: 3 za každé znění, 5 za doplňující otázky')}${sol(X.d.map(i => `<h3 class="grp">${defById[i].t}</h3>${termHTML(defById[i])}`).join('') + `<h3 class="grp">${v.no}: ${v.name}</h3>${stmtHTML(v)}`)}${range('q2', 14)}</section>
+      <section class="card">${head('Otázka 3', `Vyslov a dokaž: <b>${X.l[1]}</b>.`, '13 bodů: 3 znění, 10 důkaz')}${prf(X.l)}${range('q3', 13)}</section>
+      <section class="card">${head('Otázka 4', `Vyslov a dokaž: <b>${X.t[1]}</b>.`, '23 bodů: 3 znění, 20 důkaz')}${prf(X.t)}${range('q4', 23)}</section>
+      <section class="card">${head('Bonus', 'Rozhodni, které implikace mezi tvrzeními platí. Závěry zdůvodni.', '10 bodů, nepovinný')}${AI_NOTE}${bonusTask(bonusById[X.b])}${sol(bonusSol(bonusById[X.b]))}${range('b', 10)}</section>
+      ${sol('<section class="card" id="res"></section>')}`);
+    const tm = () => { const el = $('#timer'); if (!el) return; const r = Math.max(0, MIN * 60 - Math.floor((Date.now() - X.t0) / 1000)); el.textContent = X.done ? 'Řešení' : r ? `${String(Math.floor(r / 60)).padStart(2, '0')}:${String(r % 60).padStart(2, '0')}` : 'Čas vypršel'; el.classList.toggle('low', !X.done && r < 300); };
+    tm(); if (!X.done) tick = setInterval(tm, 1000);
+    if (!X.done) $('#fin').onclick = () => { X.done = true; save(); clearInterval(tick); exam(); window.scrollTo(0, 0); };
+    let sure = false; $('#new').onclick = e => { if (!sure && !X.saved) { sure = true; e.target.textContent = 'Opravdu zahodit?'; return; } S.exam = null; save(); clearInterval(tick); exam(); window.scrollTo(0, 0); };
+    if (!X.done) return;
+    const res = () => {
+      const b = X.sc.q2 + X.sc.q3 + X.sc.q4, tot = b + (b > 25 ? X.sc.b : 0), ok = X.sc.k === true && b > 25;
+      $('#res').innerHTML = `<h2>${X.sc.k === null ? 'Výsledek' : ok ? 'Prošlo' : 'Neprošlo'}</h2><p class="stmt"><b>${tot}</b> bodů${b > 25 && X.sc.b ? ` (${b} + ${X.sc.b} bonus)` : ' z 50'}. ${X.sc.k === null ? 'Nejdřív označ, jestli jsi uměl(a) klíčový pojem.' : X.sc.k ? (ok ? 'Klíčový pojem umíš a máš víc než 25 bodů.' : 'Klíčový pojem umíš, ale chybí body. Potřebuješ víc než 25.') : 'Bez klíčového pojmu zkouška končí, body nerozhodují.'}</p>${b <= 25 && X.sc.b ? '<p class="muted small">Bonus se počítá až nad 25 bodů.</p>' : ''}<div class="actions"><button type="button" class="primary" id="sv" ${X.saved || X.sc.k === null ? 'disabled' : ''}>${X.saved ? 'Uloženo' : 'Uložit výsledek'}</button></div>`;
+      $('#sv').onclick = () => { S.hist.unshift({ at: Date.now(), tot, ok }); S.hist = S.hist.slice(0, 30); X.saved = true; save(); exam(); $('#res').scrollIntoView(); };
+    };
+    $$('[data-sc]').forEach(r => { r.disabled = !!X.saved; r.oninput = () => { X.sc[r.dataset.sc] = +r.value; r.nextElementSibling.textContent = r.value; save(); res(); }; });
+    $$('[data-k1]').forEach(b => { b.disabled = !!X.saved; b.onclick = () => { X.sc.k = b.dataset.k1 === '1'; save(); $$('[data-k1]').forEach(c => { const on = c === b; c.classList.toggle('primary', on); c.setAttribute('aria-pressed', on); }); res(); }; });
+    res();
+  }
+  const hist = () => S.hist.length ? `<h2 class="sub">Předchozí pokusy</h2><table class="list hist"><thead><tr><th>Datum</th><th>Body</th><th>Výsledek</th></tr></thead><tbody>${S.hist.map(h => `<tr style="cursor:default"><td>${new Date(h.at).toLocaleDateString('cs-CZ')}</td><td>${+h.tot}</td><td>${h.ok ? 'prošlo' : 'neprošlo'}</td></tr>`).join('')}</tbody></table>` : '';
+
+  /* ---------- bonusy ---------- */
+  const AI_NOTE = '<div class="ai"><b>Vygenerovala AI</b>Tuto úlohu ani její řešení nevytvořil přednášející. Vznikla podle jediného zveřejněného vzoru, takže skutečný bonus může být z jiného tématu, jinak těžký i jinak zadaný. Řešení si ověř.</div>';
+  const PAIRS = []; for (let i = 1; i < 5; i++) for (let j = 1; j < 5; j++) if (i !== j) PAIRS.push('' + i + j);
+  const bonusTask = b => `<div class="stmt"><p>${txt(b.set)}</p><ol class="tv">${b.tv.map((t, i) => `<li><b>(${i + 1})</b><span>${txt(t)}</span></li>`).join('')}</ol></div>`;
+  const bonusSol = (b, g) => `<h3 class="grp">Řešení</h3>${PAIRS.map(k => { const [ok, w] = b.imp[k]; return `<div class="imp-r"><h5>(${k[0]}) ${ok ? '⇒' : '⇏'} (${k[1]}) <span class="${ok ? 'v' : 'w'}">${ok ? 'platí' : 'neplatí'}</span>${g ? (g[k] === undefined ? '' : g[k] === ok ? ' · trefa ✓' : ' · tvůj odhad byl opačný ✗') : ''}</h5><div>${txt(w)}</div></div>`; }).join('')}${box('Pointa', `<p>${txt(b.tip)}</p>`)}`;
+  function bonuses() {
+    const li = b => `<li><a href="#/bonus/${b.id}"><span class="no">${b.official ? 'oficiální vzor' : 'AI ' + b.id.slice(1)}${b.hard ? ' · těžší' : ''}</span><span><b>${b.t}</b><br><span class="no">${b.ch}</span></span><span class="st${S.bonus[b.id] !== undefined ? ' known' : ''}">${S.bonus[b.id] !== undefined ? S.bonus[b.id] + ' / 12' : ''}</span></a></li>`;
+    mount(main, back('#/', 'Teorie') + `<h1 class="page-title">Které implikace platí?</h1>${AI_NOTE}<div class="col"><p>U každé úlohy rozhodni o všech dvanácti implikacích. Platnou dokaž, neplatnou vyvrať protipříkladem.</p><h2 class="sub">Zadání od přednášejícího</h2><ul class="items">${BONUSY.filter(b => b.official).map(li).join('')}</ul><h2 class="sub">Úlohy od AI</h2><ul class="items">${AI_B.map(li).join('')}</ul></div>`);
+  }
+  function bonus(id) {
+    const b = bonusById[id]; if (!b) return notFound(); const g = {}, i = BONUSY.indexOf(b), nx = BONUSY[i + 1];
+    mount(main, back('#/bonusy', 'Bonusy') + `<article class="col"><div class="meta"><span class="chip">${b.official ? 'oficiální vzor' : 'od AI'}</span><span>${b.ch}</span></div><h1 class="page-title">${b.t}</h1>
+      ${b.official ? `<div class="ai"><b>Zadání oficiální, řešení od AI</b>${txt(b.warn)}</div>` : AI_NOTE}${bonusTask(b)}
+      <h2 class="sub">Tvůj odhad</h2><div class="imps">${PAIRS.map(k => `<div class="im"><span>(${k[0]}) ⇒ (${k[1]})</span><span class="seg" role="group" aria-label="(${k[0]}) implikuje (${k[1]})"><button type="button" data-i="${k}" data-v="1" aria-pressed="false">platí</button><button type="button" data-i="${k}" data-v="0" aria-pressed="false">neplatí</button></span></div>`).join('')}</div>
+      <div class="actions"><button type="button" class="primary" id="chk">Zkontrolovat a ukázat řešení</button><span class="muted small" id="left" aria-live="polite"></span></div><div id="sol"></div>
+      ${nx ? `<nav class="pn"><span></span><a href="#/bonus/${nx.id}">${nx.t} →</a></nav>` : ''}</article>`);
+    $$('[data-i]').forEach(x => x.onclick = () => { g[x.dataset.i] = +x.dataset.v; $$(`[data-i="${x.dataset.i}"]`).forEach(y => { y.classList.toggle('on', y === x); y.setAttribute('aria-pressed', y === x); }); $('#left').textContent = `rozhodnuto ${Object.keys(g).length} z 12`; });
+    $('#chk').onclick = () => {
+      const n = PAIRS.filter(k => g[k] === b.imp[k][0]).length, full = Object.keys(g).length === 12;
+      if (full) { S.bonus[id] = Math.max(n, S.bonus[id] ?? 0); save(); }
+      $$('[data-i]').forEach(x => { x.disabled = true; }); $('#chk').hidden = true; $('#left').textContent = Object.keys(g).length ? `Správně ${n} z ${Object.keys(g).length} rozhodnutých.` : 'Řešení bez odhadu.';
+      mount($('#sol'), bonusSol(b, g));
+    };
+  }
+
+  /* ---------- router ---------- */
+  const notFound = () => mount(main, back('#/', 'Teorie') + '<p class="empty">Tahle stránka neexistuje.</p>');
+  const ROUTES = { '': home, dukazy: proofs, dukaz: proof, pojmy: terms, pojem: term, karticky: cards, ustni: () => { if (S.exam && S.exam.saved) { S.exam = null; save(); } exam(); }, bonusy: bonuses, bonus };
+  let first = true;
+  function route() {
+    clearInterval(tick); keys = null;
+    const raw = location.hash.replace(/^#\/?/, ''); if (raw === 'main') return;
+    let [r, a] = raw.split('/'); try { a = decodeURIComponent(a || ''); } catch (e) { a = ''; }
+    (Object.prototype.hasOwnProperty.call(ROUTES, r) ? ROUTES[r] : notFound)(a);
+    const h = $('h1', main) || $('h2', main); document.title = (h && r ? h.textContent + ' · ' : '') + 'Matematika 1 · teorie k ústní';
+    if (!first) { window.scrollTo(0, 0); main.focus({ preventScroll: true }); } first = false;
+  }
+  window.addEventListener('hashchange', route);
+  /* jiný panel uložil pokrok: převzít, ať ho tenhle nepřepíše */
+  window.addEventListener('storage', e => { if (e.key !== KEY && e.key !== null) return; Object.assign(S, EMPTY(), load()); if (location.hash.startsWith('#/ustni')) { clearInterval(tick); exam(); } });
+  document.addEventListener('keydown', e => { if (keys) keys(e); });
+  $('#skip').onclick = e => { e.preventDefault(); main.focus(); };
+  ZALOHA.bind();
+  $('#btn-theme').onclick = () => {
+    const c = document.documentElement, cur = c.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'), n = cur === 'dark' ? 'light' : 'dark';
+    c.setAttribute('data-theme', n); try { localStorage.setItem('theme', n); } catch (e) {}
+  };
+  route();
+})();

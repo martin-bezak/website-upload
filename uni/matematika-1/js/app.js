@@ -110,6 +110,8 @@
           <a class="btn primary" href="#/test/new">Začít písemku</a></div>
         <div class="pts">50<small>bodů, na úspěch víc než 25</small></div>
       </section>`;
+    html += `<h2 class="sec-title">Ústní část</h2><div class="ledger"><a class="lrow" href="teorie.html">
+        <span class="fig">45</span><div><h3>Důkazy a teorie</h3><span class="sub">Věty s důkazem krok za krokem a interaktivními obrázky, definice na kartičkách, náhodná ústní zkouška a bonusové implikace</span></div></a></div>`;
     html += `<h2 class="sec-title">Další</h2><div class="more">
       <a class="btn" href="#/tahak">Tahák: známé limity a postupy</a>
       <a class="btn" href="#/list/all">Seznam všech příkladů</a>
@@ -392,37 +394,6 @@
       <table class="list"><thead><tr><th>Zdroj</th><th>Rok</th><th>posl / fce / der / prům</th><th>Soubor</th></tr></thead><tbody>${rows}</tbody></table>`;
   }
 
-  // ---------- záloha pokroku ----------
-  function exportProgress() {
-    const blob = new Blob([JSON.stringify(state, null, 1)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'm1-pokrok-' + new Date().toISOString().slice(0, 10) + '.json';
-    a.click();
-  }
-  function importProgress() {
-    const inp = document.createElement('input');
-    inp.type = 'file'; inp.accept = '.json,application/json';
-    inp.onchange = () => {
-      const r = new FileReader();
-      r.onload = () => {
-        try {
-          const s = JSON.parse(r.result);
-          if (!s.status) throw new Error('neplatný soubor');
-          if (!Array.isArray(s.tests)) delete s.tests;
-          const merged = Object.assign(loadState(), s);
-          merged.filter = Object.assign({ mode: 'new', lecturer: '', sbirky: true }, merged.filter || {});
-          try { localStorage.setItem(LS_KEY, JSON.stringify(merged)); } catch (e) { /* ignore */ }
-          state = merged; save();
-          route();
-          alert('Pokrok načten.');
-        } catch (e) { alert('Soubor se nepodařilo načíst: ' + e.message); }
-      };
-      r.readAsText(inp.files[0]);
-    };
-    inp.click();
-  }
-
   // ---------- směrování ----------
   function route() {
     if (location.hash && !location.hash.startsWith('#/')) return;   // např. #main ze skip odkazu
@@ -445,8 +416,7 @@
   window.addEventListener('hashchange', route);
   $('#skip').onclick = e => { e.preventDefault(); main.focus(); };
   window.addEventListener('storage', e => { if (e.key === LS_KEY) { state = loadState(); updateHeader(); } });
-  $('#btn-export').onclick = exportProgress;
-  $('#btn-import').onclick = importProgress;
+  ZALOHA.bind();   // záloha pokroku, společná s teorií (js/zaloha.js)
   // Režim světlý/tmavý: stejná volba jako na celém webu (localStorage 'theme')
   $('#btn-theme').onclick = () => {
     const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');

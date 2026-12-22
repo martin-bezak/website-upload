@@ -150,7 +150,7 @@ PROOFS.push(
     { g: 'Jednoznačnost', h: 'Jiné celé číslo podmínku nesplní', p: R`Je-li \(k'\neq k\) celé, je buď \(k'\le k-1\), a pak \(k'+1\le k\le r\), nebo \(k'\ge k+1>r\). V obou případech \(k'\) podmínku \(k'\le r\lt k'+1\) nesplní.` }
   ],
   end: 'Celá část existuje a je jediná.',
-  say: 'Vezmu M = celá čísla ≤ r. Je neprázdná, jinak by ℤ bylo zdola omezené s infimem g, a protože m − 1 ≥ g pro všechna m, byla by g + 1 větší dolní závora, spor. M je shora omezená r, takže má supremum G. G − 1 není horní závora, proto existuje k ∈ M s k > G − 1. Pak k ≤ r a k + 1 > G, takže k + 1 ∉ M, tedy k + 1 > r. Jiné celé číslo je o 1 menší nebo větší a nevyhoví.',
+  say: 'Vezmu M = celá čísla ≤ r. Je neprázdná, jinak by ℤ bylo zdola omezené s infimem g, a protože m − 1 ≥ g pro všechna m, byla by g + 1 větší dolní závora, spor. M je shora omezená r, takže má supremum G. G − 1 není horní závora, proto existuje k ∈ M s k > G − 1. Pak k ≤ r a k + 1 > G, takže k + 1 ∉ M, tedy k + 1 > r. Jiné celé číslo je aspoň o 1 menší nebo větší a nevyhoví.',
   pit: ['V požadavcích je tato věta mezi větami bez důkazu. Důkaz je tu navíc pro pochopení.', 'Archimédovu vlastnost tu použít nesmíš. Dokazuje se až z celé části.'] },
 
 { id: 'v6', no: 'Věta 6', name: 'Archimédova vlastnost', ch: 'uvod',
@@ -271,7 +271,7 @@ PROOFS.push(
     { h: 'Nevlastní limita stejně', m: R`A=+\infty:\quad k\ge n_0\ \Longrightarrow\ n_k\ge n_0\ \Longrightarrow\ b_k=a_{n_k}>K`, why: 'Ke K najdu n₀ z definice aₙ → +∞ a zase použiju nₖ ≥ k. Pro −∞ s opačnou nerovností.' }
   ],
   end: 'bₖ → A. Pro A = ±∞ stejně s podmínkou aₙ > K.',
-  say: 'Nejdřív indukcí nₖ ≥ k. Ke každému ε najdu n₀ z limity aₙ. Pro k ≥ n₀ je nₖ ≥ k ≥ n₀, takže |bₖ − A| = |a_{nₖ} − A| < ε. Podposloupnost má tedy stejnou limitu.',
+  say: 'Nejdřív indukcí nₖ ≥ k. Ke každému ε najdu n₀ z limity aₙ. Pro k ≥ n₀ je nₖ ≥ k ≥ n₀, takže |bₖ − A| = |a_{nₖ} − A| < ε. Pro A = ±∞ stejně, jen s podmínkou aₙ > K, resp. aₙ < K. Podposloupnost má tedy stejnou limitu.',
   pit: ['Použití: když má posloupnost dvě podposloupnosti s různými limitami, limitu nemá. Například (−1)ⁿ: sudé členy → 1, liché → −1.'] },
 
 { id: 'v12', no: 'Věta 12', name: 'Aritmetika limit', ch: 'posl',
@@ -324,7 +324,7 @@ PROOFS.push(
     { g: '(i) aₙ ≥ bₙ ⇒ A ≥ B', h: 'Sporem pomocí (ii)', p: R`Nechť \(a_n\ge b_n\) pro \(n\ge n_3\) a přitom \(A\lt B\). Podle (ii) je \(a_n\lt b_n\) pro \(n\ge n_0\). Pro \(n\ge\max\{n_0,n_3\}\) by platilo obojí, a to je spor.` }
   ],
   end: 'Obě části platí.',
-  say: 'Nejdřív (ii): je-li A < B, zvolím ε = (B − A)/2, takže A + ε = B − ε. Od jistého indexu je aₙ < A + ε a bₙ > B − ε, tedy aₙ < bₙ. Bod (i) sporem: kdyby aₙ ≥ bₙ a přitom A < B, dalo by (ii) od jistého indexu aₙ < bₙ, a to je spor.',
+  say: 'Nejdřív (ii): je-li A < B, zvolím ε = (B − A)/2, takže A + ε = B − ε. Od jistého indexu je aₙ < A + ε a bₙ > B − ε, tedy aₙ < bₙ. Je-li A nebo B nekonečné, zvolím místo toho reálné K mezi A a B a od jistého indexu je aₙ < K < bₙ. Bod (i) sporem: kdyby aₙ ≥ bₙ a přitom A < B, dalo by (ii) od jistého indexu aₙ < bₙ, a to je spor.',
   pit: ['aₙ ≥ bₙ ⇒ A ≥ B: ano.', 'aₙ > bₙ ⇒ A > B: NE (2/n > 1/n, obě limity jsou 0).', 'A ≥ B ⇒ aₙ ≥ bₙ: ne.', 'A > B ⇒ aₙ > bₙ od jistého indexu: ano.'] },
 
 { id: 'v15', no: 'Věta 15', name: 'O dvou policajtech', ch: 'posl', fig: 'police',
@@ -340,7 +340,7 @@ PROOFS.push(
     { h: 'Nekonečná limita: stačí jeden policajt', m: R`A=+\infty:\ \ c_n\ge a_n>K,\qquad A=-\infty:\ \ c_n\le b_n\lt K`, why: 'Ke každému K je od jistého indexu aₙ > K, a cₙ je ještě výš. Pro −∞ obráceně s horním policajtem (Věta 15′).', use: ['v15p'] }
   ],
   end: '|cₙ − A| < ε od indexu n₃, tedy cₙ → A.',
-  say: 'Vezmu ε > 0. Od jistého indexu je aₙ > A − ε, od jiného je bₙ < A + ε a od jiného platí aₙ ≤ cₙ ≤ bₙ. Od maxima těch tří indexů je A − ε < aₙ ≤ cₙ ≤ bₙ < A + ε, tedy |cₙ − A| < ε.',
+  say: 'Vezmu ε > 0. Od jistého indexu je aₙ > A − ε, od jiného je bₙ < A + ε a od jiného platí aₙ ≤ cₙ ≤ bₙ. Od maxima těch tří indexů je A − ε < aₙ ≤ cₙ ≤ bₙ < A + ε, tedy |cₙ − A| < ε. Pro A = +∞ stačí dolní odhad cₙ ≥ aₙ > K, pro A = −∞ horní cₙ ≤ bₙ < K.',
   pit: ['Pro A = +∞ stačí jen dolní policajt (Věta 15′).'] },
 
 { id: 'v12p', no: 'Věta 12′', name: 'Aritmetika limit v ℝ*', ch: 'posl',
@@ -423,7 +423,7 @@ PROOFS.push(
   ],
   end: 'Monotónní posloupnost má limitu a je rovna supremu, resp. infimu.',
   say: 'Ať aₙ neklesá. Je-li shora neomezená, každou mez K nějaký člen přeskočí a díky monotonii i všechny další, takže aₙ → ∞. Je-li omezená, má supremum G. G − ε není horní závora, proto nějaké a_{n₀} > G − ε. Pro n ≥ n₀ je G − ε < a_{n₀} ≤ aₙ ≤ G, tedy |aₙ − G| < ε. Nerostoucí převedu na −aₙ.',
-  pit: ['Tady se poprvé naplno používá úplnost ℝ (existence suprema). V ℚ by věta neplatila.'] },
+  pit: ['V kapitole o posloupnostech se tu poprvé používá úplnost ℝ (existence suprema). V ℚ by věta neplatila.'] },
 
 { id: 'v19', no: 'Věta 19', name: 'Bolzano–Weierstrass', ch: 'posl', fig: 'bw',
   stmt: R`Budiž \(\{x_n\}\) omezená posloupnost reálných čísel. Potom existuje vybraná posloupnost \(\{x_{n_k}\}\), která je konvergentní.`,

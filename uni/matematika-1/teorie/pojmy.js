@@ -176,7 +176,7 @@ const KEYS = [
   say: R`Bod \(\lambda x_1+(1-\lambda)x_2\) leží mezi \(x_1\) a \(x_2\). Pravá strana je výška úsečky (sečny) spojující body grafu nad \(x_1\) a \(x_2\). Konvexní tedy znamená: <b>sečna leží nad grafem</b> (nebo na něm), graf je „prohnutý dolů“ jako \(\cup\). Konkávní je obráceně, \(\cap\).`,
   ex: R`\(x^2\) a \(e^x\) jsou ryze konvexní na \(\mathbb R\), \(\log x\) je ryze konkávní na \((0,+\infty)\). Lineární funkce je konvexní i konkávní zároveň (ale ne ryze).`,
   non: R`\(x^3\) není na \(\mathbb R\) konvexní ani konkávní: na \((-\infty,0\rangle\) je konkávní, na \(\langle0,+\infty)\) konvexní, v 0 je inflexe. \(\frac1x\) je konvexní na \((0,+\infty)\), ale ne na \(\mathbb R\setminus\{0\}\) (to není interval).`,
-  ask: [['Jak se konvexita pozná bez definice?', 'Lemma 46: f je konvexní na I, právě když směrnice sečen zleva doprava neklesají: pro x₁ < x < x₂ z I je (f(x) − f(x₁))/(x − x₁) ≤ (f(x₂) − f(x))/(x₂ − x). Věta 47: je-li f″ ≥ 0 na I, je f konvexní (f″ > 0 dá ryze konvexní).'],
+  ask: [['Jak se konvexita pozná bez definice?', 'Lemma 46: f je konvexní na I, právě když směrnice sečen zleva doprava neklesají: pro x₁ < x < x₂ z I je (f(x) − f(x₁))/(x − x₁) ≤ (f(x₂) − f(x))/(x₂ − x). Věta 47: má-li f na otevřeném intervalu I vlastní f″ ≥ 0, je na I konvexní (f″ > 0 dá ryze konvexní, to je poznámka za větou).'],
     ['Je |x| ryze konvexní?', 'Ne. Je konvexní, ale na ⟨0, 1⟩ je lineární a sečna splývá s grafem, takže ostrá nerovnost neplatí.'],
     ['Co je inflexní bod?', 'Bod, kde graf přechází z jedné strany tečny na druhou. Typicky se tam mění konvexita na konkávnost (x³ v 0).']],
   pit: R`Konvexita je vlastnost na <b>intervalu</b>, ne v bodě. A pozor na názvy: konvexní je „\(\cup\)“ (jako \(x^2\)), ne „vypouklý nahoru“.`,

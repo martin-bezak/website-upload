@@ -106,7 +106,7 @@ const FIGS = {
     p[0].axes().path(Math.abs, -1, 1);
     p[1].axes().path(Math.cbrt, -1, 1).line(0, -1.2, 0, 1.2, 'tg-ok');
     p[2].axes().path(x => x < 0 ? -1 : NaN, -1, -.01).path(x => x > 0 ? 1 : NaN, .01, 1).dot(0, 0, 'pt', 4).dot(0, 1, 'hole', 4.5).dot(0, -1, 'hole', 4.5);
-    const t = ['|x|: spojitá, ale v 0 derivace NEEXISTUJE (hrot)', '∛x: tečna v 0 je svislá, f′(0) = +∞, a funkce JE spojitá', 'sgn x: f′(0) = +∞, ale funkce NENÍ spojitá (skok)'];
+    const t = ['|x|: spojitá, ale v 0 derivace NEEXISTUJE (hrot)', '∛x: f′(0) = +∞ a funkce JE spojitá. Zelená přímka ukazuje svislý směr grafu v 0, podle definice to ale tečna není', 'sgn x: f′(0) = +∞, ale funkce NENÍ spojitá (skok)'];
     return `<div class="ftrio">${p.map((q, i) => `<div>${q.svg()}<p class="fsub">${t[i]}</p></div>`).join('')}</div>` + howRead(['Věta 36 mluví jen o VLASTNÍ (konečné) derivaci.', 'Nevlastní derivace spojitost nezaručuje (sgn), ale ani nevylučuje (∛x).']);
   },
   inverse: () => {

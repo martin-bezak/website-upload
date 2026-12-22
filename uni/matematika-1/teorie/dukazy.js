@@ -61,7 +61,7 @@ PROOFS.push(
   say: 'Sporem: kdyby y bylo racionální, je y = p/q s nesoudělnými p, q. Umocněním dostanu p² = 2q², takže p² je dělitelné dvěma, a proto i p, protože liché na druhou je liché. Pak je p² = 4k dělitelné čtyřmi a z 4k = 2q² je q² = 2k, takže dvěma je dělitelné i q. Čísla p a q tedy mají společného dělitele 2, a to je spor.' },
 
 { id: 'binom', no: 'Příklad', name: 'Binomická věta', ch: 'uvod',
-  stmt: R`Pro \(a,b\in\mathbb R\) a \(n\in\mathbb N\) platí \((a+b)^n=\sum_{k=0}^n\binom nk a^{n-k}b^k\).`,
+  stmt: R`Pro \(a,b\in\mathbb R\) a \(n\in\mathbb N\) platí \((a+b)^n=\sum_{k=0}^n\binom nk a^{n-k}b^k\), kde klademe \(0^0=1\).`,
   plain: 'Vzorec na roznásobení (a + b)ⁿ.',
   method: ['Matematická indukce'],
   idea: 'Indukcí podle n. V indukčním kroku vynásobím vzorec pro n jednou závorkou (a + b), ve druhém součtu posunu index a koeficienty u stejných mocnin sečtu Pascalovou rovností.',
@@ -578,7 +578,7 @@ PROOFS.push(
   ask: [['K čemu je podmínka (P)?', 'Aby g(x) neleželo přímo v bodě A, kde f může mít jinou hodnotu než limitu.'], ['Kdy se typicky používá (S)?', 'Při výpočtu limit: vnější funkce bývá elementární a spojitá (sin, exp, √), takže limitu „přenesu dovnitř“.']] },
 
 { id: 'v26', no: 'Věta 26', name: 'Jednostranná limita složené funkce', ch: 'fce',
-  stmt: R`Nechť \(c,A,B\in\mathbb R^*\), \(\lim_{x\to c-}g(x)=A\), \(\lim_{y\to A+}f(y)=B\) a platí aspoň jedna z podmínek: (P) existuje \(\eta>0\) takové, že \(g(x)>A\) pro každé \(x\in P^-(c,\eta)\); (S) \(f\) je spojitá v bodě \(A\) zprava a existuje \(\eta>0\) takové, že \(g(x)\ge A\) pro každé \(x\in P^-(c,\eta)\). Pak \(\lim_{x\to c-}f(g(x))=B\).`,
+  stmt: R`Nechť \(c\in\mathbb R\cup\{+\infty\}\), \(A\in\mathbb R\cup\{-\infty\}\), \(B\in\mathbb R^*\), \(\lim_{x\to c-}g(x)=A\), \(\lim_{y\to A+}f(y)=B\) a platí aspoň jedna z podmínek: (P) existuje \(\eta>0\) takové, že \(g(x)>A\) pro každé \(x\in P^-(c,\eta)\); (S) \(f\) je spojitá v bodě \(A\) zprava a existuje \(\eta>0\) takové, že \(g(x)\ge A\) pro každé \(x\in P^-(c,\eta)\). Pak \(\lim_{x\to c-}f(g(x))=B\).`,
   plain: 'Jako Věta 25, jen se musí hlídat, ze které strany g přichází k A.',
   method: ['Řetízek okolí', 'Rozbor případů'],
   idea: 'Stejný řetízek okolí jako ve Větě 25, jen s jednostrannými okolími. Podmínky zaručí, že g(x) padne do pravého okolí A, kde mám f pod kontrolou.',
@@ -592,7 +592,7 @@ PROOFS.push(
   ],
   end: 'Limita zleva složené funkce je B.',
   say: 'Stejně jako u Věty 25: k ε najdu r pro f zprava a k r najdu δ₁ pro g zleva. Vezmu δ = min{δ₁, η}. Podmínka (P) g > A zaručí, že g(x) je v P⁺(A, r). Při (S) může být g(x) = A, ale tam je f(A) = B díky spojitosti zprava. V obou případech f(g(x)) ∈ B(B, ε).',
-  pit: ['Učebnice tuto verzi uvádí bez důkazu, důkaz je stejný jako u Věty 25.', 'Příklad použití: lim<sub>x→+∞</sub> f(1/x) = lim<sub>y→0+</sub> f(y), pokud aspoň jedna z limit existuje.'] },
+  pit: ['Učebnice tuto verzi uvádí bez důkazu, důkaz je stejný jako u Věty 25. Píše v ní c, A ∈ ℝ*, ale limita zleva má smysl jen pro c ≠ −∞ a limita zprava jen pro A ≠ +∞.', 'Příklad použití: lim<sub>x→+∞</sub> f(1/x) = lim<sub>y→0+</sub> f(y), pokud aspoň jedna z limit existuje.'] },
 
 { id: 'd25', no: 'Důsledek věty 25', name: 'Spojitost složené funkce na intervalu', ch: 'fce', nop: true,
   stmt: R`Nechť \(I,J\) jsou nedegenerované intervaly, \(g\) je spojitá na \(I\), \(g(I)\subset J\) a \(f\) je spojitá na \(J\). Pak je složená funkce \(f\circ g\) spojitá na \(I\).`,
@@ -892,7 +892,7 @@ PROOFS.push(
   ],
   end: 'Existuje ξ ∈ (a, b) s f′(ξ) = 0. Jiný případ nastat nemůže.',
   say: 'Podle Věty 31 má f na ⟨a, b⟩ maximum i minimum. Leží-li oba body extrému jen v krajních bodech, je díky f(a) = f(b) maximum rovno minimu, f je konstantní a derivace je všude nulová. Jinak aspoň jeden bod extrému ξ leží uvnitř. Je to bod lokálního extrému, derivace tam podle (ii) existuje a podle nutné podmínky extrému je f′(ξ) = 0.',
-  pit: ['Bez (iii): přímka f(x) = x, derivace nikde nulová.', 'Bez (ii): |x| na ⟨−1, 1⟩, derivace ±1 a v 0 neexistuje.', 'Bez (i): f(x) = x na ⟨0, 1), f(1) = 0, tedy skok v krajním bodě.', 'Derivace smí být uvnitř i nevlastní, třeba ∛ má v nule svislou tečnu a větě to nevadí.'] },
+  pit: ['Bez (iii): přímka f(x) = x, derivace nikde nulová.', 'Bez (ii): |x| na ⟨−1, 1⟩, derivace ±1 a v 0 neexistuje.', 'Bez (i): f(x) = x na ⟨0, 1), f(1) = 0, tedy skok v krajním bodě.', 'Derivace smí být uvnitř i nevlastní, třeba ∛x má v nule derivaci +∞ (podle definice tam tečna není, geometricky by byla svislá) a větě to nevadí.'] },
 
 { id: 'v42', no: 'Věta 42', name: 'Lagrangeova věta o střední hodnotě', ch: 'der', fig: 'lagrange',
   stmt: R`Nechť \(a,b\in\mathbb R\), \(a\lt b\), funkce \(f\) je spojitá na \(\langle a,b\rangle\) a má derivaci (vlastní nebo nevlastní) v každém bodě \((a,b)\). Potom existuje \(\xi\in(a,b)\) takové, že \(f'(\xi)=\frac{f(b)-f(a)}{b-a}\).`,

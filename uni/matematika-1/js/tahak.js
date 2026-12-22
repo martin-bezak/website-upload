@@ -69,6 +69,6 @@ window.TAHAK = String.raw`
 <li>Obor hodnot (spojitost + Darbouxova vlastnost na intervalech, hodnoty v extrémech, limity).</li>
 <li>Druhá derivace → konvexita/konkávita, inflexní body.</li>
 <li>Asymptoty: svislé (nevlastní jednostranná limita), v $\pm\infty$: $k=\lim\frac{f(x)}{x}$, $q=\lim(f(x)-kx)$, obě vlastní.</li>
-<li>Graf — musí odpovídat všem výsledkům (limity, extrémy, konvexita, asymptoty, svislé tečny).</li>
+<li>Graf — musí odpovídat všem výsledkům (limity, extrémy, konvexita, asymptoty, svislé tečny). „Svislá tečna“ je jen geometrický popis bodu, kde je funkce spojitá a derivace (třeba jen jednostranná) nevlastní, tj. ±∞. Podle definice tam tečna není.</li>
 </ol>
 </div>`;

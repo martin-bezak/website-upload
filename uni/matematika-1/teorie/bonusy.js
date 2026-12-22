@@ -173,7 +173,7 @@ const BONUSY = [
     12: [1, R`Ukážu, že \(f'\) je neklesající. Pro \(x\lt u\lt y\) je podle Lemmatu 46 \(\frac{f(u)-f(x)}{u-x}\le\frac{f(y)-f(u)}{y-u}\). Směrnice \(s=\frac{f(y)-f(x)}{y-x}\) je vážený průměr obou stran, takže leží mezi nimi: \[\frac{f(u)-f(x)}{u-x}\le s\le\frac{f(y)-f(u)}{y-u}.\] Pro \(u\to x+\) dá levá nerovnost \(f'(x)\le s\), pro \(u\to y-\) dá pravá \(s\le f'(y)\). Tedy \(f'(x)\le f'(y)\). Pro neklesající \(f'\) je \(\frac{f'(x+h)-f'(x)}h\ge0\), a tedy i limita \(f''(x)\ge0\).`],
     13: [0, R`\(f\equiv0\) je konvexní, ale \(f''\equiv0\).`], 14: [0, R`\(f\equiv0\): v definici nastává všude rovnost.`],
     21: [1, R`Věta 47.`], 23: [0, R`\(f\equiv0\).`], 24: [0, R`\(f\equiv0\).`],
-    31: [1, R`(3) ⇒ (2) ⇒ (1).`], 32: [1, R`Z ostré nerovnosti plyne neostrá.`], 34: [1, R`Věta 47.`],
+    31: [1, R`(3) ⇒ (2) ⇒ (1).`], 32: [1, R`Z ostré nerovnosti plyne neostrá.`], 34: [1, R`Poznámka za Větou 47: \(f'\) je rostoucí, takže v důkazu Věty 47 vyjdou ostré nerovnosti.`],
     41: [1, R`Pro \(x_1\neq x_2\), \(\lambda\in(0,1)\) plyne z ostré nerovnosti neostrá. Pro \(x_1=x_2\) nebo \(\lambda\in\{0,1\}\) nastává rovnost.`],
     42: [1, R`(4) ⇒ (1) ⇒ (2).`],
     43: [0, R`\(f(x)=x^4\): \(f''(0)=0\). Přitom je ryze konvexní, protože \(f'(x)=4x^3\) je rostoucí a stačí zopakovat důkaz Věty 47 (Lagrange na dvou sousedních úsecích).`] },

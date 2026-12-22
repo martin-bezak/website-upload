@@ -236,7 +236,7 @@
       html += `<table class="list"><thead><tr><th>Typ</th><th>Zadání</th><th>Zdroj</th><th>Stav</th></tr></thead><tbody>`;
       html += list.map(p => {
         const st = statusOf(p);
-        return `<tr data-id="${esc(p.id)}"><td>${CATS[p.cat].short}</td><td class="preview">${p.task.replace(/^[^$]*?(?=\$)/, '')}</td>
+        return `<tr data-id="${esc(p.id)}"><td><a href="#/p/${encodeURIComponent(p.id)}/${p.cat}" aria-label="${esc(`${CATS[p.cat].short}, ${p.src.name}, úloha ${p.n}`)}">${CATS[p.cat].short}</a></td><td class="preview">${p.task.replace(/^[^$]*?(?=\$)/, '')}</td>
           <td class="small">${esc(p.src.name)}<br><span class="muted">úloha ${p.n}</span></td>
           <td>${st === 'ok' ? '<span class="chip ok">✓</span>' : st === 'bad' ? '<span class="chip bad">✗</span>' : ''}</td></tr>`;
       }).join('');
@@ -244,7 +244,7 @@
     }
     main.innerHTML = html;
     bindFilters(() => viewList(cat));
-    main.querySelectorAll('tr[data-id]').forEach(tr => tr.onclick = () => { location.hash = `#/p/${encodeURIComponent(tr.dataset.id)}/${byId[tr.dataset.id].cat}`; });
+    main.querySelectorAll('tr[data-id]').forEach(tr => tr.onclick = e => { if (e.target.closest('a')) return; location.hash = `#/p/${encodeURIComponent(tr.dataset.id)}/${byId[tr.dataset.id].cat}`; });
     renderMath(main);
   }
 
@@ -391,7 +391,7 @@
       return `<tr><td>${esc(s.name)}</td><td>${esc(s.year || '')}</td><td>${cnt.join(' / ')}</td><td class="small muted">${esc(s.file || '')}</td></tr>`;
     }).join('');
     main.innerHTML = `<div class="row backrow"><a class="btn" href="#/">← Přehled</a></div><h2 class="sec-title">Zdroje (${SOURCES.length})</h2>
-      <table class="list"><thead><tr><th>Zdroj</th><th>Rok</th><th>posl / fce / der / prům</th><th>Soubor</th></tr></thead><tbody>${rows}</tbody></table>`;
+      <table class="list"><thead><tr><th>Zdroj</th><th>Rok</th><th>posl / fce / der / průb</th><th>Soubor</th></tr></thead><tbody>${rows}</tbody></table>`;
   }
 
   // ---------- směrování ----------

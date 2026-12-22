@@ -3,8 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Kvíz z Ekonomie I (JEB003, IES FSV UK): 300 teoretických otázek a 48 typů počítacích příkladů, zkušební test 25 otázek, test z chyb.">
+<meta name="description" content="Kvíz z Ekonomie I (JEB003, IES FSV UK): 397 teoretických otázek a 57 typů počítacích příkladů, zkušební test 25 otázek, test z chyb.">
 <link rel="canonical" href="https://martinbezak.com/uni/ekonomie-1/kviz.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ekonomie I · kvíz ABCD · Martin Bezák">
+<meta property="og:description" content="Kvíz z Ekonomie I (JEB003, IES FSV UK): 397 teoretických otázek a 57 typů počítacích příkladů, zkušební test 25 otázek, test z chyb.">
+<meta property="og:url" content="https://martinbezak.com/uni/ekonomie-1/kviz.html">
+<meta property="og:image" content="https://martinbezak.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="cs_CZ">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#350913">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
@@ -65,7 +74,7 @@ button.warn{background:var(--warn);color:#fff;border-color:var(--warn)}
     <p class="kicker">Ekonomie I · kvíz</p>
     <h1>Kvíz</h1>
     <p class="lead">Otázky ABCD k přednáškám 1–10. Procvičování bez konce, zkušební test 25 otázek jako u zkoušky, test z chyb a průchod všemi otázkami. Postup a chyby se ukládají v prohlížeči.</p>
-    <div class="facts"><span><b>300</b>teoretických otázek</span><span><b>48</b>typů počítacích příkladů</span><span><b>25</b>otázek ve zkušebním testu</span></div>
+    <div class="facts"><span><b>397</b>teoretických otázek</span><span><b>57</b>typů počítacích příkladů</span><span><b>25</b>otázek ve zkušebním testu</span></div>
   </div>
 </section>
 <main id="main" class="eko-main" tabindex="-1">
@@ -87,7 +96,7 @@ button.warn{background:var(--warn);color:#fff;border-color:var(--warn)}
 <div id="msg" role="status"></div>
 <div class="small" id="stats"></div>
 </div>
-<div class="card" id="quiz" style="display:none"></div>
+<div class="card" id="quiz" tabindex="-1" style="display:none;outline:none"></div>
 <div class="card" id="review" style="display:none"></div>
 
 <script>
@@ -266,7 +275,7 @@ const S=[
 ['P6','Dlouhodobá produkční funkce je…','horní obalová křivka krátkodobých produkčních funkcí',['dolní obalová křivka','součet krátkodobých funkcí','vždy lineární'],'Na rozdíl od LAC, která je dolní obalová.'],
 // ---- P7
 ['P7','Účetní zisk = výnosy minus…','explicitní náklady',['explicitní i implicitní náklady','implicitní náklady','fixní náklady'],'Ekonomický zisk odečítá i implicitní náklady.'],
-['P7','Ekonomický zisk = výnosy minus…','explicitní a implicitní náklady',['jen explicitní náklady','jen variabilní náklady','normální zisk a daně'],''],
+['P7','Ekonomický zisk = výnosy minus…','explicitní a implicitní náklady',['jen explicitní náklady','jen variabilní náklady','normální zisk a daně'],'Ekonomický zisk odečítá od výnosů i implicitní náklady (náklady obětované příležitosti vlastních zdrojů). Účetní zisk odečítá jen explicitní.'],
 ['P7','Implicitní náklady se rovnají…','tomu, co by vstupy vynesly při nejlepším jiném užití',['tomu, co je třeba zaplatit za nákup vstupu','nule, protože se neplatí','nákladům na získání všech vstupů'],'S7 př. 6, odpověď d.'],
 ['P7','Explicitní náklady jsou…','náklady na nákup nebo nájem výrobních faktorů v peněžní podobě',['náklady, které nelze evidovat v účetnictví','alternativní náklady vlastních vstupů','náklady, které firma reálně nehradí'],'S7 př. 7, odpověď d.'],
 ['P7','Normální zisk se rovná…','implicitním nákladům (účetní zisk − ekonomický zisk)',['explicitním nákladům','tržbám','nule'],'Zahrnuje výnos práce podnikatele, jeho kapitálu a odměnu za riziko.'],
@@ -303,7 +312,7 @@ const S=[
 ['P8','AVC lze vyjádřit pomocí produkce jako…','w/AP_L',['w/MP_L','r/AP_K','w·AP_L'],'MC = w/MP_L; AFC = r/AP_K.'],
 ['P8','MC lze vyjádřit pomocí produkce jako…','w/MP_L',['w/AP_L','MP_L/w','r/MP_K'],'Klesající výnosy (MP klesá) ⇒ MC roste.'],
 ['P8','Křivka AFC…','stále klesá (hyperbola), nemá tvar S',['má tvar U','má tvar S','je vodorovná'],'AFC = FC/Q.'],
-['P8','Dlouhodobá křivka průměrných nákladů LAC je…','dolní obalová křivka krátkodobých SAC',['horní obalová křivka SAC','součet SAC','vždy vodorovná'],''],
+['P8','Dlouhodobá křivka průměrných nákladů LAC je…','dolní obalová křivka krátkodobých SAC',['horní obalová křivka SAC','součet SAC','vždy vodorovná'],'V dlouhém období si firma pro každé Q vybere velikost závodu s nejnižšími průměrnými náklady, proto LAC obaluje křivky SAC zdola.'],
 ['P8','Bod vyrovnání (break-even) v dokonalé konkurenci odpovídá situaci, kde…','MC = AC',['AVC = AFC','AC = AVC','MC = AFC'],'Vzorový test, ot. 18: p = min AC, π = 0.'],
 ['P8','Bod ukončení činnosti (shut-down) v DK odpovídá situaci, kde…','MC = AVC',['MC = AC','AVC = AFC','MC = AFC'],'Vzorový test, ot. 19: p = min AVC.'],
 ['P8','Cena leží mezi minimem AVC a minimem AC. Firma v krátkém období…','vyrábí se ztrátou menší než FC',['ukončí činnost','dosahuje zisku','vyrábí s nulovým ziskem'],'Pokrývá VC a část FC.'],
@@ -318,7 +327,7 @@ const S=[
 ['P9','Mezi předpoklady dokonalé konkurence NEPATŘÍ…','diferencovaný produkt',['velký počet prodávajících a kupujících','volný vstup a výstup z odvětví','firma je cenovým příjemcem'],'DK = homogenní produkt.'],
 ['P9','Firma v dokonalé konkurenci čelí poptávce, která je…','vodorovná (dokonale elastická) na úrovni tržní ceny',['klesající jako tržní poptávka','svislá','totožná s tržní poptávkou'],'MR = AR = D = p.'],
 ['P9','V dokonalé konkurenci platí…','MR = AR = P',['MR < P','MR > AR','AR < P'],'U monopolu MR < P.'],
-['P9','V dlouhodobé rovnováze dokonalé konkurence…','firmy mají nulový ekonomický zisk a P = min AC',['firmy mají kladný zisk','P > MC','firmy vyrábějí pod minimem AC'],''],
+['P9','V dlouhodobé rovnováze dokonalé konkurence…','firmy mají nulový ekonomický zisk a P = min AC',['firmy mají kladný zisk','P > MC','firmy vyrábějí pod minimem AC'],'Při kladném zisku firmy vstupují a cena klesá, při ztrátě odcházejí a cena roste. Ustálí se na P = MC = min AC, kde je ekonomický zisk nulový.'],
 ['P9','Firma v DK vždy usiluje o výrobu v minimu AC.','Nepravda – vyrábí tam, kde P = MR = MC',['Pravda','Pravda jen v krátkém období','Pravda jen pro monopol'],'S9 1.7a.'],
 ['P9','Úplnou podmínku rovnováhy DK odvětví lze zapsat jako P = ATR = MR = MC.','Nepravda – „ATR“ tam nepatří (správně P = MR = MC = AC)',['Pravda','Pravda jen v krátkém období','Pravda jen pro monopol'],'S9 1.7d.'],
 ['P9','Jsou-li variabilní náklady trvale vyšší než tržby, firma by měla…','ukončit činnost',['zvýšit výrobu','pokračovat, protože pokrývá FC','snížit cenu'],'S9 1.7b – pravdivé.'],
@@ -333,7 +342,7 @@ const S=[
 ['P9','Společensky optimální (alokačně efektivní) výstup monopolu je v bodě, kde…','poptávka protíná MC (D = MC)',['MR = MC','D = AC','MR = 0'],'Handout P9, ot. 7.'],
 ['P9','Monopol má nulový zisk v bodě, kde…','poptávka protíná AC (D = AC)',['MR = MC','D = MC','AVC = MC'],'AR = AC ⇒ π = 0.'],
 ['P9','Vláda uvalí spotřební daň na produkt monopolu. Výsledek:','MC se posune nahoru, monopol vyrábí méně za vyšší cenu',['cena se nezmění','monopol vyrábí víc','MR se posune nahoru'],'Handout P9, ot. 10.'],
-['P9','Může monopol dosahovat kladného ekonomického zisku i v dlouhém období?','ano, bariéry vstupu brání vstupu firem',['ne, firmy vstoupí do odvětví','ne, monopol má vždy nulový zisk','jen při cenové diskriminaci'],''],
+['P9','Může monopol dosahovat kladného ekonomického zisku i v dlouhém období?','ano, bariéry vstupu brání vstupu firem',['ne, firmy vstoupí do odvětví','ne, monopol má vždy nulový zisk','jen při cenové diskriminaci'],'V dokonalé konkurenci zisk zmizí vstupem nových firem. U monopolu vstupu brání bariéry, takže se zisk může udržet i dlouhodobě.'],
 ['P9','Může být monopol ztrátový v dlouhém období?','ne – dlouhodobě ztrátový nepřežije',['ano, vždy','ano, protože je cenový tvůrce','jen přirozený monopol'],'S9 2.2. Krátkodobě ztrátový být může.'],
 ['P9','Přirozený monopol vzniká kvůli…','významným úsporám z rozsahu (síťová odvětví)',['patentu','státní regulaci','vlastnictví jedinečného faktoru'],'Další důvody: jedinečný faktor, státní regulace (Česká pošta), patent.'],
 ['P9','V případě monopolistické konkurence…','každá firma prodává diferencovaný produkt',['je na trhu jen několik prodejců','nemohou vstoupit nové firmy','vše uvedené platí'],'Vzorový test, ot. 22.'],
@@ -346,25 +355,25 @@ const S=[
 ['P9','Kartel je…','koluze oligopolních firem, které společně zvyšují ceny nebo omezují výstup',['firma s 40 % trhu','přirozený monopol','firma bez tržní síly'],'Chová se jako monopol (ΣMC = MR).'],
 ['P9','Ve vězňově dilematu Cola–Pepsi je dominantní strategií obou firem…','zlevnit, i když společně skončí hůř',['držet vysokou cenu','spolupracovat','odejít z trhu'],'Obě $5 ⇒ $10m každá místo $15m.'],
 ['P9','Monopson je situace…','jednoho kupujícího proti mnoha prodávajícím',['jednoho prodávajícího','několika prodávajících','několika kupujících'],'Oligopson = málo kupujících (kakao).'],
-['P9','Ve srovnání s DK má monopol…','vyšší cenu a nižší množství',['nižší cenu a vyšší množství','stejnou cenu','vyšší množství a vyšší cenu'],''],
+['P9','Ve srovnání s DK má monopol…','vyšší cenu a nižší množství',['nižší cenu a vyšší množství','stejnou cenu','vyšší množství a vyšší cenu'],'Monopol volí MR = MC a protože MR < P, vyrábí méně než dokonalá konkurence (P = MC) a prodává dráž. Rozdíl způsobuje ztrátu mrtvé váhy.'],
 ['P9','Ve srovnání s DK má monopolistická konkurence v dlouhém období…','vyšší cenu, nižší množství a nulový zisk',['nižší cenu a kladný zisk','stejnou cenu a množství','vyšší množství'],'P10 s. 5.'],
 ['P9','Cenová diskriminace znamená…','různé ceny stejného zboží pro různé zákazníky',['ceny pod náklady','stejné ceny všech firem','cenový strop'],'Předplatné, kupóny, last-minute…'],
 // ---- P10
 ['P10','Herfindahlův index pro monopol (podíly v %) je…','10 000',['100','1','0'],'100² = 10 000.'],
 ['P10','Herfindahlův index se počítá jako…','součet čtverců tržních podílů všech firem',['součet podílů n největších firem','(p − MC)/p','A/(A+B)'],'CR = součet podílů n největších; Lerner = (p − MC)/p.'],
 ['P10','Lernerův index L = (p − MC)/p nabývá hodnot…','od 0 (DK) do 1 (monopol)',['od 0 do 10 000','od −1 do 1','od 1 do ∞'],'Problém: MC se v praxi těžko měří.'],
-['P10','Koncentrační poměr CR_n měří…','součet tržních podílů n největších firem',['součet čtverců podílů všech firem','rozdíl ceny a MC','nerovnost příjmů'],''],
+['P10','Koncentrační poměr CR_n měří…','součet tržních podílů n největších firem',['součet čtverců podílů všech firem','rozdíl ceny a MC','nerovnost příjmů'],'CR_n sčítá podíly n největších firem. Součet čtverců podílů všech firem je Herfindahlův index, rozdíl ceny a MC měří Lernerův index a nerovnost příjmů Giniho koeficient.'],
 ['P10','Zneužití dominantního postavení podle ÚOHS se týká firem s podílem na trhu zhruba od…','40 %',['10 %','25 %','90 %'],'P10 s. 7.'],
-['P10','Která NENÍ oblast ochrany hospodářské soutěže (ÚOHS)?','stanovení minimální mzdy',['zakázané dohody','zneužití dominantního postavení','spojování soutěžitelů (fúze)'],''],
+['P10','Která NENÍ oblast ochrany hospodářské soutěže (ÚOHS)?','stanovení minimální mzdy',['zakázané dohody','zneužití dominantního postavení','spojování soutěžitelů (fúze)'],'ÚOHS řeší zakázané dohody, zneužití dominantního postavení a spojování soutěžitelů. Minimální mzda patří do politiky trhu práce.'],
 ['P10','Ve společnosti s absolutně rovnoměrným rozdělením důchodů Lorenzova křivka…','splývá s diagonálou',['je velmi vychýlena od diagonály','splývá s pravou a dolní osou','je blízko diagonály, ale nesplývá'],'Vzorový test, ot. 24.'],
 ['P10','Giniho koeficient je…','podíl plochy mezi diagonálou a Lorenzovou křivkou na celé ploše pod diagonálou',['součet čtverců podílů','sklon Lorenzovy křivky','podíl 1 % nejbohatších'],'G = A/(A+B); 0 = dokonalá rovnost.'],
 ['P10','Gatsbyho křivka dává do souvislosti…','Giniho koeficient a mezigenerační elasticitu příjmu',['daňovou sazbu a příjmy státu','inflaci a nezaměstnanost','HDP a štěstí'],'Korelace ≠ kauzalita (Chetty 2014).'],
 ['P10','Bohatství je…','stavová veličina',['toková veličina','totéž co příjem','totéž co spotřeba'],'Příjem a spotřeba jsou tokové.'],
 ['P10','Ekonomicky nejdůležitějším měřítkem postavení domácnosti je podle přednášky…','spotřeba (životní úroveň)',['bohatství','hrubý příjem','Giniho koeficient'],'P10 s. 10.'],
-['P10','Podle liberálního názoru…','státní zásahy monopoly spíše generují než potírají',['antimonopolní politika je vždy levná','stát pozná monopol přesně','R&D zvládnou jen malé firmy'],''],
+['P10','Podle liberálního názoru…','státní zásahy monopoly spíše generují než potírají',['antimonopolní politika je vždy levná','stát pozná monopol přesně','R&D zvládnou jen malé firmy'],'Liberální názor je k zásahům skeptický: trvalé monopoly podle něj vznikají hlavně díky státu (licence, cla, regulace), ne na volném trhu.'],
 ['P10','Extrémní chudoba ve světě podle přednášky klesla z 43 % (1990) na…','10 % (2024)',['30 %','25 %','1 %'],'Chudé země rostly rychleji.'],
 ['P10','Spojení Pegasus–Smartwings na lince Praha–Antalya: H před spojením 3 800, po spojení…','5 800',['3 800','10 000','7 000'],'70² + 30² = 4900 + 900.'],
-['P10','Mezi zdroje tržní nedokonalosti NEPATŘÍ…','homogenní produkt a volný vstup',['přirozený monopol','cla a kvóty','kartelové dohody'],''],
+['P10','Mezi zdroje tržní nedokonalosti NEPATŘÍ…','homogenní produkt a volný vstup',['přirozený monopol','cla a kvóty','kartelové dohody'],'Homogenní produkt a volný vstup jsou naopak předpoklady dokonalé konkurence. Ostatní možnosti konkurenci omezují.'],
 ['P10','Lorenzova křivka se vzdaluje od diagonály, když…','roste nerovnost',['klesá nerovnost','roste HDP','klesá inflace'],'Gini roste.'],
 ];
 
@@ -895,7 +904,8 @@ function makeQ(){
   const useGen=gn.length&&(!st.length||Math.random()<0.4);
   let q;
   if(useGen){let g=pick(gn);for(let i=0;i<30;i++){FIGNOW='';try{q=g[1]();if(q&&new Set(q.o).size===4)break}catch(e){}q=null}if(!q)return makeQ();q.t=g[0];q.gen=true;q.fig=q.fig||FIGNOW;FIGNOW=''}
-  else{let s;do{s=pick(st)}while(st.length>20&&recent.includes(s[1]));recent.push(s[1]);if(recent.length>Math.min(60,st.length-1))recent.shift();q={t:s[0],q:s[1],o:[s[2],...s[3]],a:0,e:s[4],fig:s[5]?FIG[s[5]]():''}}
+  else{let s;while(recent.length>Math.min(60,Math.floor(st.length/2)))recent.shift();   // po zúžení témat by jinak nezbyla žádná volná otázka
+    do{s=pick(st)}while(st.length>20&&recent.includes(s[1]));recent.push(s[1]);q={t:s[0],q:s[1],o:[s[2],...s[3]],a:0,e:s[4],fig:s[5]?FIG[s[5]]():''}}
   const order=shuffle([0,1,2,3]);q.opts=order.map(i=>q.o[i]);q.correct=order.indexOf(0);return q;
 }
 let recent=[];
@@ -905,8 +915,9 @@ function loadM(){try{return JSON.parse(localStorage.getItem(MKEY))||[]}catch(e){
 let mistakes=loadM();
 function saveM(){try{localStorage.setItem(MKEY,JSON.stringify(mistakes))}catch(e){}updM()}
 function updM(){document.getElementById('mBtn').textContent=`Test z chyb (${mistakes.length})`}
-function addM(q){if(!mistakes.some(m=>m.q===q.q))mistakes.push({t:q.t,q:q.q,o:q.o,e:q.e,gen:q.gen,fig:q.fig||''});saveM()}
-function delM(q){mistakes=mistakes.filter(m=>m.q!==q.q);saveM()}
+const sameQ=(a,b)=>a.q===b.q&&a.o[0]===b.o[0];   // dvě různé otázky můžou mít stejné zadání
+function addM(q){if(!mistakes.some(m=>sameQ(m,q)))mistakes.push({t:q.t,q:q.q,o:q.o,e:q.e,gen:q.gen,fig:q.fig||''});saveM()}
+function delM(q){mistakes=mistakes.filter(m=>!sameQ(m,q));saveM()}
 let clrArm=false;function clearMistakes(){const b=document.getElementById('clrBtn');if(!clrArm){clrArm=true;b.textContent='Opravdu vymazat? Klikni znovu';setTimeout(()=>{clrArm=false;b.textContent='Vymazat chyby'},4000);return}clrArm=false;b.textContent='Vymazat chyby';mistakes=[];saveM();say('Chyby vymazány.')}
 function say(t){const m=document.getElementById('msg');m.textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>m.textContent='',5000)}
 function fromM(m){const q={t:m.t,q:m.q,o:m.o,e:m.e,gen:m.gen,fig:m.fig||'',fromM:true};const order=shuffle([0,1,2,3]);q.opts=order.map(i=>q.o[i]);q.correct=order.indexOf(0);return q}
@@ -929,11 +940,13 @@ let rstArm=false;function resetDone(){const b=document.getElementById('rstBtn');
 document.getElementById('setup').addEventListener('change',updD);
 const _allT=allT;allT=v=>{_allT(v);updD()};
 updD();
-function start(m){mode=m;score=0;answered=0;log=[];idx=0;document.getElementById('review').style.display='none';
+function start(m){   // nejdřív ověřit, že je z čeho začít; jinak rozběhnuté kolo zůstane beze změny
   if(m==='mistakes'){if(!mistakes.length){say('Zatím nemáš žádné chyby. Nejdřív procvičuj nebo udělej test.');return}mQueue=shuffle(mistakes).map(fromM)}
   if(m==='all'){aQueue=shuffle(allIds().filter(id=>!done.has(id)));if(!aQueue.length){say(allIds().length?'Všechny vybrané otázky už máš zodpovězené. Klikni „Začít průchod znovu“.':'Vyber aspoň jedno téma a typ otázek.');return}}
-  if(m==='exam'){examQ=[];for(let i=0;i<25;i++){const q=makeQ();if(!q){say('Vyber aspoň jedno téma a typ otázek.');return}examQ.push(q)}}
-  document.getElementById('quiz').style.display='block';next()}
+  if((m==='exam'||m==='practice')&&!allIds().length){say('Vyber aspoň jedno téma a typ otázek.');return}
+  if(m==='exam'){examQ=[];for(let i=0;i<25;i++){let q=makeQ();for(let k=0;k<30&&examQ.some(x=>sameQ(x,q));k++)q=makeQ();examQ.push(q)}}
+  mode=m;score=0;answered=0;log=[];idx=0;document.getElementById('review').style.display='none';
+  const z=document.getElementById('quiz');z.style.display='block';next();z.focus({preventScroll:true})}   // fokus pryč z tlačítka Start, jinak by ho Enter spustil znovu
 function next(){
   if(mode==='exam'&&idx>=25)return finish();
   if(mode==='mistakes'&&idx>=mQueue.length)return finishM();
@@ -946,7 +959,7 @@ function next(){
   document.getElementById('quiz').innerHTML=h;
 }
 function ans(i){
-  if(cur.done)return;cur.done=true;answered++;const ok=i===cur.correct;if(ok)score++;
+  if(!cur||cur.done)return;cur.done=true;answered++;const ok=i===cur.correct;if(ok)score++;
   log.push({q:cur,ch:i});
   if(!ok)addM(cur);else if(mode==='mistakes')delM(cur);
   if(mode==='exam'){idx++;next();return}
@@ -955,14 +968,15 @@ function ans(i){
   document.getElementById('o'+cur.correct).classList.add('ok');if(!ok)document.getElementById('o'+i).classList.add('bad');
   document.getElementById('fb').innerHTML=`<div class="exp"><b>${ok?'✔ Správně':'✘ Špatně – správně je '+'ABCD'[cur.correct]}</b>${cur.e?'\n'+cur.e:''}</div><button class="primary" onclick="next()">Další otázka →</button> <span class="score">Skóre: ${score}/${answered} (${Math.round(100*score/answered)} %)</span> <button onclick="showReview()">Přehled chyb</button>`;
 }
-document.addEventListener('keydown',e=>{if(!cur)return;const k=e.key.toLowerCase();const m={a:0,b:1,c:2,d:3,'1':0,'2':1,'3':2,'4':3}[k];if(m!==undefined&&!cur.done)ans(m);else if((k==='enter'||k===' ')&&cur.done&&mode!=='exam'){e.preventDefault();next()}});
+document.addEventListener('keydown',e=>{if(!cur||e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;   // zkratky jako Cmd+C nejsou odpověď
+  const k=e.key.toLowerCase();const m={a:0,b:1,c:2,d:3,'1':0,'2':1,'3':2,'4':3}[k];if(m!==undefined&&!cur.done)ans(m);else if((k==='enter'||k===' ')&&cur.done&&mode!=='exam'&&!e.target.closest('button:not(.opt),a,input')){e.preventDefault();next()}});
 function aLeftTxt(){return `VŠECHNY OTÁZKY – zbývá <b>${aLeft()}</b> nezodpovězených z ${allIds().length} · správně ${score}/${answered}`}
 function aPct(){const n=allIds().length;return n?Math.round(100*(n-aLeft())/n):0}
 function restartAll(){done=new Set();saveD();start('all')}
-function finishA(){document.getElementById('quiz').innerHTML=`<div class="q">Hotovo – všechny vybrané otázky jsou zodpovězené (zbývá 0).\nV tomto sezení: ${score}/${answered} správně (${answered?Math.round(100*score/answered):0} %).</div>${mistakes.length?`<button class="primary" onclick="start('mistakes')">Test z chyb (${mistakes.length})</button> `:''}<button onclick="restartAll()">Projít všechno znovu</button> <button onclick="start('practice')">Procvičování</button>`;showReview(false)}
+function finishA(){cur=null;document.getElementById('quiz').innerHTML=`<div class="q">Hotovo – všechny vybrané otázky jsou zodpovězené (zbývá 0).\nV tomto sezení: ${score}/${answered} správně (${answered?Math.round(100*score/answered):0} %).</div>${mistakes.length?`<button class="primary" onclick="start('mistakes')">Test z chyb (${mistakes.length})</button> `:''}<button onclick="restartAll()">Projít všechno znovu</button> <button onclick="start('practice')">Procvičování</button>`;showReview(false)}
 function grade(p){return p>=91?'A':p>=81?'B':p>=71?'C':p>=61?'D':p>=51?'E':'F'}
-function finish(){const pts=score*4;document.getElementById('quiz').innerHTML=`<div class="q">Výsledek: ${score}/25 = ${pts} bodů → známka ${grade(pts)}</div><button class="primary" onclick="start('exam')">Nový test</button> <button onclick="start('practice')">Procvičování</button>`;showReview(true)}
-function finishM(){document.getElementById('quiz').innerHTML=`<div class="q">Test z chyb hotový: ${score}/${answered} správně (${answered?Math.round(100*score/answered):0} %).\nSprávně zodpovězené chyby byly odebrány, zbývá ${mistakes.length}.</div>${mistakes.length?`<button class="primary" onclick="start('mistakes')">Znovu zbývající chyby (${mistakes.length})</button> `:''}<button onclick="start('practice')">Procvičování</button> <button onclick="start('exam')">Zkušební test</button>`;showReview(false)}
+function finish(){cur=null;const pts=score*4;document.getElementById('quiz').innerHTML=`<div class="q">Výsledek: ${score}/25 = ${pts} bodů → známka ${grade(pts)}</div><button class="primary" onclick="start('exam')">Nový test</button> <button onclick="start('practice')">Procvičování</button>`;showReview(true)}
+function finishM(){cur=null;document.getElementById('quiz').innerHTML=`<div class="q">Test z chyb hotový: ${score}/${answered} správně (${answered?Math.round(100*score/answered):0} %).\nSprávně zodpovězené chyby byly odebrány, zbývá ${mistakes.length}.</div>${mistakes.length?`<button class="primary" onclick="start('mistakes')">Znovu zbývající chyby (${mistakes.length})</button> `:''}<button onclick="start('practice')">Procvičování</button> <button onclick="start('exam')">Zkušební test</button>`;showReview(false)}
 function showReview(all){const L='ABCD';let h='<b>Přehled'+(all?'':' chyb')+':</b>';log.forEach((r,n)=>{const ok=r.ch===r.q.correct;if(!all&&ok)return;
   h+=`<div class="item"><div>${n+1}. ${ok?'✔':'✘'} ${r.q.q.replace(/\n/g,'<br>')}</div>${r.q.fig?`<div class="fig">${r.q.fig}</div>`:''}<div class="small">Tvoje: ${L[r.ch]}) ${r.q.opts[r.ch]}<br>Správně: ${L[r.q.correct]}) ${r.q.opts[r.q.correct]}</div>${r.q.e?`<div class="exp">${r.q.e}</div>`:''}</div>`});
   const rv=document.getElementById('review');rv.innerHTML=h;rv.style.display='block'}

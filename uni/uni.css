@@ -86,3 +86,30 @@ a:hover { text-decoration-thickness: 4px; }
 .disclaimer { flex-basis: 100%; margin: 0 0 var(--s16); padding-bottom: var(--s16); border-bottom: 2px solid var(--rule-on-dark); max-width: none; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ---- site bar: the same black bar as the homepage, above each study page's own tools ---- */
+.site-bar { position: relative; z-index: 20; display: flex; align-items: center; min-height: 64px; padding: 0 var(--gutter); background: #16181d; color: var(--cream); --focus: var(--cream); --accent: var(--cream); }
+.site-bar a, .site-bar button { display: inline-flex; align-items: center; min-height: 44px; color: var(--cream); text-decoration: none; }
+.site-bar .site-name { font: 800 22px/1 var(--display); text-transform: uppercase; margin-right: auto; white-space: nowrap; }
+.site-bar .mb { font: 900 32px/.8 var(--display); letter-spacing: -.01em; border-bottom: 4px solid currentColor; padding-bottom: 4px; }   /* the mark, as in street.css */
+.site-bar nav { display: flex; gap: 32px; }
+.site-bar nav a { font: 500 var(--fs-small)/1 var(--body); }
+.site-bar nav a:hover, .site-bar nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .5em; }
+.site-bar .menu-btn { display: none; margin: 0; padding: 0; background: none; border: 0; border-radius: 0; font: 700 16px/1 var(--body); cursor: pointer; }
+@media (min-width: 860px) { .site-bar nav { gap: 24px; } .site-bar nav a { min-width: 44px; justify-content: center; } }
+@media (max-width: 859px) {
+  .site-bar .menu-btn { display: inline-flex; }
+  .site-bar nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #16181d; padding: 0 var(--gutter) var(--s16); }
+  .site-bar.open nav { display: block; }
+  .site-bar nav a { display: flex; min-height: 52px; font-size: 18px; }
+}
+.topbar { background: var(--oxblood); }
+/* the IES house at the foot of each title, standing on the pavement */
+.head { border-bottom: 9px solid #4c4d4e; }
+/* a live drawing: its houses light up (the file carries its own colours and lights) */
+.head .ies { display: none; }
+@media (min-width: 1200px) { .head { position: relative; } .head .ies { display: block; position: absolute; z-index: 1; right: max(var(--gutter), calc((100vw - var(--maxw)) / 2 + var(--gutter))); bottom: 0; height: 232px; width: auto; color-scheme: light; } .head .facts, .eko .head .facts, .head .stats { width: fit-content; } }
+@media (scripting: none) and (max-width: 859px) { .site-bar { flex-wrap: wrap; } .site-bar .menu-btn { display: none; } .site-bar nav { display: block; position: static; width: 100%; padding: 0 0 var(--s16); } }
+@media print { .site-bar, .head .ies { display: none; } }
+.topbar .lockup .mark, .topbar .lockup .sep { display: none; }   /* the site bar above already shows MB */
+.site-bar .site-name, .topbar .lockup { min-width: 44px; }   /* easy to tap */

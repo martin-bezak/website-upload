@@ -1,0 +1,434 @@
+/* Opletalova: the personal site as a night street in Prague. Used by the EN/SK/CS pages, the Uni page and 404. Rules: DESIGN.md */
+:root{--cream:#f6f1e8;--ink:#16181d;--ox:#4e0e1b;--deep:#350913;--slate:#5f6573;--line:#e2d9cb;--rod:rgb(246 241 232/.32);
+--display:"Big Shoulders Display",sans-serif;--body:"Hanken Grotesk",sans-serif;--lock:"Big Shoulders Display",sans-serif;
+--h2:clamp(40px,5vw,72px);--h3:28px;--fig:clamp(56px,7.5vw,112px);--state:clamp(28px,3.2vw,44px);--lead:20px;--small:15px;
+--g:40px;--strip:0px;--bar:64px;--w:2px;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--bar);-webkit-text-size-adjust:100%}
+body{font:400 18px/1.6 var(--body);color:var(--ink);background:var(--cream);padding-inline:var(--strip);overflow-x:clip;--fg:var(--ink);--bg:var(--cream);--acc:var(--ox);--mut:var(--slate);--r:var(--ink)}
+img,svg{display:block;max-width:100%}img{height:auto}ul{list-style:none}a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1;text-wrap:balance}h4{font-size:20px;line-height:1.3;font-weight:700}
+:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.skip{position:absolute;left:-999px;z-index:30}.skip:focus{left:16px;top:8px;background:var(--cream);color:var(--ink);padding:12px 16px}
+/* surfaces */
+.dark,.hero,.foot{--fg:var(--cream);--acc:var(--cream);--mut:rgb(246 241 232/.8);--r:var(--rod);color:var(--fg);background:var(--bg)}
+/* header */
+.top{position:sticky;top:0;z-index:20;height:var(--bar);display:flex;align-items:stretch;background:var(--bg);color:var(--fg);border-bottom:var(--w) solid var(--r)}
+.top-name,.langs{flex:none}.top a,.top b{display:flex;align-items:center;min-height:44px;text-decoration:none}
+.top-name{font-family:var(--display);font-size:20px;padding-inline:var(--g);white-space:nowrap}
+.top nav{margin-left:auto}.top ul{display:flex;height:100%}.top li{display:flex}
+.top li a{padding-inline:16px;font-size:var(--small);font-weight:500;border-left:var(--w) solid var(--r)}
+.top li a:hover,.top li a[aria-current]{background:var(--fg);color:var(--bg)}
+.top a:focus-visible{outline-offset:-5px}
+.langs{display:flex;border-left:var(--w) solid var(--r)}.langs a,.langs b{flex:none;width:44px;justify-content:center;font-size:var(--small);font-weight:500}.langs b{font-weight:700;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:2px}
+.langs a:hover{background:var(--fg);color:var(--bg)}
+.menu-btn{display:none;margin-left:auto;font:700 16px var(--body);background:none;color:inherit;border:0;border-left:var(--w) solid var(--r);padding-inline:24px;cursor:pointer}
+/* side strips */
+.strip{display:none}
+@media(min-width:1100px){:root{--strip:64px}
+.strip{position:fixed;top:0;bottom:0;width:64px;z-index:21;display:flex;align-items:center;gap:24px;writing-mode:vertical-rl;padding:88px 0 40px;background:var(--bg);color:var(--fg)}
+.strip-l{left:0;transform:rotate(180deg);padding:40px 0 88px;border-left:var(--w) solid var(--r);flex-direction:row-reverse}
+.strip-r{right:0;border-left:var(--w) solid var(--r)}
+.s-name{font-family:var(--display);font-size:22px;white-space:nowrap}.s-small{font-size:var(--small);font-weight:500;white-space:nowrap}}
+/* buttons, links */
+.buttons{display:flex;flex-wrap:wrap;gap:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:2px solid var(--fg);font-weight:700;font-size:16px;text-decoration:none;transition:background-color .15s,color .15s}
+.btn-primary{background:var(--fg);color:var(--bg)}.btn-primary:hover{background:transparent;color:var(--fg)}.btn-secondary:hover{background:var(--fg);color:var(--bg)}
+.text-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--acc);text-underline-offset:.2em;text-decoration-thickness:2px}.text-link:hover{text-decoration-thickness:4px}
+.role{font-weight:500}.hero-tagline{font-size:var(--lead);line-height:1.5;max-width:60ch;text-wrap:pretty}
+/* sections */
+.sec{background:var(--bg);color:var(--fg)}
+h2{font-size:var(--h2)}h3{font-size:var(--h3)}
+.statement{font-size:var(--state);line-height:1.15;text-wrap:balance}.prose{max-width:62ch;margin-top:24px}
+.work-meta,.row-date{font-size:var(--small);font-weight:700;color:var(--acc)}.work-what{font-size:var(--lead);line-height:1.45;max-width:44ch}.work-role{max-width:56ch;font-size:16px}
+.work-item{display:flex;flex-direction:column;align-items:flex-start;gap:24px;padding:var(--g)}
+.work-name{font-size:clamp(56px,7vw,104px);line-height:.95}
+.work .buttons{margin-top:auto}
+.arcade-lockup{--mb:80px;display:inline-grid;font-family:var(--lock);font-weight:900;line-height:1}.lk-mb{font-size:var(--mb);line-height:.74;letter-spacing:-.01em;text-align:center}.lk-bar{height:7px;background:var(--acc);margin:8px 0 7px}.lk-word{display:flex;justify-content:space-between;font-weight:800;font-size:21px;line-height:.74}
+.fig{font-family:var(--display);font-size:var(--fig);line-height:1;white-space:nowrap}.stat{padding:var(--g)}.stat .desc{margin-top:16px;max-width:40ch}
+.ratio{display:grid;grid-template-columns:repeat(40,1fr);gap:3px;margin-top:24px}.ratio i{height:32px;border:1px solid var(--r)}.ratio i:nth-child(-n+5){background:var(--fg);border-color:var(--fg)}
+.ratio-scale{position:relative;display:flex;justify-content:space-between;font-size:var(--small);margin-top:8px}.ratio-scale span:nth-child(2){position:absolute;left:12.5%;transform:translateX(-50%)}
+.row{display:grid;gap:8px;padding:24px var(--g);border-top:var(--w) solid var(--r)}.row-org{color:var(--mut)}
+.row ul{margin-top:8px}.row li{position:relative;padding-left:20px;max-width:66ch}.row li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;background:var(--acc)}
+.skill-group{padding:var(--g)}.skill-list,.lang-table{margin-top:24px}.skill-list li,.lang-table li{padding-block:10px;border-top:1px solid var(--r);font-size:var(--lead);line-height:1.4}.lang-table li{display:flex;justify-content:space-between;gap:16px}.lang-level{color:var(--mut)}
+.beyond-photo img{width:100%;height:100%;object-fit:cover}
+.hob-text{display:grid}.beyond-item,.beyond-line{padding:var(--g);border-bottom:var(--w) solid var(--r)}.beyond-line{border:0}.beyond-copy{margin-top:16px;max-width:60ch}
+.figures{display:flex;flex-wrap:wrap;gap:16px 40px;margin-top:16px}.num{font-family:var(--display);font-size:44px;line-height:1.1}.figure .desc{font-size:16px;color:var(--mut)}
+.contact-list a{display:flex;flex-direction:column;justify-content:space-between;gap:40px;height:100%;padding:24px var(--g);text-decoration:none;transition:background-color .15s,color .15s}.contact-list a:hover{background:var(--fg);color:var(--bg)}.contact-list a:focus-visible,.bld:focus-visible{outline-offset:-6px}
+.contact-label{font-size:var(--small);font-weight:700}.contact-value{font-family:var(--display);font-size:24px;line-height:1.2;overflow-wrap:anywhere}
+.foot{--bg:var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;padding:24px var(--g);font-size:var(--small)}.foot nav{display:flex;flex-wrap:wrap;gap:0 24px;margin-right:auto}.foot a{min-width:44px;display:inline-flex;align-items:center;min-height:44px}.credit{flex-basis:100%;color:var(--mut)}
+@media(max-width:859px){:root{--g:24px;--h3:26px}
+body{font-size:17px}
+.menu-btn{display:block}.langs{display:none}.top nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-block:var(--w) solid var(--r)}.top.open nav{display:block}.top.open .langs{display:flex}.top ul{display:block}.top li a{width:100%;min-height:52px;font-size:18px;padding-inline:var(--g);border:0;border-top:1px solid var(--r)}
+.ratio{gap:2px}.ratio i{height:24px}.foot nav{order:3}}
+@media(max-width:400px){.top-name{font-size:18px;padding-right:8px}.menu-btn{padding-inline:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:859px){.top.open nav{max-height:calc(100dvh - var(--bar));overflow-y:auto}}
+
+.top li a[aria-current]:focus-visible,.top li a:hover:focus-visible{outline-color:var(--bg)}
+.m1{--display:"Cinzel",serif;--h2:clamp(32px,4.6vw,68px);--h3:24px;--fig:clamp(38px,5.6vw,84px);--w:1px}
+.m1 .top,.m1 .strip{--bg:var(--ink);--fg:var(--cream);--r:var(--rod)}
+.m1 .hero{--bg:var(--ox);display:flex;flex-direction:column;min-height:calc(100svh - var(--bar));overflow:hidden}
+.m1 .h-text{padding:clamp(24px,4.5vh,56px) var(--g) 32px}
+.m1 h1{font-size:clamp(48px,10.1cqi,140px);line-height:1;margin:12px 0 24px -.04em;white-space:nowrap}
+.m1 .hero{container-type:inline-size}
+.m1 .h-row{display:grid;gap:24px}
+.m1 .city{margin-top:auto}
+.sky{width:100%;height:auto}.sky-m{display:none}
+.far{fill:var(--deep)}.wall{fill:var(--ink);stroke:var(--ink);stroke-width:.6}.win{fill:rgb(246 241 232/.16)}.win.lit{fill:var(--cream)}
+.plate{fill:var(--ink);stroke:var(--cream);stroke-width:1.5}.sign{font:600 25px var(--display);fill:var(--cream)}.hit{fill:transparent}
+.bld{cursor:pointer}.bld *{transition:fill .18s,stroke .18s}
+.bld:hover .wall,.bld:focus-visible .wall{fill:var(--cream);stroke:var(--cream)}.bld:hover .win,.bld:focus-visible .win{fill:var(--ox)}
+.bld:hover .plate,.bld:focus-visible .plate{fill:var(--ox);stroke:var(--ox)}.bld:focus-visible{outline:3px solid var(--cream)}
+@media(prefers-reduced-motion:no-preference){.rise{animation:rise .9s var(--ease) backwards;animation-delay:calc(var(--i)*70ms)}@keyframes rise{from{transform:translateY(100%)}}}
+/* each section's building stands on that section's line */
+.m1 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:96px var(--g) 0;border-bottom:3px solid var(--fg);min-height:200px}
+.m1 .sec-head h2{padding-bottom:28px}.stand{flex:none}.stand .wall{fill:var(--sw,var(--ox));stroke:none}.stand .win{fill:rgb(246 241 232/.35)}.stand .lit{fill:var(--cream)}
+.m1 .sec-body{border-bottom:0}
+.m1 .sec-projects,.m1 .sec-hobbies{--bg:var(--ink);--fg:var(--cream);--acc:var(--cream);--mut:rgb(246 241 232/.8);--r:var(--rod);--sw:var(--ox)}
+.m1 .sec-numbers,.m1 .sec-contact{--bg:var(--ox);--fg:var(--cream);--acc:var(--cream);--mut:rgb(246 241 232/.8);--r:var(--rod);--sw:var(--ink)}
+.m1 .sec-numbers .sec-head{min-height:0;padding-top:64px;border-width:1px;border-color:var(--r)}.m1 .sec-numbers h2{font-size:var(--h3)}
+.m1 .ab-text{padding:var(--g)}
+.m1 .statement{font-family:var(--display)}
+.m1 .ab-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.m1 .all{padding:16px var(--g) 40px;border-top:1px solid var(--r)}
+.m1 .contact-value{font-family:var(--body);font-weight:500}
+.m1 .contact-list li{border-top:1px solid var(--r)}
+@media(min-width:860px){
+.m1 .h-row{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+.m1 .ab{display:grid;grid-template-columns:5fr 7fr}.m1 .ab-photo{max-height:680px;border-right:1px solid var(--r)}.m1 .ab-text{display:flex;flex-direction:column;justify-content:space-between;padding-block:64px}
+.m1 .work{display:grid;grid-template-columns:7fr 5fr}.m1 .work-btc{border-right:1px solid var(--r);padding-block:64px}.m1 .work-arcade{padding-block:64px}
+.m1 .stats{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.m1 .stat+.stat{border-left:1px solid var(--r)}@media(min-width:720px){.m5 .stat:first-child{padding-right:16px}}@media(min-width:1100px) and (max-width:1299px){.m5 .stats .fig{font-size:8.4vw}}
+.m1 .group{display:grid;grid-template-columns:3fr 9fr;border-bottom:1px solid var(--r)}.m1 .group>h3{padding:28px var(--g)}.m1 .rows{border-left:1px solid var(--r)}.m1 .row{grid-template-columns:180px 1fr;padding-block:28px}.m1 .row:first-child{border-top:0}
+.m1 .skills{display:grid;grid-template-columns:1fr 1fr 1.2fr}.m1 .skill-group+.skill-group{border-left:1px solid var(--r)}
+.m1 .hob{display:grid;grid-template-columns:5fr 7fr}.m1 .beyond-photo{border-right:1px solid var(--r)}
+.m1 .contact-list{display:grid;grid-template-columns:repeat(2,1fr)}.m1 .contact-list li:nth-child(even){border-left:1px solid var(--r)}.m1 .contact-list li:nth-child(-n+2){border-top:0}
+}
+@media(max-width:859px){
+.m1 .sec-head{padding-top:64px;min-height:0}.stand{width:auto;height:110px}.m1 .group>h3{padding:40px var(--g) 16px}.m1 .stat+.stat,.m1 .skill-group+.skill-group,.m1 .work-arcade{border-top:1px solid var(--r)}}
+@media(max-width:719px){.sky-d{display:none}.sky-m{display:block}.sign{font-size:15px}.plate{stroke-width:1}
+.m1 h1{font-size:17.5cqi}.m1 h1 span{display:block}.m1 .num{font-size:32px}.m1 .btn{padding-inline:20px}.m1 .contact-value{font-size:19px}}
+
+/* the whole city, labels included, stays inside the first screen on short or very wide windows */
+@media(min-width:1100px){.sky-d{overflow:visible;margin-inline:auto;max-width:max(900px,calc((100svh - var(--bar) - 420px)*3.349))}}
+@media(min-width:860px) and (max-width:959px){.m1 .top li a{padding-inline:9px;min-width:44px;justify-content:center}.m1 .top-name{padding-inline:20px 8px;font-size:18px}}
+@media(max-width:340px){.m1 .btn{padding-inline:14px}.m1 .top-name{padding-left:16px}}
+.m5{--display:"Big Shoulders Display",sans-serif;--body:"Schibsted Grotesk",sans-serif;--h2:clamp(52px,6vw,96px);--h3:32px;--fig:clamp(72px,9vw,136px);padding-inline:0}
+.m5 h1,.m5 h2,.m5 h3,.m5 .fig,.m5 .num{font-weight:900;text-transform:uppercase;line-height:.9}.m5 h3{font-weight:800}.m5 .fig-range{text-transform:none}
+.m5 .top{--bg:var(--ox)}.m5 .top-name{font-weight:800;text-transform:uppercase;font-size:22px}
+.m5 .statement{font-family:var(--body);font-weight:500;letter-spacing:-.02em}
+.m5 .contact-value{font-family:var(--display);font-weight:800;font-size:28px}
+.m5 .hero{container-type:normal;overflow:clip;isolation:isolate;clip-path:inset(0)}
+.m5 .h-text{container-type:inline-size;padding:clamp(20px,4svh,48px) calc(var(--strip) + var(--g)) 24px;transition:opacity .2s}
+.m5 h1{font-size:clamp(64px,min(12.4cqi,21svh),176px);margin:8px 0 20px;letter-spacing:0}
+.m5 .sec,.m5 .foot{padding-inline:var(--strip)}.m5 .foot{padding-inline:calc(var(--strip) + var(--g))}
+/* the words at the sides: no bar. Every section carries its own pair in its own colour and shows only the part
+   inside itself, so the words change colour exactly where the background does. */
+.m5 .sec{clip-path:inset(0)}
+.side{display:none}
+@media(min-width:1100px){.side{position:fixed;z-index:2;top:calc(var(--bar) + 16px);width:var(--strip);display:flex;align-items:center;gap:8px;writing-mode:vertical-rl;color:var(--fg);font-size:var(--small);font-weight:500;pointer-events:none;transition:opacity .2s;white-space:nowrap}
+.side b{font:800 22px/1 var(--display);text-transform:uppercase}
+.side-l{left:0;transform:rotate(180deg);flex-direction:row-reverse}.side-r{right:0}}
+/* the street */
+.street{--wall:color-mix(in srgb,var(--ox) 86%,var(--cream));--trim:color-mix(in srgb,var(--ox) 72%,var(--cream));--shade:color-mix(in srgb,var(--ox) 94%,var(--cream));--glass:var(--deep);
+display:block;overflow:visible;width:calc(100% - 2*var(--strip));max-width:max(760px,calc((100svh - var(--bar) - 400px)*3.325));height:auto;margin-inline:auto}
+.w{fill:var(--wall)}.l{fill:var(--trim)}.s{fill:var(--shade)}.g,.d{fill:var(--glass)}.r{fill:var(--roof,var(--shade))}.b{fill:var(--brick,var(--shade))}
+.h-projects,.h-experience,.h-hobbies{--wall:color-mix(in srgb,var(--ox) 80%,var(--cream));--trim:color-mix(in srgb,var(--ox) 66%,var(--cream));--shade:color-mix(in srgb,var(--ox) 90%,var(--cream))}
+.beyond{opacity:.5}.kerb{fill:color-mix(in srgb,var(--ox) 60%,var(--cream))}
+.house{cursor:pointer}.house path,.house circle{transition:fill .25s}.house .hit{fill:transparent}
+.house text{font:800 25px var(--display);text-transform:uppercase;letter-spacing:.02em;fill:var(--cream)}
+.house:focus-visible text{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.house:focus-visible{outline:3px solid var(--cream);outline-offset:-3px}
+.m5 .rise{animation:none}
+/* the house of each section, standing on its title line */
+/* walking in */
+.veil{position:fixed;z-index:15;left:0;top:0;width:100%;height:100%;visibility:hidden;pointer-events:none}
+.walking .h-text,.walking .side{opacity:0}.walking .city{pointer-events:none}
+.m5 .city{transform-origin:0 0}.m5 h2:focus{outline:none}
+.m5 .btn-primary:not(:hover){color:var(--ox)}.m5 .sec .btn-primary:not(:hover){color:var(--bg)}
+@media(max-width:899px){                                   /* small screens: stroll along the street sideways */
+.m5 .city{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}.m5 .city::-webkit-scrollbar{display:none}
+.street{width:auto;max-width:none;height:clamp(300px,44svh,400px);margin:0 0 0 var(--g);padding-right:var(--g);box-sizing:content-box}}
+@media(max-width:719px){.m5 h1{font-size:min(29cqi,30svh);margin:8px 0 16px;line-height:.86}.m5 .btn{padding-inline:18px}.m5 .contact-value{font-size:23px}.m5 .fig-range{font-size:14.8vw}.m5 .num{font-size:40px}.m5 .sec-head{gap:12px}.m5 .sec-head h2{min-width:0;font-size:min(52px,13.4vw)}}
+/* offsets for the sticky header live on the targets, so focusing a header link never moves the page */
+html{scroll-padding:0}.m5 .sec,.m5 main a{scroll-margin-top:var(--bar)}
+
+/* ---- quiet pass: no rules between things, space does the separating; two backgrounds only (cream, oxblood) ---- */
+.m5 .top,.m5 .top li a,.m5 .langs,.m5 .menu-btn{border:0}
+.m5 .sec :not(.btn,.keep){border:0!important}
+.m5 .top li a:hover,.m5 .top li a[aria-current]{background:none;color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.45em}
+.m5 .top li a:focus-visible{outline-color:var(--fg)!important}
+.m5 .langs a:hover{background:none;color:inherit;text-decoration:underline;text-underline-offset:.3em}
+.m5 .sec-projects,.m5 .sec-numbers,.m5 .sec-hobbies,.m5 .sec-contact,.m5 .foot{--bg:var(--ox);--fg:var(--cream);--acc:var(--cream);--mut:rgb(246 241 232/.8);--r:var(--rod)}
+.m5 .ratio i{background:rgb(246 241 232/.18)}.m5 .ratio i:nth-child(-n+5){background:var(--cream)}
+.m5 .contact-list a:hover{background:none;color:inherit}.m5 .contact-list a:hover .contact-value{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.m5 .sec-head{padding-top:96px}.m5 .sec-contact .sec-head{padding-top:64px}.m5 .sec-numbers .sec-head{padding-top:24px}
+.m5 .skill-list li,.m5 .lang-table li{padding-block:6px}.m5 .contact-list a{gap:8px;padding-block:20px}
+.m5 .all{padding-top:0}
+/* houses: plain windows, softer trim */
+.street{--trim:color-mix(in srgb,var(--ox) 79%,var(--cream))}
+.h-projects,.h-experience,.h-hobbies{--trim:color-mix(in srgb,var(--ox) 73%,var(--cream))}
+.x{fill:none}.h-uni .x{fill:var(--trim)}
+@media(min-width:860px){.m5 .ab{padding:24px var(--g) 0;gap:0 24px}.m5 .ab-photo{max-height:600px}.m5 .ab-text{padding-block:0;justify-content:flex-start;gap:40px}.m5 .prose{margin-top:0}
+.m5 .hob{padding-inline:var(--g)}.m5 .beyond-photo{margin-top:24px;max-height:640px}.m5 .hob-text{align-content:start}
+.m5 .group{padding-block:16px}.m5 .row{padding-block:20px}.m5 .work-item{padding-block:40px}.m5 .stat{padding-block:24px}.m5 .contact-list{padding-bottom:48px}}
+.m5 .sec+.sec,.m5 .foot{margin-top:-1px}   /* no hairline of page colour between two sections of the same colour */
+/* the few lines that stay: the pavement, and one under each section title for its house to stand on */
+@media(min-width:860px){.m5 .ab,.m5 .hob{padding-top:40px}.m5 .beyond-photo{margin-top:0}.m5 .hob-text .beyond-item:first-child{padding-top:0}}
+@media(max-width:859px){.m5 .ab-photo,.m5 .beyond-photo{padding:24px var(--g) 0}}
+
+/* ---- black back in: oxblood sky, black houses and pavement, black menu; Projects + numbers and Contact + footer are black ---- */
+.m5 .top{--bg:var(--ink)}
+.street{--wall:var(--ink);--trim:color-mix(in srgb,var(--ink) 80%,var(--cream));--shade:color-mix(in srgb,var(--ink) 91%,var(--cream));--glass:color-mix(in srgb,var(--ink) 62%,var(--cream))}
+.h-projects,.h-experience,.h-hobbies{--wall:color-mix(in srgb,var(--ink) 92%,var(--cream));--trim:color-mix(in srgb,var(--ink) 74%,var(--cream));--shade:color-mix(in srgb,var(--ink) 85%,var(--cream))}
+.street .d{fill:var(--ox)}
+.beyond{opacity:1;--wall:color-mix(in srgb,var(--ox) 62%,var(--ink));--trim:color-mix(in srgb,var(--ox) 72%,var(--ink));--glass:color-mix(in srgb,var(--ox) 88%,var(--ink))}
+.ground{fill:var(--ink)}
+.m5 .sec-projects,.m5 .sec-numbers,.m5 .sec-contact,.m5 .foot{--bg:var(--ink)}
+.m5 .hero{scroll-margin-top:var(--bar)}.m5 h1:focus{outline:none}
+
+/* the finished street: neighbours at both ends, far roofs, kerb, lamps, cars, two people */
+.beyond{--wall:color-mix(in srgb,var(--ox) 34%,var(--ink));--trim:color-mix(in srgb,var(--ox) 60%,var(--ink));--shade:color-mix(in srgb,var(--ox) 46%,var(--ink));--glass:color-mix(in srgb,var(--ox) 72%,var(--ink));--roof:color-mix(in srgb,var(--ox) 46%,var(--ink))}
+.street .beyond .d{fill:var(--glass)}
+.street .far path{fill:color-mix(in srgb,var(--ox) 80%,var(--ink))}
+.walkway{fill:color-mix(in srgb,var(--ink) 76%,var(--cream))}
+.front{pointer-events:none}.lamp{fill:none;stroke:color-mix(in srgb,var(--ink) 52%,var(--cream));stroke-width:2.6}.lamp-head{fill:color-mix(in srgb,var(--ink) 52%,var(--cream))}
+.c1 path{fill:color-mix(in srgb,var(--ox) 90%,var(--cream))}.c2 path{fill:color-mix(in srgb,var(--ink) 45%,var(--cream))}.car .car-g{fill:var(--ink)}.tyre{fill:var(--ink);stroke:color-mix(in srgb,var(--ink) 55%,var(--cream));stroke-width:1.6}
+.person{fill:var(--cream)}
+.street .far path{fill:color-mix(in srgb,var(--ox) 70%,var(--ink))}
+
+/* lights: a few windows are always on; pointing at a house (or reaching it with the keyboard) switches on the rest */
+.street{--glass:color-mix(in srgb,var(--ink) 76%,var(--cream))}
+.street .on{fill:var(--cream)}
+@media(hover:hover){.house:hover text{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}}
+/* first phone screen: name on one line, tighter text, so the street is already there */
+@media(max-width:719px){.m5 .h-text{padding-block:20px 16px}.m5 .role{font-size:var(--small);letter-spacing:-.01em}
+.m5 h1{font-size:min(18.6cqi,30svh);white-space:nowrap;margin:6px 0 12px;line-height:.9}.m5 h1 span{display:inline}
+.m5 .hero-tagline{font-size:17px;line-height:1.45}.m5 .h-row{gap:16px}
+.street{height:clamp(230px,37svh,380px)}}
+@media(max-width:340px){.m5 .buttons{gap:12px}.m5 .btn{padding-inline:12px;font-size:15px}}   /* smallest phones: both buttons on one row */
+
+/* ---- every section opens on the same street, stopped at its own house: oxblood sky, lights on, pavement, then black ground.
+   Experience and Skills, the longest reading, are the lit rooms: cream below the pavement ---- */
+.m5 .sec{--bg:var(--ink);--fg:var(--cream);--acc:var(--cream);--mut:rgb(246 241 232/.8);--r:var(--rod);padding-inline:0;clip-path:none}
+.m5 .sec-experience,.m5 .sec-skills{--bg:var(--cream);--fg:var(--ink);--acc:var(--ox);--mut:var(--slate);--r:var(--ink)}
+.m5 .sec-body{clip-path:inset(0);background:var(--bg);color:var(--fg);padding:40px var(--strip) 64px}
+.m5 .sec .sec-head{--bg:var(--ox);--fg:var(--cream);background:var(--bg);color:var(--fg);clip-path:inset(0);display:flex;align-items:flex-end;justify-content:space-between;gap:24px;min-height:320px;padding:64px calc(var(--strip) + var(--g)) 0;border-bottom:9px solid color-mix(in srgb,var(--ink) 76%,var(--cream))!important}
+.sec-title{min-width:0;padding-bottom:32px}.m5 .sec-head h2,.m5 .sec-head h1{padding:0;margin:0}
+.stand{--wall:var(--ink);--trim:color-mix(in srgb,var(--ink) 74%,var(--cream));--shade:color-mix(in srgb,var(--ink) 88%,var(--cream));--glass:var(--cream);flex:none;overflow:visible;width:var(--w);height:auto;max-width:none;margin:0 var(--nr) 0 var(--nl)}
+.stand .d,.stand .beyond .d{fill:var(--ox)}.stand .beyond .d{fill:var(--glass)}
+.m5 .sec-numbers .sec-body{padding-top:0}.m5 .sec-numbers h2{padding:24px var(--g) 0;font-size:var(--h3)}
+/* the pages behind the houses */
+.page .sec-head h1{font-size:clamp(88px,15vw,216px);white-space:nowrap}.page .role{margin-bottom:8px}.page .hero-tagline{max-width:40ch;margin-top:16px}
+.project .g12{display:grid;gap:40px;padding:40px var(--g) 64px}.project-head .work-meta{margin-bottom:16px}.project-head .h2{font-size:clamp(64px,9vw,136px);line-height:.86}
+.project-head .lead,.project-note{font-size:var(--lead);line-height:1.5;max-width:44ch;text-wrap:pretty}.project-head .lead{margin:24px 0 40px}.project-note.project-role{font-size:16px;max-width:60ch;margin-top:16px}
+.games{display:grid;gap:40px;margin-top:40px}.game{position:relative;display:grid;grid-template-columns:112px minmax(0,1fr);gap:24px;align-items:start}
+.game-cover{aspect-ratio:1;display:flex;flex-direction:column;justify-content:space-between;padding:16px;background:color-mix(in srgb,var(--ink) 90%,var(--cream));color:var(--cream)}.game-cover span{font-size:var(--small);font-weight:700}.game-cover b{font:900 32px/1 var(--display)}
+.game h3{margin-bottom:8px}.game h3 a{text-decoration-thickness:2px;text-underline-offset:.12em}.game h3 a::after{content:"";position:absolute;inset:0}.game p{max-width:60ch}
+.game:has(a:focus-visible){outline:3px solid var(--fg);outline-offset:3px}.game h3 a:focus-visible{outline:none}
+.m5 .page .arcade-lockup{--mb:120px;font-size:inherit}.m5 .page .lk-word{font-size:31px}
+.subject{display:grid;gap:8px;padding:40px var(--g);text-decoration:none}.subject .fig small{display:block;font:500 var(--small)/1.4 var(--body);text-transform:none;color:var(--mut);margin-top:8px}
+.subject h2{font-size:clamp(48px,7vw,104px);margin-bottom:16px}.subject p{max-width:60ch;margin-bottom:24px}.subject ul{display:flex;flex-wrap:wrap;gap:8px 24px;margin-bottom:24px;font:800 20px/1.2 var(--display);text-transform:uppercase}
+.subject .go{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}.subject:focus-visible{outline-offset:-6px}.soon{padding:24px var(--g);color:var(--mut)}.disclaimer{flex-basis:100%;max-width:90ch;margin-bottom:16px}
+@media(hover:hover){.subject:hover h2{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:.1em}}
+@media(min-width:860px){.project .g12{grid-template-columns:5fr 6fr;gap:24px 8%}.subject{grid-template-columns:3fr 9fr;gap:24px}}
+@media(max-width:1099px){.stand .nl{display:none}.stand{margin-left:0}.m5 .sec .sec-head{overflow:clip}}
+@media(max-width:719px){.m5 .sec .sec-head{min-height:200px;padding-top:40px;gap:12px}.sec-title{padding-bottom:20px}.stand{width:calc(var(--w)*.62);margin-right:calc(var(--nr)*.62)}
+.m5 .sec-body{padding-block:16px 40px}.page .sec-head h1{font-size:min(23vw,120px)}.m5 .sec-uni.page .sec-head{flex-direction:column;align-items:stretch}.m5 .sec-uni.page .sec-title{padding-bottom:0}.m5 .sec-uni.page .stand{align-self:flex-end}
+.game{grid-template-columns:88px minmax(0,1fr);gap:16px}.game-cover{padding:12px}.game-cover b{font-size:26px}}
+@media(min-width:720px){.m5 .sec-projects.page h1{font-size:clamp(88px,10.4vw,168px)}}
+@media(min-width:1100px) and (max-width:1299px){.stand .nl{display:none}.stand{margin-left:0}}
+.m5 .foot .disclaimer{max-width:none}
+@media(min-width:860px){.m5 .top nav:last-child{padding-right:24px}}
+@media(max-width:719px){.m5 .page .sec-head{flex-direction:column;align-items:stretch}.m5 .page .sec-title{padding-bottom:12px}.m5 .page .stand{align-self:flex-end}}
+@media(max-width:719px){.m5 .sec-projects.page .sec-title{padding-bottom:60px}}   /* the neighbour (IES) is taller than this house */
+
+.ratio i{transition:background-color .15s calc((40 - var(--i))*22ms)}.ratio.full i{background:var(--fg);border-color:var(--fg)}
+/* 404 */
+.m5 .lost.sec .sec-head{min-height:calc(100svh - var(--bar))}.lost .sec-title{padding-bottom:64px}.lost .buttons{margin-top:32px}.m5 .lost .sec-head h1{font-size:clamp(56px,8vw,120px);white-space:normal}
+.m5{background:var(--ink)}   /* what shows past the ends of the page */
+@media(max-width:719px){.m5 .lost .sec-title{padding-bottom:40px}.m5 .lost .sec-head{justify-content:space-between}}
+/* ---- homepage sections ---- */
+/* About follows the street directly: photo first, no banner */
+.m5 .sec-about .sec-body{padding-top:24px}.m5 .sec-about h2{line-height:.9}
+@media(min-width:860px){.m5 .sec-about .ab-text{gap:32px}}
+@media(max-width:859px){.m5 .sec-about .sec-body{padding-top:0}.m5 .sec-about h2{font-size:min(52px,13.4vw)}.m5 .sec-about .statement{margin-top:16px}}
+@media(min-width:600px) and (max-width:859px){.m5 .sec-about .ab{display:grid;grid-template-columns:5fr 7fr;gap:24px;padding:24px var(--g) 0}.m5 .sec-about .ab-photo,.m5 .sec-about .ab-text{padding:0}}
+/* the banners: one low street, every house whole with sky above its roof. --k is the scale of the drawing.
+   The box is the lit house alone; --hl and --hr are the widths of its neighbours, so margins keep the whole row inside the page */
+.stop{--k:.62;--wall:var(--ink);--trim:color-mix(in srgb,var(--ink) 74%,var(--cream));--shade:color-mix(in srgb,var(--ink) 88%,var(--cream));--glass:var(--cream);--l:calc((var(--hl) + 24)*var(--k)*1px);--rr:calc(var(--hr)*var(--k)*1px);
+flex:none;overflow:visible;width:calc(var(--hw)*var(--k)*1px);height:auto;max-width:none;margin:0 var(--rr) 0 var(--l)}
+.stop .d{fill:var(--ox)}.stop .beyond .d{fill:var(--glass)}
+.m5 .sec:not(.page) .sec-head{position:relative;min-height:240px;padding-top:40px}
+.m5 .sec:not(.page) .sec-title{padding-bottom:24px}
+.m5 .sec-head h2:is(:lang(sk),:lang(cs)){line-height:1.05}   /* room for the accents when a title takes two lines */
+/* Experience and Hobbies: the houses stand on the left, the title starts exactly over the text column below */
+.st-experience,.st-hobbies{position:absolute;bottom:0;left:calc(var(--strip) + var(--g))}.st-experience{margin-left:0}.st-experience .nl{display:none}
+.m5 .sec-experience .sec-title{margin-left:calc(25% + var(--g)/2)}.m5 .sec-hobbies .sec-title{margin-left:calc(41.667% + var(--g))}
+/* Contact closes the page */
+.st-contact{--k:.92}
+.m5 .sec-contact:not(.page) .sec-head{min-height:336px}.m5 .sec-contact:not(.page) .sec-title{padding-bottom:32px}
+.m5 .sec-contact .sec-head h2{font-size:clamp(88px,13vw,208px);line-height:.86;white-space:nowrap}
+.m5 .contact-value{font-size:clamp(32px,3.4vw,64px);line-height:1.1}.m5 .contact-list a{padding-block:24px}
+@media(max-width:1199px){.st-contact{margin-right:0}.st-contact .nr{display:none}}
+@media(max-width:999px){.st-experience .nr,.st-projects .nl{display:none}.st-projects{margin-left:0}}
+@media(max-width:859px){.m5 .sec-experience .sec-title{margin-left:calc(170*.62*1px + 24px)}.st-hobbies{position:static;margin-left:0}.st-hobbies .nl{display:none}.m5 .sec-hobbies .sec-title{margin-left:0}}
+/* phones: only the section's own house */
+@media(max-width:719px){.m5 .sec:not(.page) .sec-head{min-height:144px;padding-top:24px}.m5 .sec:not(.page) .sec-title{padding-bottom:16px}
+.stop{margin:0}.stop .nl,.stop .nr{display:none}.st-projects{--k:.5}.st-experience{--k:.38}.st-skills{--k:.58}.st-hobbies{--k:.44}
+.m5 .sec-experience .sec-title{margin-left:81px}.m5 .sec-experience .sec-head h2{font-size:min(46px,11.6vw)}
+.m5 .sec-contact:not(.page) .sec-head{min-height:0;padding-top:40px;flex-direction:column;align-items:stretch;gap:16px}.m5 .sec-contact:not(.page) .sec-title{padding-bottom:0}.m5 .sec-contact .sec-head h2{font-size:18.6vw}
+.st-contact{--k:.46;align-self:flex-end;margin-right:calc(var(--hr)*var(--k)*1px)}.st-contact .nr,.st-contact .nl{display:inline}.m5 .contact-value{font-size:min(8vw,40px)}}
+@media(max-width:360px){.st-projects{--k:.4}.st-hobbies{--k:.36}.st-skills{--k:.48}}
+/* colour: oxblood only opens and closes the page (first screen, Contact). In between the banner takes its own section's tone:
+   a dark grey sky over the black sections, cream over the cream ones */
+.m5 :is(.sec-projects,.sec-uni,.sec-hobbies):not(.page) .sec-head{--bg:color-mix(in srgb,var(--ink) 90%,var(--cream))}
+:is(.st-projects,.st-uni,.st-hobbies){--shade:var(--ink)}   /* chimneys and roofs stay black against the grey sky */
+:is(.st-projects,.st-uni,.st-hobbies) .beyond{--wall:color-mix(in srgb,var(--ink) 84%,var(--cream));--trim:color-mix(in srgb,var(--ink) 78%,var(--cream));--shade:color-mix(in srgb,var(--ink) 80%,var(--cream));--glass:color-mix(in srgb,var(--ink) 90%,var(--cream));--roof:color-mix(in srgb,var(--ink) 80%,var(--cream))}
+.m5 :is(.sec-experience,.sec-skills):not(.page) .sec-head{--bg:var(--cream);--fg:var(--ink)}
+:is(.st-experience,.st-skills) .beyond{--wall:color-mix(in srgb,var(--cream) 88%,var(--ink));--trim:color-mix(in srgb,var(--cream) 78%,var(--ink));--shade:color-mix(in srgb,var(--cream) 83%,var(--ink));--glass:color-mix(in srgb,var(--cream) 95%,var(--ink));--roof:color-mix(in srgb,var(--cream) 80%,var(--ink))}
+@media(min-width:1600px){.street{max-width:max(760px,calc((100svh - var(--bar) - 456px)*3.325))}}   /* big screens: the tower on the left stays clear of the text */
+/* the bar: the same margin on the right as on the left */
+@media(min-width:860px){.m5 .langs{padding-right:calc(var(--g) - 12px)}}
+@media(min-width:860px) and (max-width:959px){.m5 .langs{padding-right:8px}.m5 .top nav:last-child{padding-right:11px}}
+@media(max-width:400px){.m5 .menu-btn{padding-right:24px}}@media(max-width:340px){.m5 .menu-btn{padding-right:16px}}
+/* phones: seven small windows under the street, one for each house; the lit ones are on the screen, so there is more to the sides */
+.lit{display:none}
+@media(max-width:899px){.m5 .lit{display:flex;justify-content:center;gap:8px;padding:2px 0 12px;background:var(--ink)}.lit i{width:8px;height:12px;background:color-mix(in srgb,var(--ink) 62%,var(--cream));transition:background-color .25s}.lit i.on{background:var(--cream)}.walking .lit{opacity:0}}
+@media(max-width:719px){.m5 .street{height:clamp(214px,calc(37svh - 24px),356px)}}
+@media(scripting:none){.m5 .lit{display:none}}
+/* Slovak and Czech say the same in more letters: both buttons stay on one row, and short phones get a slightly lower street */
+@media(max-width:719px){.m5 .hero:is(:lang(sk),:lang(cs)) .buttons{gap:8px}.m5 .hero:is(:lang(sk),:lang(cs)) .btn{padding-inline:10px;font-size:15px}}
+@media(max-width:719px){.m5 .hero:is(:lang(sk),:lang(cs)) .street{height:clamp(190px,min(52.4svh - 154px,37svh - 24px),356px)}}@media(max-width:374px){.m5 .hero .street{height:clamp(190px,min(52.4svh - 154px,37svh - 24px),356px)}}
+@media(max-width:859px){.subject{gap:24px}}
+/* phones without JavaScript: the menu is simply open */
+@media (scripting:none) and (max-width:859px){.m5 .top{position:static;height:auto;flex-wrap:wrap;min-height:var(--bar)}.m5 .menu-btn{display:none}.m5 .top nav{display:block;position:static;width:100%;margin:0}.m5 .langs{display:flex;padding-inline:12px}}
+/* paper: black text, no drawing */
+@media print{.m5,.m5 .hero,.m5 .sec,.m5 .sec .sec-head,.m5 .sec-body,.m5 .foot{--bg:#fff;--fg:#000;--acc:#000;--mut:#333;background:#fff!important;color:#000!important;min-height:0}
+.m5 .top,.m5 .city,.m5 .side,.m5 .stand,.m5 .stop,.m5 .lit,.veil,.m5 .hero .buttons,.m5 .sec .buttons{display:none!important}
+.m5 .sec .sec-head,.m5 .sec:not(.page) .sec-head{min-height:0!important;padding:24px var(--g) 0!important;border:0!important}.m5 .sec .sec-title{margin-left:0!important;padding-bottom:8px!important}.m5 .sec-contact .sec-head h2{font-size:40px}.m5 .contact-value{font-size:24px}.m5 .sec-body{padding:8px 0 16px}.m5 .h-text{padding-inline:0}.sec-title{padding-bottom:8px}.m5 h1{font-size:64px}.m5 .sec-head h2,.m5 .page .sec-head h1{font-size:40px}.m5 .ab-photo img,.m5 .beyond-photo img{max-height:260px;width:auto}.row,.work-item,.stat,.game,.skill-group{break-inside:avoid}.m5 .game-cover{background:#fff;color:#000}
+.m5 .sec .ratio i{background:#fff!important;border:1px solid #000!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}.m5 .sec .ratio i:nth-child(-n+5){background:#000!important}.sec-head,.m5 h2,.m5 h3{break-after:avoid}.sec-head{break-inside:avoid}}
+/* every building lights up: the banners wait with a few lit windows, like the street; pointing at a house switches on the rest,
+   a click or tap keeps them on (.glow, lights.js). Neighbours answer too; the pale ones on cream turn dark, so their light shows */
+.bd{cursor:pointer;-webkit-tap-highlight-color:transparent}.bd .hit{fill:transparent}.bd path,.bd circle{transition:fill .25s}.lamp,.lamp-head,.car,.person{pointer-events:none}
+.stop,.stand{--glass:color-mix(in srgb,var(--ink) 76%,var(--cream))}
+.bd .on,.bd.glow .g{fill:var(--cream)}
+:is(.st-experience,.st-skills) .beyond .bd.glow{--wall:color-mix(in srgb,var(--ink) 80%,var(--cream));--trim:color-mix(in srgb,var(--ink) 62%,var(--cream));--shade:color-mix(in srgb,var(--ink) 72%,var(--cream));--roof:var(--shade);--glass:var(--ox)}
+@media(hover:hover){.bd:hover .g{fill:var(--cream)}
+:is(.st-experience,.st-skills) .beyond .bd:hover{--wall:color-mix(in srgb,var(--ink) 80%,var(--cream));--trim:color-mix(in srgb,var(--ink) 62%,var(--cream));--shade:color-mix(in srgb,var(--ink) 72%,var(--cream));--roof:var(--shade);--glass:var(--ox)}}
+@media(prefers-reduced-motion:reduce){.bd path,.bd circle{transition:none}}
+
+/* ==== Evening, 24 Dec 2026: the first screen. Dusk sky, the name behind the roofs, a wet street under the houses, the text on it ==== */
+.m5 .hero{--name:min((100vw - 2*var(--strip) - 2*var(--g))/5.4,28svh);background:linear-gradient(var(--ink) 2%,var(--ox) 56%)}
+.m5 .hero h1{position:relative;margin:auto 0 0;padding-top:40px;text-align:center;font-size:var(--name);line-height:.74;white-space:nowrap;transition:opacity .2s}
+.m5 .hero .city{position:relative;z-index:1;margin-top:calc(var(--name)*-.17)}
+.m5 .hero .street{max-width:max(760px,calc((79svh - 256px)*3.325))}
+.m5 .hero .h-text{container-type:normal;background:var(--ink);padding-block:20px 32px}.hero .h-text>*,.m5 .hero .lit{position:relative;z-index:2}
+.m5 .hero .role{font-weight:700;margin-bottom:8px}.m5 .hero .lit{background:none}
+.walking :is(.wet,.glow-wet){visibility:hidden}.walking h1{opacity:0}
+.walking .house{outline:none!important}
+/* pointing at a house: its name stays bright, the others step back */
+.house text{transition:opacity .2s}
+@media(hover:hover){.city:has(.house:hover) .house:not(:hover,:focus-visible) text{opacity:.7}}
+@media(min-width:860px){.m1 .h-row{grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:24px 40px}.m5 .hero .hero-tagline{font-size:18px;max-width:74ch}}
+/* phone menu: "Close" opens exactly where "Menu" was, the languages stand before it */
+@media(max-width:859px){.m5 .top.open .langs{order:1;margin-left:auto;padding:0}.m5 .top.open .menu-btn{order:2;margin-left:0}}
+/* tablets and phones: the street scrolls sideways; its box reaches under the text, so the reflections are not cut off */
+@media(max-width:899px){.m5 .hero .street{max-width:none}.m5 .hero .city{padding:70px 0 180px;margin:calc(var(--name)*-.17 - 70px) 0 -180px}.m5 .hero .h-text{padding-block:12px 24px}}
+@media(min-width:720px) and (max-width:899px) and (min-height:900px){.m5 .hero .street{height:clamp(300px,calc(100svh - 560px),600px)}.m5 .hero .city{padding-bottom:370px;margin-bottom:-370px}}
+@media(max-width:719px){.m5 .hero{--name:min((100vw - 40px)/5.4,20svh)}.m5 .hero h1{padding-top:24px}}
+@media(max-width:719px) and (min-height:780px){.m5 .hero{--name:min(28vw,15.6svh)}.m5 .hero .street,.m5 .hero:is(:lang(sk),:lang(cs)) .street{height:calc(33.5svh - 24px)}.m5 .hero h1{line-height:.84}.m5 .hero h1 span{display:block}.m5 .hero .city{margin-top:calc(var(--name)*-.12 - 70px)}}
+/* later in the evening than the banners: darker houses, burning lamps, far roofs a shade darker than the sky */
+.m5 .hero .street{--trim:color-mix(in srgb,var(--ink) 89%,var(--cream));--shade:color-mix(in srgb,var(--ink) 95%,var(--cream));--glass:color-mix(in srgb,var(--ink) 86%,var(--cream))}
+.m5 .hero :is(.h-projects,.h-experience,.h-hobbies){--wall:color-mix(in srgb,var(--ink) 97%,var(--cream));--trim:color-mix(in srgb,var(--ink) 87%,var(--cream));--shade:color-mix(in srgb,var(--ink) 93%,var(--cream))}
+.m5 .hero .lamp-head{fill:var(--cream)}.m5 .hero .lamp-head+.lamp-head{fill:color-mix(in srgb,var(--ink) 66%,var(--cream))}.m5 .hero .lamp{stroke:color-mix(in srgb,var(--ink) 66%,var(--cream))}.m5 .hero .far path{fill:color-mix(in srgb,var(--ox) 38%,var(--ink))}
+/* the street is a pile of pictures of the same size (street.py: layers); only the one with the houses answers to the mouse */
+.city{display:grid;grid-template-columns:minmax(0,1fr)}.city>.street{grid-area:1/1}.city>.street:not(.houses){pointer-events:none}
+@media(max-width:899px){.city{grid-template-columns:max-content}}
+/* lights: the lit copy fades in over the house as one; opacity only, so it stays smooth */
+.full{--glass:var(--cream)}.glow-house,.glow-wet{opacity:0;transition:opacity .7s ease}.glow-house.up,.glow-wet.up{opacity:1;transition:opacity .4s ease}.glow-wet.up{opacity:.5}   /* half: the names and the text stand on it */
+.house path,.house circle{transition:none}
+/* the figure: white, and ink where he stands in front of the letters. No outline */
+.walking #letters text{display:none}
+.walking :is(.glow-house,.glow-wet){transition:none}      /* a house still fading in is drawn over the car and the figure, so on a walk its lights go on at once */
+/* the sign, the lamps and the cars always lie on their own sheet, so the lights fading under them never touch them */
+.front{will-change:transform}.walking .front{will-change:auto}
+.plate-st path{fill:var(--ox);stroke:var(--cream);stroke-width:1}.plate-st text{font:700 9.5px var(--body);letter-spacing:.02em;fill:var(--cream)}
+/* sidebars: slow and soft */
+.m5 .side{transition:opacity .35s ease}.m5 .side-r{will-change:opacity}.walking .side{opacity:0!important}
+/* hover belongs to links only: a line grows under the menu, the footer and the contact details. Plain text stays still */
+@media(hover:hover){.house:hover text{text-decoration:none}
+.m5 .top li a:not([aria-current]),.m5 .langs a,.m5 .foot a{background:linear-gradient(currentColor,currentColor) content-box no-repeat 0 calc(50% + 12px)/0 2px;text-decoration:none;transition:background-size .3s var(--ease)}
+.m5 .top li a:not([aria-current]):is(:hover,.over),.m5 .langs a:hover,.m5 .foot a:hover{background:linear-gradient(currentColor,currentColor) content-box no-repeat 0 calc(50% + 12px)/100% 2px;text-decoration:none}
+/* pointing at a house marks its menu word too (.over, street.js); the word for where you are steps back meanwhile */
+.m5 .top:has(a.over) li a[aria-current]:not(.over,:hover){text-decoration:none}
+.m5 .contact-value{align-self:flex-start;padding-bottom:6px;margin-bottom:-6px;background:linear-gradient(currentColor,currentColor) no-repeat 0 100%/0 3px;transition:background-size .3s var(--ease)}
+.m5 .contact-list a:hover .contact-value{background-size:100% 3px;text-decoration:none}}
+@media(prefers-reduced-motion:reduce){.glow-house,.glow-wet{transition:none!important}}
+@media print{.m5 .hero h1{font-size:64px;line-height:1;text-align:left;padding:0;opacity:1}.m5 .hero .h-text{background:none}}
+
+/* the mark in the header: MB with a bar, the same shape as on Bitcoin Lab and MB Arcade; here the bar is cream */
+.mb{font-family:var(--display);font-weight:900;font-size:32px;line-height:.8;letter-spacing:-.01em;border-bottom:4px solid currentColor;padding-bottom:4px}
+@property --far{syntax:"<number>";inherits:false;initial-value:0}      /* how much of the street shows behind him: 0 at rest, 1 on a walk */
+/* ==== 25 Dec 2026: Martin in front, the street behind him ==== */
+/* he stands at the right edge, whole, in front of everything; nothing may cover him. --w his width, --s the width of the seven houses beside him */
+.m5 .hero{position:relative;--lh:.84}
+.me{filter:saturate(.78) brightness(.95);display:block;pointer-events:none;height:auto;transition:opacity .2s}.walking .me{opacity:0}
+.m5 .hero .buttons{flex-wrap:wrap}
+@media(min-width:900px){
+.m5 .hero{--pad:max(var(--strip),16px);--text:250px;--w:min(31vw,(100svh - var(--bar))*.58,720px);
+--s:min(100vw - var(--w) - var(--pad) - 8px,max(560px,(100svh - var(--bar) - 400px)*3.325));--name:clamp(72px,(100svh - var(--bar) - var(--text) - 72px - var(--s)*.301)/.84,(var(--s) - var(--g))/5.45)}
+.m5 .hero .me{position:absolute;z-index:3;right:-4px;bottom:var(--gy);width:calc(var(--w) + 4px)}   /* 4px: the photo's own right edge stays outside */
+/* he stands on the pavement like the houses: --gy is its upper edge (54 of the street's 1310 units, and the 24px of wet ground). It runs on under him at full strength, 9 units high */
+.m5 .hero{--gy:calc(var(--s)*.0412 + 24px)}
+.m5 .hero::before{content:"";position:absolute;z-index:2;right:0;bottom:calc(var(--gy) - var(--s)*.00687);height:calc(var(--s)*.00687);width:calc(var(--w) + 24px);pointer-events:none;transition:opacity .2s;background:color-mix(in srgb,var(--ink) 76%,var(--cream))}
+/* behind him an oxblood glow; the street goes on at half strength; the name lies over the glow, never under it */
+.m5 .hero::after{content:"";position:absolute;z-index:0;right:0;top:0;bottom:0;width:calc(var(--w) + 24px);pointer-events:none;transition:opacity .2s;
+background:radial-gradient(ellipse 75% 62% at 55% 62%,var(--ox) 35%,var(--deep) 100%);-webkit-mask:linear-gradient(90deg,transparent,#000 34%),linear-gradient(transparent,#000 40%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 34%),linear-gradient(transparent,#000 40%);mask-composite:intersect}
+.walking .hero::before,.walking .hero::after{opacity:0}.m5 .hero h1{position:relative;z-index:1}
+.hero .city{--far:0;transition:--far .2s;-webkit-mask:linear-gradient(90deg,#000 calc(100% - var(--w)),rgb(0 0 0/max(var(--far),.5)) calc(100% - var(--w)*.55));mask:linear-gradient(90deg,#000 calc(100% - var(--w)),rgb(0 0 0/max(var(--far),.5)) calc(100% - var(--w)*.55))}.walking .hero .city{--far:1}
+.m5 .hero h1{margin:0;padding:clamp(24px,5svh,64px) 0 0 calc(var(--strip) + var(--g));text-align:left;line-height:var(--lh);white-space:nowrap}.m5 .hero h1 span{display:inline}
+.m5 .hero .city{--jump:calc(var(--s)*.06);margin-top:auto;padding-top:var(--jump);padding-bottom:280px;margin-bottom:-256px}      /* the street stands at the bottom, on his level; 24px of wet ground stay in view. --jump: the fade cuts off what sticks out of this box, so the figure needs room to jump */
+.m5 .hero .h-text{margin-bottom:calc(var(--s)*-.06)}.m5 .hero .city{pointer-events:none}.m5 .hero .city>.houses{pointer-events:auto}      /* that room lies over the buttons: let clicks through */
+.m5 .hero .street{width:var(--s);max-width:none;margin-inline:var(--pad) 0}
+.house text{font-size:32px}
+.m5 .hero .h-text{padding:16px 0 24px calc(var(--strip) + var(--g));background:none}.m5 .hero .h-text>*{max-width:calc(var(--s) - var(--g))}
+.m1 .hero .h-row{grid-template-columns:minmax(0,1fr);gap:16px}.m5 .hero .hero-tagline{font-size:17px;line-height:1.45}
+}
+@media(max-width:899px){
+.m5 .hero{--h:clamp(270px,40svh,480px);--name:min((100vw - 2*var(--g))/5.4,20svh);min-height:0}
+.m5 .hero h1{padding-top:24px;margin:0;line-height:.74}.m5 .hero h1 span{display:inline}
+.m5 .hero .me{width:82%;margin:8px -4px 0 auto}
+@media(max-width:899px){.m5 .hero .me{-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}}      /* nothing stands in front of him here, so the shirt sinks into the dark instead of ending in a line */
+.m1 .hero .h-row{grid-template-columns:minmax(0,1fr)}.m5 .hero .h-text{background:none;padding-block:16px 0}.m5 .hero .buttons{order:-1}
+.m5 .hero .street,.m5 .hero:is(:lang(sk),:lang(cs)) .street{height:var(--h)}
+.m5 .hero .city{padding:48px 0 56px;margin:0 0 -56px}.m5 .hero .lit{background:none;padding-bottom:32px}
+}
+/* upright screens: the first screen is not taller than it is wide, or the sky would be empty */
+@media(min-width:900px) and (max-aspect-ratio:1/1){.m5 .hero{min-height:78vw}}
+/* tablets and phones on their side: name and text on the left, he on the right, the street under both */
+@media(min-width:600px) and (max-width:899px){
+.m5 .hero{display:grid;grid-template-columns:minmax(0,1fr) 40%;grid-template-rows:auto 1fr auto auto;--name:min((100vw - 2*var(--g))/5.45,30svh)}
+.m5 .hero h1{grid-area:1/1/2/3;text-align:left;padding:32px 0 0 var(--g);line-height:var(--lh)}
+.m5 .hero .h-text{grid-area:2/1;padding-right:0;padding-bottom:24px}.m5 .hero .me{grid-area:2/2;align-self:end;width:calc(100% + 4px);max-width:none;margin:0}
+.m5 .hero .city{grid-area:3/1/4/3}.m5 .hero .lit{grid-area:4/1/5/3}}
+/* a phone on its side: the photo starts at the top, so the face is on the first screen */
+@media(min-width:600px) and (max-width:899px) and (max-height:500px){.m5 .hero .me{align-self:start;justify-self:end;width:min(100%,72svh);margin-right:-4px}.m5 .hero h1{padding-top:16px}.m5 .hero:is(:lang(sk),:lang(cs)) h1{padding-top:32px}}
+/* About: words only, the title beside them */
+.m5 .sec-about .ab{display:block;padding:24px var(--g) 0}.m5 .sec-about .ab-text{padding:0;display:block}.m5 .sec-about .statement{margin-top:24px}.m5 .sec-about .prose{margin-top:24px}
+@media(min-width:860px){.m5 .sec-about .ab{display:grid;grid-template-columns:5fr 7fr;gap:24px;padding-top:40px}.m5 .sec-about .statement{margin-top:0}}
+/* Uni on the homepage: what it is on the left, the two subjects by name on the right (no big numbers: In numbers follows) */
+.m5 .sec-uni:not(.page){--bg:var(--ink);--fg:var(--cream);--acc:var(--cream);--mut:rgb(246 241 232/.8)}
+.uni-in{display:grid;gap:40px;padding:24px var(--g) 0}.uni-lead{display:grid;gap:16px;align-content:start}.uni-lead>p{max-width:56ch;margin:0}.uni-lead .buttons{margin-top:8px}
+.uni-subs{list-style:none;margin:0;padding:0;display:grid;gap:32px;align-content:start}
+.uni-subs a{display:grid;gap:8px;text-decoration:none}.uni-subs span{font-size:var(--lead)}
+.m5 .uni-subs h3{font-size:clamp(44px,5vw,72px);font-weight:900;margin:0;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.1em}
+@media(hover:hover){.uni-subs a:hover h3{text-decoration-thickness:6px}}
+@media(min-width:860px){.uni-in{grid-template-columns:5fr 6fr;gap:24px 8%}}
+@media(max-width:999px){.st-uni .nl{display:none}.st-uni{margin-left:0}}
+@media(max-width:719px){.st-uni{--k:.42}}
+/* In numbers is cream: it ends the dark stretch and leads into Experience */
+.m5 .sec-numbers{--bg:var(--cream);--fg:var(--ink);--acc:var(--ox);--mut:var(--slate);--r:var(--ink)}
+.m5 .sec-numbers .sec-body{padding-top:40px}
+.m5 .sec-numbers .ratio i{background:var(--line)}.m5 .sec-numbers .ratio i:nth-child(-n+5),.m5 .sec-numbers .ratio.full i{background:var(--ox)}
+@media print{.me,.m5 .hero::before,.m5 .hero::after{display:none!important}.m5 .hero{display:block;min-height:0}.m5 .hero h1,.m5 .hero .h-text{padding-inline:var(--g)}.m5 .hero h1{display:block;min-height:0;width:auto;margin:0}}

@@ -45,7 +45,7 @@ const STRANY = {
   'p:v28': ['Věta 4.21', '62', '62–63', 'dokázaná je jen limita v a+ pro neklesající zdola omezenou f a a ∈ ℝ'],
   'p:v29': ['Věta 4.22', '63', '63'],
   'p:v30': ['Věta 4.23', '64', '64'],
-  'p:heine-sp': ['Věta 5.13', '127', '127', 'v učebnici pro funkce více proměnných'],
+  'p:heine-sp': ['Věta 5.13', '127', '127', 'v učebnici pro funkce více proměnných; ke zkoušce stačí polovina, Věta 27 (s. 60)'],
   'p:v31': ['Věta 4.25', '65', '65'],
   'p:d32': ['Důsledek 4.26', '66', '66'],
   'p:v33': ['Věta 4.27', '66', '66–67', 'dokázaná je jen spojitost zprava pro rostoucí f'],

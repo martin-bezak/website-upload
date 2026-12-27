@@ -693,12 +693,12 @@ PROOFS.push(
   plain: 'Na uzavřeném intervalu má spojitá funkce nejvyšší i nejnižší bod.',
   method: ['Konstrukce posloupnosti', 'Bolzano–Weierstrass'],
   idea: 'Supremum hodnot G je limitou nějakých hodnot yₙ = f(xₙ). Z bodů xₙ vyberu konvergentní podposloupnost (B-W), její limita x* leží v ⟨a, b⟩ a spojitost (Heine) dá f(x*) = G. Tím je G konečné a nabývá se.',
-  need: [{ t: 'Lemma 17', ref: 'l17' }, { t: 'Věta 19 (Bolzano–Weierstrass)', ref: 'v19' }, { t: 'Heineho věta pro spojitost', ref: 'heine-sp' }],
+  need: [{ t: 'Lemma 17', ref: 'l17' }, { t: 'Věta 19 (Bolzano–Weierstrass)', ref: 'v19' }, { t: 'Věta 27 (polovina Heineho věty)', ref: 'v27' }],
   steps: [
     { g: 'Maximum', h: 'Supremum hodnot', m: R`G=\sup f\big(\langle a,b\rangle\big)\in\mathbb R\cup\{+\infty\}`, why: 'Zatím nevím, že je konečné. To vyjde až na konci.' },
     { g: 'Maximum', h: 'Posloupnost hodnot jdoucí ke G a jejich vzory', m: R`\exists y_n\in f\big(\langle a,b\rangle\big):\ \lim y_n=G,\qquad\exists x_n\in\langle a,b\rangle:\ f(x_n)=y_n`, why: 'Lemma 17. Každé yₙ je hodnota f, takže má v ⟨a, b⟩ nějaký vzor xₙ.', use: ['l17'] },
     { g: 'Maximum', h: 'Z bodů xₙ vyberu konvergentní podposloupnost', m: R`\lim_{k\to\infty}x_{n_k}=x^*,\qquad a\le x_{n_k}\le b\ \Longrightarrow\ x^*\in\langle a,b\rangle`, why: '{xₙ} je omezená, takže stačí Bolzano–Weierstrass. Že x* ∈ ⟨a, b⟩, plyne z Věty 14 (limita a uspořádání). Tady je potřeba UZAVŘENÝ interval.', use: ['v19', 'v14'] },
-    { g: 'Maximum', h: 'Spojitost v x* (Heine)', m: R`\lim_{k\to\infty}f(x_{n_k})=f(x^*)`, use: ['heine-sp'], why: 'f je spojitá v x* a x_{nₖ} → x*. Je-li x* krajní bod, stačí jednostranná spojitost, protože všechny body x_{nₖ} leží v ⟨a, b⟩.' },
+    { g: 'Maximum', h: 'Spojitost v x* (Věta 27)', m: R`\lim_{k\to\infty}f(x_{n_k})=f(x^*)`, use: ['v27'], why: 'f je spojitá v x* a x_{nₖ} → x*. Stačí polovina Heineho věty. Díky spojitosti nevadí, když je některé x_{nₖ} rovno x*: tam je f(x_{nₖ}) = f(x*). Je-li x* krajní bod, stačí jednostranná spojitost, protože všechny body x_{nₖ} leží v ⟨a, b⟩.' },
     { g: 'Maximum', h: 'Táž posloupnost hodnot jde ke G', m: R`f(x_{n_k})=y_{n_k}\ \Longrightarrow\ f(x^*)=\lim_{k\to\infty}f(x_{n_k})=\lim_{n\to\infty}y_n=G`, why: '{f(x_{nₖ})} je vybraná z {yₙ}, má tedy stejnou limitu (Věta 11, platí i pro +∞). Limita je jediná (Věta 9).', use: ['v11', 'v9'] },
     { g: 'Maximum', h: 'x* je bod maxima', m: R`f(x)\le G=f(x^*)\qquad\forall x\in\langle a,b\rangle`, why: 'G je horní závora hodnot. Protože f(x*) je reálné číslo, je G konečné.' },
     { g: 'Minimum', h: 'Použiju dokázanou část na −f', m: R`-f(x)\le-f(x_*)\ \Longrightarrow\ f(x)\ge f(x_*)\qquad\forall x\in\langle a,b\rangle`, why: 'Funkce −f je na ⟨a, b⟩ spojitá, má tedy bod maxima x_*. V něm má f minimum.' }

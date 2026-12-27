@@ -1,4 +1,4 @@
-addSource({ id: 'fsv1213-A', name: 'ZS 2012/13, verze A (8. 1. 2013)', lecturer: 'neuvedeno', year: '2012/13', file: 'Písemky_KubaCermak.pdf, s. 142–148' }, [
+addSource({ id: 'fsv1213-A', name: 'Bárta – ZS 2012/13, verze A (8. 1. 2013)', lecturer: 'Bárta', year: '2012/13', file: 'Písemky_KubaCermak.pdf, s. 142–148' }, [
 {
   n: 1, cat: 'posl', points: 15, level: 2,
   task: String.raw`Spočtěte limitu (nebo ukažte, že neexistuje) a řádně odůvodněte jednotlivé kroky výpočtu:

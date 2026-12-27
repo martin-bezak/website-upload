@@ -112,11 +112,12 @@
   }
 
   /* ---------- seznam důkazů ---------- */
-  const F = { k: 'all', ch: 'all', un: false };
+  const F = { k: 'all', ch: 'all', un: false, shown: [] };
+  const inF = p => (F.k === 'all' || kind(p.id) === F.k) && (F.ch === 'all' || p.ch === F.ch) && !(F.un && S.known[pkey(p.id)]);
   function proofs(k) {
-    F.k = k && KIND_NAME[k] ? k : 'all';
+    F.k = k && KIND_NAME[k] ? k : 'all'; 
     const draw = () => {
-      const show = PROOFS.filter(p => (F.k === 'all' || kind(p.id) === F.k) && (F.ch === 'all' || p.ch === F.ch) && !(F.un && S.known[pkey(p.id)]));
+      const show = F.shown = PROOFS.filter(inF);
       let ch = null;
       mount($('#out'), show.length ? show.map(p => { const h = p.ch !== ch ? `${ch ? '</ul>' : ''}<h2 class="sub">${PROOF_CH[p.ch]}</h2><ul class="items">` : ''; ch = p.ch;
         return h + `<li><a href="#/dukaz/${p.id}"><span class="no">${p.no}</span><span><b>${p.name}</b><br><span class="no">${KIND_NAME[kind(p.id)]}</span></span>${st(pkey(p.id))}</a></li>`; }).join('') + '</ul>' : '<p class="empty">Nic neodpovídá filtru.</p>');
@@ -133,7 +134,9 @@
   /* ---------- jeden důkaz ---------- */
   function proof(id) {
     const p = byId[id]; if (!p) return notFound();
-    const k = kind(id), fam = PROOFS.filter(q => kind(q.id) === k), i = fam.indexOf(p), hasP = p.steps.length > 0;
+    /* Další a Předchozí jdou podle naposledy otevřeného seznamu; věta mimo něj (nebo bez seznamu) podle svého typu */
+    const k = kind(id);
+    const fam = F.shown.includes(p) ? F.shown : PROOFS.filter(q => kind(q.id) === k), i = fam.indexOf(p), hasP = p.steps.length > 0;
     const step = (j, t) => fam[j] ? `<a class="btn" href="#/dukaz/${fam[j].id}">${t}</a>` : '';
     mount(main, `<div class="row backrow"><a class="btn" href="#/dukazy${F.k === 'all' ? '' : '/' + F.k}">← Věty</a><span class="spacer"></span><span class="muted small">${i + 1} z ${fam.length}</span>${step(i - 1, '← Předchozí')}${step(i + 1, 'Další →')}</div><article class="col"><div class="meta"><span class="chip">${KIND_NAME[k]}</span><span>${p.no}</span><span>${PROOF_CH[p.ch]}</span></div><h1 class="page-title">${p.name}</h1>
       ${k === 'X' ? '<p class="notice">Tato věta není v oficiálním seznamu požadavků. Je tu proto, že se o ni opírají jiné důkazy, nebo jako doplněk.</p>' : ''}
@@ -159,10 +162,13 @@
     const li = (c, k) => `<li><a href="#/pojem/${c}${k.id}"><span class="no">${c === 'k:' ? 'klíčový pojem' : 'definice'}</span><span><b>${k.t}</b><br><span class="no">${txt(k.short)}</span></span>${st(c + k.id)}</a></li>`;
     mount(main, back('#/', 'Teorie') + `<h1 class="page-title">Pojmy a definice</h1><div class="col"><h2 class="sub">Klíčové pojmy</h2><ul class="items">${KEYS.map(k => li('k:', k)).join('')}</ul>${DEF_GROUPS.map(([g, l]) => `<h2 class="sub">${g}</h2><ul class="items">${l.map(k => li('d:', k)).join('')}</ul>`).join('')}</div>`);
   }
+  const TERMS = [...KEYS.map(k => ['k:' + k.id, k.t]), ...DEFS.map(k => ['d:' + k.id, k.t])]; /* pořadí jako v seznamu */
   function term(c) {
     const isK = c[0] === 'k', k = (isK ? keyById : defById)[c.slice(2)]; if (!k) return notFound();
-    mount(main, back('#/pojmy', 'Pojmy a definice') + `<article class="col"><div class="meta"><span class="chip">${isK ? 'klíčový pojem' : 'definice'}</span>${k.g ? `<span>${k.g}</span>` : ''}</div><h1 class="page-title">${k.t}</h1>${termHTML(k)}${figs(k)}${qa(k.ask)}
-      ${k.rel && k.rel.length ? `<div class="need"><b>Souvisí:</b>${k.rel.map(link).join('')}</div>` : ''}<div class="actions">${knownBtn(c)}</div></article>`);
+    const i = TERMS.findIndex(x => x[0] === c), step = (j, t) => TERMS[j] ? `<a class="btn" href="#/pojem/${TERMS[j][0]}">${t}</a>` : '';
+    mount(main, `<div class="row backrow"><a class="btn" href="#/pojmy">← Pojmy a definice</a><span class="spacer"></span><span class="muted small">${i + 1} z ${TERMS.length}</span>${step(i - 1, '← Předchozí')}${step(i + 1, 'Další →')}</div><article class="col"><div class="meta"><span class="chip">${isK ? 'klíčový pojem' : 'definice'}</span>${k.g ? `<span>${k.g}</span>` : ''}</div><h1 class="page-title">${k.t}</h1>${termHTML(k)}${figs(k)}${qa(k.ask)}
+      ${k.rel && k.rel.length ? `<div class="need"><b>Souvisí:</b>${k.rel.map(link).join('')}</div>` : ''}<div class="actions">${knownBtn(c)}${step(i + 1, 'Další →')}</div>
+      <nav class="pn" aria-label="Další pojmy">${i > 0 ? `<a href="#/pojem/${TERMS[i - 1][0]}">← ${TERMS[i - 1][1]}</a>` : '<span></span>'}${TERMS[i + 1] ? `<a href="#/pojem/${TERMS[i + 1][0]}">${TERMS[i + 1][1]} →</a>` : ''}</nav></article>`);
   }
 
   /* ---------- kartičky ---------- */

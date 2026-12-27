@@ -226,5 +226,6 @@
   city.addEventListener('focusin', function (e) { var a = e.target.closest('a[data-k]'); if (a && a.matches(':focus-visible') && !walk) show(a.dataset.k); });   // keyboard: bring the house into view
   var wide = innerWidth;                    // a phone's address bar changes only the height: keep walking
   addEventListener('resize', function () { if (innerWidth !== wide) { wide = innerWidth; skip(); if (!strolled) show('uni'); } }); addEventListener('popstate', function () { walk = null; clear(); });
+  addEventListener('pagehide', function () { menu(false); });
   addEventListener('pageshow', function (e) { if (e.persisted) { walk = null; clear(); } });
 })();

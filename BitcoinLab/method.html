@@ -265,7 +265,7 @@
 
   <script type="module">
     // Keep the numbers on this page in step with the nightly data
-    import { load, chrome } from './js/lab.js?v=8';
+    import { load, chrome } from './js/lab.js?v=9';
     chrome();
     const P = await load('profiles');
     const set = (k, v) => document.querySelectorAll(`[data-m="${k}"]`).forEach(n => (n.textContent = v));

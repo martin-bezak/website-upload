@@ -61,9 +61,16 @@ window.ZALOHA = (function () {
     try { [PRIKLADY, TEORIE].forEach(k => localStorage.removeItem(k)); } catch (e) { alert('Pokrok se nepodařilo smazat: ' + e.message); return; }
     location.reload();
   }
-  const bind = () => { document.getElementById('btn-export').onclick = save; document.getElementById('btn-import').onclick = load; document.getElementById('btn-reset').onclick = reset;
-    /* návrat tlačítkem Zpět oživí stránku se starým stavem v paměti, ten by přepsal novější uložený pokrok */
-    window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
+  /* key = klíč pokroku, který stránka drží v paměti */
+  const bind = key => { document.getElementById('btn-export').onclick = save; document.getElementById('btn-import').onclick = load; document.getElementById('btn-reset').onclick = reset;
+    /* návrat tlačítkem Zpět oživí stránku se starým stavem v paměti, ten by přepsal novější uložený pokrok.
+       Znovu načíst jen když se pokrok nebo režim mezitím změnil, jinak je návrat okamžitý. */
+    const snap = () => { try { return JSON.stringify([key, 'theme'].map(k => localStorage.getItem(k))); } catch (e) { return ''; } };
+    /* režim přepnutý v jiném panelu ještě před odchodem */
+    const oldTheme = () => { try { const t = localStorage.getItem('theme'); return (t === 'dark' || t === 'light') && t !== document.documentElement.getAttribute('data-theme'); } catch (e) { return false; } };
+    let left = null;
+    window.addEventListener('pagehide', () => { left = snap(); });
+    window.addEventListener('pageshow', e => { if (e.persisted && (snap() !== left || oldTheme())) location.reload(); });
   };
   return { build, apply, bind };
 })();

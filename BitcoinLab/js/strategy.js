@@ -1,5 +1,5 @@
 // Bitcoin Lab · Strategy page: today's action for the chosen profile, the three profiles, and the mock portfolio.
-import { $, $$, load, usd, pc, when, liveWidget, chrome, el, svg, linear, log, ticks, logTicks, path, yGrid, xLabels, yearTicks, responsive } from './lab.js?v=8';
+import { $, $$, load, usd, pc, when, liveWidget, chrome, el, svg, linear, log, ticks, logTicks, path, yGrid, xLabels, yearTicks, responsive } from './lab.js?v=9';
 import { T, LANG, why, fix, int, money, moneyShort, dayMon, monShort } from './i18n.js?v=2';
 
 const KEYS = ['growth', 'balanced', 'defensive'];

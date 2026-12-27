@@ -277,7 +277,7 @@
       </div>`;
     bindFilters(viewTestNew);
     $('#go').onclick = () => {
-      if (unfinished && !confirm('Rozpracovaná/neuložená písemka bude zahozena. Pokračovat?')) return;
+      if (state.current && state.current.start && !confirm('Rozpracovaná/neuložená písemka bude zahozena. Pokračovat?')) return;
       state.lastMinutes = Math.max(0, +$('#mins').value || 0);
       newTest();
       state.current.minutes = state.lastMinutes;
@@ -415,8 +415,17 @@
 
   window.addEventListener('hashchange', route);
   $('#skip').onclick = e => { e.preventDefault(); main.focus(); };
-  window.addEventListener('storage', e => { if (e.key === LS_KEY) { state = loadState(); updateHeader(); } });
-  ZALOHA.bind();   // záloha pokroku, společná s teorií (js/zaloha.js)
+  /* jiný panel uložil pokrok: převzít ho a otevřenou písemku nechat napojenou na nový stav, jinak by se odevzdání a body neuložily */
+  window.addEventListener('storage', e => {
+    if (e.key !== LS_KEY && e.key !== null) return;
+    const old = state.current;
+    state = loadState(); updateHeader();
+    if (!$('#probs')) return;
+    const cur = state.current, same = x => JSON.stringify([x.start, x.ids, x.minutes, !!x.done, x.scores || null]);
+    if (old && cur && same(old) === same(cur)) { state.current = old; return; }   // písemka se nezměnila: nepřekreslovat
+    clearInterval(timerHandle); viewTest();
+  });
+  ZALOHA.bind(LS_KEY);   // záloha pokroku, společná s teorií (js/zaloha.js)
   // Režim světlý/tmavý: stejná volba jako na celém webu (localStorage 'theme')
   $('#btn-theme').onclick = () => {
     const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');

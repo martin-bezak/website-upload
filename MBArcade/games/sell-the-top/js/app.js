@@ -495,8 +495,19 @@ function bindEvents() {
       const cur = slot().cur, chart = files.get(cur.id);
       if (cur.phase === 'reveal') view.draw({ chart, f: days(chart) - 1, trades: cur.trades, reveal: true, snap: true, labels: chartLabels() });
       else if (!run) view.draw({ chart, f: -1, trades: [], snap: true, labels: chartLabels() });
+      else if (run.paused) view.draw({ chart, f: Math.min(1, elapsed() / DURATION) * (days(chart) - 1), trades: cur.trades, snap: true, labels: chartLabels() });
     }, 150);
   });
 }
+
+// Back shows this page again exactly as it was left: take over light/dark if it was switched meanwhile
+window.addEventListener('pageshow', e => {
+  if (!e.persisted) return;
+  let t = null;
+  try { t = localStorage.getItem(THEME_KEY); } catch (x) {}
+  if ((t !== 'dark' && t !== 'light') || (t === 'light') === (document.documentElement.dataset.theme === 'light')) return;
+  document.documentElement.dataset.theme = t;
+  if (state.view === 'home') render(); else window.dispatchEvent(new Event('resize'));   // redraws the chart, keeps the game
+});
 
 start();

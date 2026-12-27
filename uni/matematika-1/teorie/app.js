@@ -323,7 +323,7 @@
   window.addEventListener('storage', e => { if (e.key !== KEY && e.key !== null) return; Object.assign(S, EMPTY(), load()); if (location.hash.startsWith('#/ustni')) { clearInterval(tick); exam(); } });
   document.addEventListener('keydown', e => { if (keys) keys(e); });
   $('#skip').onclick = e => { e.preventDefault(); main.focus(); };
-  ZALOHA.bind();
+  ZALOHA.bind(KEY);
   $('#btn-theme').onclick = () => {
     const c = document.documentElement, cur = c.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'), n = cur === 'dark' ? 'light' : 'dark';
     c.setAttribute('data-theme', n); try { localStorage.setItem('theme', n); } catch (e) {}

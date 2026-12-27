@@ -124,6 +124,13 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) close(true); });
   if (systemDark.addEventListener) systemDark.addEventListener('change', function () { syncThemeColor(); render(); });
 
+  // Back shows this page again exactly as it was left: close the panel, and take over light/dark if it was switched meanwhile
+  addEventListener('pagehide', function () { close(false); });
+  addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    try { var s = localStorage.getItem('theme'); if ((s === 'dark' || s === 'light') && s !== theme()) { html.setAttribute('data-theme', s); syncThemeColor(); render(); } } catch (x) {}
+  });
+
   render();
   syncThemeColor();
 })();

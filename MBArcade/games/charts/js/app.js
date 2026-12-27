@@ -599,4 +599,14 @@ function bindEvents() {
   });
 }
 
+// Back shows this page again exactly as it was left: take over light/dark if it was switched meanwhile
+window.addEventListener('pageshow', e => {
+  if (!e.persisted) return;
+  let t = null;
+  try { t = localStorage.getItem(THEME_KEY); } catch (x) {}
+  if ((t !== 'dark' && t !== 'light') || (t === 'light') === (document.documentElement.dataset.theme === 'light')) return;
+  document.documentElement.dataset.theme = t;
+  if (state.view === 'home') render(); else window.dispatchEvent(new Event('resize'));   // redraws the chart, keeps the game
+});
+
 if (root) start();

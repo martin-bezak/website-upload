@@ -762,5 +762,16 @@ function applySuffix(suffix) {
   input.dispatchEvent(new Event('input', { bubbles: true }));
 }
 
+// Back shows this page again exactly as it was left: take over light/dark if it was switched meanwhile
+window.addEventListener('pageshow', e => {
+  if (!e.persisted || !root || !standalone) return;
+  let t = null;
+  try { t = localStorage.getItem(THEME_KEY); } catch (x) {}
+  if ((t !== 'dark' && t !== 'light') || (t === 'light') === (document.documentElement.dataset.theme === 'light')) return;
+  document.documentElement.dataset.theme = t;
+  syncThemeColor();
+  if (state.view === 'home') render();
+});
+
 // Start last, so every helper above is defined first
 if (root) start();

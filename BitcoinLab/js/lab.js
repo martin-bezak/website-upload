@@ -92,6 +92,7 @@ export function chrome() {
     const set = open => { links.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', String(open)); };
     btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
     links.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+    addEventListener('pagehide', () => set(false));   // Back would show it still open
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && links.classList.contains('is-open')) { set(false); btn.focus(); } });
   }
   const tb = document.getElementById('theme-btn');
@@ -102,6 +103,11 @@ export function chrome() {
       document.documentElement.setAttribute('data-theme', next);
       try { localStorage.setItem('theme', next); } catch (e) {}
       label();
+    });
+    // Back shows this page again exactly as it was left: take over light/dark if it was switched meanwhile
+    addEventListener('pageshow', e => {
+      if (!e.persisted) return;
+      try { const t = localStorage.getItem('theme'); if ((t === 'dark' || t === 'light') && t !== document.documentElement.getAttribute('data-theme')) { document.documentElement.setAttribute('data-theme', t); label(); } } catch (x) {}
     });
     label();
   }

@@ -69,11 +69,28 @@
   }
   const mount = (el, html) => { el.innerHTML = html; math(el); initFigs(el); };
   const figs = x => (x.figs || []).map(figHTML).join('');
-  const link = id => byId[id] ? `<a href="#/dukaz/${id}">${byId[id].no}${/^(Věta|Příklad)$/.test(byId[id].no) ? ': ' + byId[id].name : ''}</a>` : '';
+  const link = id => byId[id] ? `<a href="#/dukaz/${id}">${byId[id].no}${/^(Věta|Příklad)$/.test(byId[id].no) ? ': ' + byId[id].name : ''}</a>${strTag('p:' + id)}` : '';
   const list = a => { a = [].concat(a || []); return a.length > 1 ? `<ul>${a.map(x => `<li>${txt(x)}</li>`).join('')}</ul>` : `<p>${txt(a[0])}</p>`; };
   const box = (t, html, c = '') => html ? `<div class="box ${c}"><h4>${t}</h4>${html}</div>` : '';
   const qa = (a, t = 'Doplňující otázky') => a && a.length ? `<h2 class="sub">${t}</h2>${a.map(([q, o]) => `<details class="qa"><summary>${txt(q)}</summary><div>${txt(o)}</div></details>`).join('')}` : '';
   const back = (h, t) => `<div class="row backrow"><a class="btn" href="${h}">← ${t}</a></div>`;
+
+  /* ---------- strana v učebnici (data ve strany.js); 'v:' i 'p:' je stejná věta ---------- */
+  const strOf = c => STRANY[c.replace(/^v:/, 'p:')];
+  const pdf = s => s.replace(/\d+/g, n => +n + STR_PDF);
+  const pg = s => `<b>s. ${s}</b> <span class="pdf">(PDF ${pdf(s)})</span>`;
+  const srcHTML = c => {
+    const x = strOf(c); if (!x) return '';
+    const [no, z, d, note] = x, thm = !/^[kd]:/.test(c), out = [];
+    if (no) out.push(no);
+    if (z) out.push(!thm ? pg(z) : d === z ? `znění i důkaz ${pg(z)}` : `znění ${pg(z)}`);
+    if (thm && z && d !== z) out.push(d ? `důkaz ${pg(d)}` : 'bez důkazu');
+    if (note) out.push(note);
+    return `<p class="src"><span class="src-l">Učebnice</span> ${out.join(' · ')}</p>`;
+  };
+  /* krátce do seznamů a odkazů; důkaz jen když je jinde než znění */
+  const strShort = c => { const x = strOf(c); return x && x[1] ? `s. ${x[1]}${x[2] && x[2] !== x[1] ? `, důkaz s. ${x[2]}` : ''}` : ''; };
+  const strTag = c => { const t = strShort(c); return t ? ` <span class="pg">${t}</span>` : ''; };
 
   /* ---------- obsah důkazu (sdílí stránka důkazu i zkouška) ---------- */
   const stmtHTML = p => `<div class="stmt">${/^\s*</.test(p.stmt) ? txt(p.stmt) : `<p>${txt(p.stmt)}</p>`}</div>`;
@@ -120,7 +137,7 @@
       const show = F.shown = PROOFS.filter(inF);
       let ch = null;
       mount($('#out'), show.length ? show.map(p => { const h = p.ch !== ch ? `${ch ? '</ul>' : ''}<h2 class="sub">${PROOF_CH[p.ch]}</h2><ul class="items">` : ''; ch = p.ch;
-        return h + `<li><a href="#/dukaz/${p.id}"><span class="no">${p.no}</span><span><b>${p.name}</b><br><span class="no">${KIND_NAME[kind(p.id)]}</span></span>${st(pkey(p.id))}</a></li>`; }).join('') + '</ul>' : '<p class="empty">Nic neodpovídá filtru.</p>');
+        return h + `<li><a href="#/dukaz/${p.id}"><span class="no">${p.no}</span><span><b>${p.name}</b><br><span class="no">${KIND_NAME[kind(p.id)]}</span>${strTag('p:' + p.id)}</span>${st(pkey(p.id))}</a></li>`; }).join('') + '</ul>' : '<p class="empty">Nic neodpovídá filtru.</p>');
       $$('.seg button').forEach(b => { const on = b.dataset.k === F.k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     };
     mount(main, back('#/', 'Teorie') + `<h1 class="page-title">Věty a důkazy</h1><div class="filters"><div class="seg" role="group" aria-label="Typ věty">${[['all', 'Vše'], ['L', 'Lehčí'], ['T', 'Těžší'], ['B', 'Jen znění'], ['X', 'Mimo seznam']].map(([a, b]) => `<button type="button" data-k="${a}">${b}</button>`).join('')}</div>
@@ -138,12 +155,12 @@
     const k = kind(id);
     const fam = F.shown.includes(p) ? F.shown : PROOFS.filter(q => kind(q.id) === k), i = fam.indexOf(p), hasP = p.steps.length > 0;
     const step = (j, t) => fam[j] ? `<a class="btn" href="#/dukaz/${fam[j].id}">${t}</a>` : '';
-    mount(main, `<div class="row backrow"><a class="btn" href="#/dukazy${F.k === 'all' ? '' : '/' + F.k}">← Věty</a><span class="spacer"></span><span class="muted small">${i + 1} z ${fam.length}</span>${step(i - 1, '← Předchozí')}${step(i + 1, 'Další →')}</div><article class="col"><div class="meta"><span class="chip">${KIND_NAME[k]}</span><span>${p.no}</span><span>${PROOF_CH[p.ch]}</span></div><h1 class="page-title">${p.name}</h1>
+    mount(main, `<div class="row backrow"><a class="btn" href="#/dukazy${F.k === 'all' ? '' : '/' + F.k}">← Věty</a><span class="spacer"></span><span class="muted small">${i + 1} z ${fam.length}</span>${step(i - 1, '← Předchozí')}${step(i + 1, 'Další →')}</div><article class="col"><div class="meta"><span class="chip">${KIND_NAME[k]}</span><span>${p.no}</span><span>${PROOF_CH[p.ch]}</span></div><h1 class="page-title">${p.name}</h1>${srcHTML('p:' + id)}
       ${k === 'X' ? '<p class="notice">Tato věta není v oficiálním seznamu požadavků. Je tu proto, že se o ni opírají jiné důkazy, nebo jako doplněk.</p>' : ''}
       ${k === 'B' && hasP ? '<p class="notice">U zkoušky stačí znění. Důkaz je tu navíc pro pochopení.</p>' : ''}
       ${box('Znění', stmtHTML(p), 'answer')}${box('Jednoduše', `<p>${txt(p.plain)}</p>`)}${figs(p)}
       ${box(hasP ? 'Myšlenka důkazu' : 'Co umět', `<p>${txt(p.idea)}</p>`)}
-      ${p.need && p.need.length ? `<div class="need"><b>Potřebuješ znát:</b>${p.need.map(n => n.ref ? `<a href="#/dukaz/${n.ref}">${txt(n.t)}</a>` : `<span>${txt(n.t)}</span>`).join('')}</div>` : ''}
+      ${p.need && p.need.length ? `<div class="need"><b>Potřebuješ znát:</b>${p.need.map(n => n.ref ? `<span><a href="#/dukaz/${n.ref}">${txt(n.t)}</a>${strTag('p:' + n.ref)}</span>` : `<span>${txt(n.t)}</span>`).join('')}</div>` : ''}
       ${hasP ? `<h2 class="sub">Důkaz</h2>${p.method ? `<p class="muted small">Metoda: ${p.method.map(txt).join(', ')}</p>` : ''}${p.goal ? `<p><b>Cíl:</b></p>${disp(p.goal)}` : ''}
         <div class="actions" style="margin-top:0"><button type="button" id="mode">Krok po kroku</button></div><div class="steps">${stepsHTML(p)}</div>
         <div class="actions" id="stepper" hidden><button type="button" class="primary" id="next">Další krok</button><span class="muted small" id="pos" aria-live="polite"></span></div>` : ''}
@@ -159,15 +176,15 @@
 
   /* ---------- pojmy ---------- */
   function terms() {
-    const li = (c, k) => `<li><a href="#/pojem/${c}${k.id}"><span class="no">${c === 'k:' ? 'klíčový pojem' : 'definice'}</span><span><b>${k.t}</b><br><span class="no">${txt(k.short)}</span></span>${st(c + k.id)}</a></li>`;
+    const li = (c, k) => `<li><a href="#/pojem/${c}${k.id}"><span class="no">${c === 'k:' ? 'klíčový pojem' : 'definice'}</span><span><b>${k.t}</b><br><span class="no">${txt(k.short)}</span>${strTag(c + k.id)}</span>${st(c + k.id)}</a></li>`;
     mount(main, back('#/', 'Teorie') + `<h1 class="page-title">Pojmy a definice</h1><div class="col"><h2 class="sub">Klíčové pojmy</h2><ul class="items">${KEYS.map(k => li('k:', k)).join('')}</ul>${DEF_GROUPS.map(([g, l]) => `<h2 class="sub">${g}</h2><ul class="items">${l.map(k => li('d:', k)).join('')}</ul>`).join('')}</div>`);
   }
   const TERMS = [...KEYS.map(k => ['k:' + k.id, k.t]), ...DEFS.map(k => ['d:' + k.id, k.t])]; /* pořadí jako v seznamu */
   function term(c) {
     const isK = c[0] === 'k', k = (isK ? keyById : defById)[c.slice(2)]; if (!k) return notFound();
     const i = TERMS.findIndex(x => x[0] === c), step = (j, t) => TERMS[j] ? `<a class="btn" href="#/pojem/${TERMS[j][0]}">${t}</a>` : '';
-    mount(main, `<div class="row backrow"><a class="btn" href="#/pojmy">← Pojmy a definice</a><span class="spacer"></span><span class="muted small">${i + 1} z ${TERMS.length}</span>${step(i - 1, '← Předchozí')}${step(i + 1, 'Další →')}</div><article class="col"><div class="meta"><span class="chip">${isK ? 'klíčový pojem' : 'definice'}</span>${k.g ? `<span>${k.g}</span>` : ''}</div><h1 class="page-title">${k.t}</h1>${termHTML(k)}${figs(k)}${qa(k.ask)}
-      ${k.rel && k.rel.length ? `<div class="need"><b>Souvisí:</b>${k.rel.map(link).join('')}</div>` : ''}<div class="actions">${knownBtn(c)}${step(i + 1, 'Další →')}</div>
+    mount(main, `<div class="row backrow"><a class="btn" href="#/pojmy">← Pojmy a definice</a><span class="spacer"></span><span class="muted small">${i + 1} z ${TERMS.length}</span>${step(i - 1, '← Předchozí')}${step(i + 1, 'Další →')}</div><article class="col"><div class="meta"><span class="chip">${isK ? 'klíčový pojem' : 'definice'}</span>${k.g ? `<span>${k.g}</span>` : ''}</div><h1 class="page-title">${k.t}</h1>${srcHTML(c)}${termHTML(k)}${figs(k)}${qa(k.ask)}
+      ${k.rel && k.rel.length ? `<div class="need"><b>Souvisí:</b>${k.rel.map(i => `<span>${link(i)}</span>`).join('')}</div>` : ''}<div class="actions">${knownBtn(c)}${step(i + 1, 'Další →')}</div>
       <nav class="pn" aria-label="Další pojmy">${i > 0 ? `<a href="#/pojem/${TERMS[i - 1][0]}">← ${TERMS[i - 1][1]}</a>` : '<span></span>'}${TERMS[i + 1] ? `<a href="#/pojem/${TERMS[i + 1][0]}">${TERMS[i + 1][1]} →</a>` : ''}</nav></article>`);
   }
 
@@ -198,7 +215,7 @@
         if (foc) $('.actions button').focus({ preventScroll: true }); return;
       }
       const f = face(c);
-      mount(main, head + `<div class="flash" tabindex="-1">${open ? `<h2 class="back-h">${f.t}</h2><div class="back">${f.b}</div>` : `<div class="front"><span class="muted small">${f.s}${S.known[c] ? ' · ✓ umím' : ''}</span><h2>${f.t}</h2><span class="muted">${f.q}</span></div>`}</div>
+      mount(main, head + `<div class="flash" tabindex="-1">${open ? `<h2 class="back-h">${f.t}</h2><div class="back">${srcHTML(c)}${f.b}</div>` : `<div class="front"><span class="muted small">${f.s}${strShort(c) ? ' · ' + strShort(c) : ''}${S.known[c] ? ' · ✓ umím' : ''}</span><h2>${f.t}</h2><span class="muted">${f.q}</span></div>`}</div>
         <div class="actions">${open ? '<button type="button" id="no">Neumím</button><button type="button" class="primary" id="yes">Umím</button>' : '<button type="button" class="primary" id="flip">Otočit</button>'}${seq() ? `<button type="button" id="prev"${i ? '' : ' disabled'}>← Předchozí</button>` : ''}<button type="button" id="skip-card">Další →</button><a class="btn" href="${f.l}">${f.ln}</a></div>
         <p class="muted small">Klávesy: mezerník otočí, 1 = neumím, 2 = umím, ${seq() ? 'šipky = předchozí a další. Místo v balíčku se pamatuje.' : 'šipka doprava = další. Co neumíš nebo přeskočíš, přijde znovu až po ostatních kartičkách.'}</p>`);
       modes(); $('#skip-card').onclick = next; if (seq()) $('#prev').onclick = () => go(i - 1);
@@ -239,11 +256,11 @@
     const head = (n, t, pts) => `<h2 class="q-h">${n}</h2><div class="meta"><span>${pts}</span></div><p class="stmt">${t}</p>`;
     const sol = h => X.done ? h : '';
     const range = (k, max) => sol(`<div class="score"><label for="r-${k}">Moje body</label><input type="range" id="r-${k}" data-sc="${k}" min="0" max="${max}" value="${X.sc[k]}"><output>${X.sc[k]}</output><span class="muted">z ${max}</span></div>`);
-    const prf = ([id]) => sol(`${box('Znění', stmtHTML(byId[id]), 'answer')}<h3 class="grp">Důkaz</h3><div class="steps">${stepsHTML(byId[id])}</div><p><a href="#/dukaz/${id}">Celá stránka věty s obrázkem</a></p>`);
+    const prf = ([id]) => sol(`${srcHTML('p:' + id)}${box('Znění', stmtHTML(byId[id]), 'answer')}<h3 class="grp">Důkaz</h3><div class="steps">${stepsHTML(byId[id])}</div><p><a href="#/dukaz/${id}">Celá stránka věty s obrázkem</a></p>`);
     const K = keyById[X.k], v = byId[X.s];
     mount(main, back('#/', 'Teorie') + `<div class="testbar row"><span class="timer" id="timer" role="timer"></span><span class="muted small">příprava ${MIN} minut</span><span class="spacer"></span>${X.done ? '' : '<button type="button" class="primary" id="fin">Odkrýt řešení</button>'}<button type="button" id="new">Nové zadání</button></div>
-      <section class="card">${head('Otázka 1', `Definuj pojem: <b>${K.t}</b>.`, 'klíčový pojem, bez bodů, ale povinný')}${sol(`<div class="box answer">${termHTML(K)}</div>${qa(K.ask, 'Možné doplňující otázky')}<div class="score"><span>Uměl(a) jsem to?</span><button type="button" data-k1="1" class="${X.sc.k === true ? 'primary' : ''}" aria-pressed="${X.sc.k === true}">Ano</button><button type="button" data-k1="0" class="${X.sc.k === false ? 'primary' : ''}" aria-pressed="${X.sc.k === false}">Ne</button></div>`)}</section>
-      <section class="card">${head('Otázka 2', `Definuj pojmy: <b>${X.d.map(i => defById[i].t).join('</b> a <b>')}</b>. Vyslov větu: <b>${v.name}</b>.`, '14 bodů: 3 za každé znění, 5 za doplňující otázky')}${sol(X.d.map(i => `<h3 class="grp">${defById[i].t}</h3>${termHTML(defById[i])}`).join('') + `<h3 class="grp">${v.no}: ${v.name}</h3>${stmtHTML(v)}`)}${range('q2', 14)}</section>
+      <section class="card">${head('Otázka 1', `Definuj pojem: <b>${K.t}</b>.`, 'klíčový pojem, bez bodů, ale povinný')}${sol(`${srcHTML('k:' + X.k)}<div class="box answer">${termHTML(K)}</div>${qa(K.ask, 'Možné doplňující otázky')}<div class="score"><span>Uměl(a) jsem to?</span><button type="button" data-k1="1" class="${X.sc.k === true ? 'primary' : ''}" aria-pressed="${X.sc.k === true}">Ano</button><button type="button" data-k1="0" class="${X.sc.k === false ? 'primary' : ''}" aria-pressed="${X.sc.k === false}">Ne</button></div>`)}</section>
+      <section class="card">${head('Otázka 2', `Definuj pojmy: <b>${X.d.map(i => defById[i].t).join('</b> a <b>')}</b>. Vyslov větu: <b>${v.name}</b>.`, '14 bodů: 3 za každé znění, 5 za doplňující otázky')}${sol(X.d.map(i => `<h3 class="grp">${defById[i].t}</h3>${srcHTML('d:' + i)}${termHTML(defById[i])}`).join('') + `<h3 class="grp">${v.no}: ${v.name}</h3>${srcHTML('v:' + X.s)}${stmtHTML(v)}`)}${range('q2', 14)}</section>
       <section class="card">${head('Otázka 3', `Vyslov a dokaž: <b>${X.l[1]}</b>.`, '13 bodů: 3 znění, 10 důkaz')}${prf(X.l)}${range('q3', 13)}</section>
       <section class="card">${head('Otázka 4', `Vyslov a dokaž: <b>${X.t[1]}</b>.`, '23 bodů: 3 znění, 20 důkaz')}${prf(X.t)}${range('q4', 23)}</section>
       <section class="card">${head('Bonus', 'Rozhodni, které implikace mezi tvrzeními platí. Závěry zdůvodni.', '10 bodů, nepovinný')}${AI_NOTE}${bonusTask(bonusById[X.b])}${sol(bonusSol(bonusById[X.b]))}${range('b', 10)}</section>

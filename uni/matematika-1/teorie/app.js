@@ -5,7 +5,7 @@
   const main = $('#main');
   const KEY = 'm1-teorie-v1';
   const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY)); return s && typeof s === 'object' ? s : {}; } catch (e) { return {}; } };
-  const EMPTY = () => ({ known: {}, hist: [], exam: null, bonus: {} });
+  const EMPTY = () => ({ known: {}, hist: [], exam: null, bonus: {}, cards: { mode: 'seq', pos: {} } });
   const S = Object.assign(EMPTY(), load());
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
@@ -134,7 +134,8 @@
   function proof(id) {
     const p = byId[id]; if (!p) return notFound();
     const k = kind(id), fam = PROOFS.filter(q => kind(q.id) === k), i = fam.indexOf(p), hasP = p.steps.length > 0;
-    mount(main, back('#/dukazy' + (F.k === 'all' ? '' : '/' + F.k), 'Věty') + `<article class="col"><div class="meta"><span class="chip">${KIND_NAME[k]}</span><span>${p.no}</span><span>${PROOF_CH[p.ch]}</span></div><h1 class="page-title">${p.name}</h1>
+    const step = (j, t) => fam[j] ? `<a class="btn" href="#/dukaz/${fam[j].id}">${t}</a>` : '';
+    mount(main, `<div class="row backrow"><a class="btn" href="#/dukazy${F.k === 'all' ? '' : '/' + F.k}">← Věty</a><span class="spacer"></span><span class="muted small">${i + 1} z ${fam.length}</span>${step(i - 1, '← Předchozí')}${step(i + 1, 'Další →')}</div><article class="col"><div class="meta"><span class="chip">${KIND_NAME[k]}</span><span>${p.no}</span><span>${PROOF_CH[p.ch]}</span></div><h1 class="page-title">${p.name}</h1>
       ${k === 'X' ? '<p class="notice">Tato věta není v oficiálním seznamu požadavků. Je tu proto, že se o ni opírají jiné důkazy, nebo jako doplněk.</p>' : ''}
       ${k === 'B' && hasP ? '<p class="notice">U zkoušky stačí znění. Důkaz je tu navíc pro pochopení.</p>' : ''}
       ${box('Znění', stmtHTML(p), 'answer')}${box('Jednoduše', `<p>${txt(p.plain)}</p>`)}${figs(p)}
@@ -144,7 +145,7 @@
         <div class="actions" style="margin-top:0"><button type="button" id="mode">Krok po kroku</button></div><div class="steps">${stepsHTML(p)}</div>
         <div class="actions" id="stepper" hidden><button type="button" class="primary" id="next">Další krok</button><span class="muted small" id="pos" aria-live="polite"></span></div>` : ''}
       ${p.say ? box('Jak to říct u zkoušky', `<p>${txt(p.say)}</p>`) : ''}${p.pit ? box('Pozor', list(p.pit), 'note') : ''}${qa(p.ask)}
-      <div class="actions">${knownBtn(pkey(id))}</div>
+      <div class="actions">${knownBtn(pkey(id))}${step(i + 1, 'Další →')}</div>
       <nav class="pn" aria-label="Další věty">${i > 0 ? `<a href="#/dukaz/${fam[i - 1].id}">← ${fam[i - 1].no}: ${fam[i - 1].name}</a>` : '<span></span>'}${i < fam.length - 1 ? `<a href="#/dukaz/${fam[i + 1].id}">${fam[i + 1].no}: ${fam[i + 1].name} →</a>` : ''}</nav></article>`);
     if (!hasP) return;
     const parts = $$('.steps > *'), N = p.steps.length; let on = false, n = 0;
@@ -168,24 +169,49 @@
   let keys = null;
   function cards(d) {
     const D = DECKS[d]; if (!D) return notFound();
-    let all = false, q = [], open = false, done = 0, total = 0;
+    /* seq = v pořadí balíčku, nic se nevrací; rnd = náhodně jen neznámé, neznámá jde na konec kola */
+    if (!S.cards || !S.cards.pos) S.cards = { mode: 'seq', pos: {} };
+    const N = D.c.length;
+    let q = [], open = false, total = 0, i = 0, mode = 'seq';
+    const seq = () => mode !== 'rnd';
     const face = c => { const id = c.slice(2); if (c[0] === 'v') { const p = byId[id]; return { t: p.name, s: p.no, q: 'Řekni přesné znění včetně předpokladů.', b: stmtHTML(p) + box('Jednoduše', `<p>${txt(p.plain)}</p>`), l: `#/dukaz/${id}`, ln: p.steps.length ? 'Důkaz' : 'Detail' }; }
       const k = (c[0] === 'k' ? keyById : defById)[id]; return { t: k.t, s: c[0] === 'k' ? 'klíčový pojem' : 'definice', q: 'Řekni přesnou definici a jeden příklad.', b: `<div class="stmt">${txt(k.def)}</div>` + box('Vlastními slovy', `<p>${txt(k.say)}</p>`) + box('Příklad', `<p>${txt(k.ex)}</p>`) + box('Co příklad není', `<p>${txt(k.non)}</p>`), l: `#/pojem/${c}`, ln: 'Detail' }; };
-    const start = a => { all = a; q = pick(a ? D.c : D.c.filter(c => !S.known[c]), 999); total = q.length; done = 0; open = false; draw(); };
+    const start = (a, foc) => { q = pick(a ? D.c : D.c.filter(c => !S.known[c]), 999); total = q.length; open = false; draw(foc); };
+    const go = n => { i = Math.max(0, Math.min(N, n)); S.cards.pos[d] = i; save(); open = false; draw(true); };
+    const begin = (m, foc) => { mode = S.cards.mode = m; save(); if (seq()) { i = Math.min(N, Math.max(0, S.cards.pos[d] | 0)); if (i === N) i = 0; open = false; draw(foc); } else start(false, foc); };
+    const cur = () => seq() ? D.c[i] : q[0];
     const draw = foc => {
-      const head = back('#/', 'Teorie') + `<h1 class="page-title">${D.t}</h1><p class="muted small">umím ${cnt(D.c)} z ${D.c.length}${q.length ? ` · v tomto kole zbývá ${q.length}` : ''}</p>`;
-      if (!q.length) { mount(main, head + `<div class="flash"><div class="front"><h2>${total ? 'Hotovo' : 'Všechno umíš'}</h2><p>${total ? `Prošel jsi všech ${total} kartiček.` : 'V balíčku nezbývá žádná neznámá kartička.'}</p></div></div><div class="actions"><button type="button" class="primary" id="again">Zopakovat celý balíček</button><a class="btn" href="#/">Zpět</a></div>`); $('#again').onclick = () => start(true); return; }
-      const f = face(q[0]);
-      mount(main, head + `<div class="flash" tabindex="-1">${open ? `<h2 class="back-h">${f.t}</h2><div class="back">${f.b}</div>` : `<div class="front"><span class="muted small">${f.s}</span><h2>${f.t}</h2><span class="muted">${f.q}</span></div>`}</div>
-        <div class="actions">${open ? '<button type="button" id="no">Neumím</button><button type="button" class="primary" id="yes">Umím</button>' : '<button type="button" class="primary" id="flip">Otočit</button>'}<a class="btn" href="${f.l}">${f.ln}</a></div>
-        <p class="muted small">Klávesy: mezerník otočí, 1 = neumím, 2 = umím. Co neumíš, se v kole brzy vrátí.</p>`);
+      const c = cur(), info = !c ? '' : seq() ? ` · kartička ${i + 1} z ${N}` : ` · v tomto kole zbývá ${q.length}`;
+      const head = back('#/', 'Teorie') + `<h1 class="page-title">${D.t}</h1><div class="filters"><div class="seg" role="group" aria-label="Režim">${[['seq', 'Postupně'], ['rnd', 'Náhodně, co neumím']].map(([m, t]) => `<button type="button" data-m="${m}" class="${mode === m ? 'on' : ''}" aria-pressed="${mode === m}">${t}</button>`).join('')}</div></div><p class="muted small">umím ${cnt(D.c)} z ${N}${info}</p>`;
+      const modes = () => $$('[data-m]').forEach(b => { b.onclick = () => { if (b.dataset.m !== mode) begin(b.dataset.m, true); }; });
+      if (!c) {
+        const un = N - cnt(D.c);
+        const [h, t] = seq() ? ['Konec balíčku', un ? `Prošel jsi celý balíček, ještě neumíš ${un} z ${N}.` : 'Prošel jsi celý balíček a všechno umíš.'] : total ? ['Hotovo', `Prošel jsi všech ${total} kartiček.`] : ['Všechno umíš', 'V balíčku nezbývá žádná neznámá kartička.'];
+        mount(main, head + `<div class="flash"><div class="front"><h2>${h}</h2><p>${t}</p></div></div><div class="actions">${seq() && un ? '<button type="button" class="primary" id="un">Procvičit, co neumím</button>' : ''}<button type="button" class="${seq() && un ? '' : 'primary'}" id="again">${seq() ? 'Znovu od začátku' : 'Zopakovat celý balíček'}</button>${seq() ? '<button type="button" id="prev">← Předchozí</button>' : ''}<a class="btn" href="#/">Zpět</a></div>`);
+        modes(); $('#again').onclick = () => seq() ? go(0) : start(true, true); if (seq()) $('#prev').onclick = () => go(N - 1); if ($('#un')) $('#un').onclick = () => begin('rnd', true);
+        if (foc) $('.actions button').focus({ preventScroll: true }); return;
+      }
+      const f = face(c);
+      mount(main, head + `<div class="flash" tabindex="-1">${open ? `<h2 class="back-h">${f.t}</h2><div class="back">${f.b}</div>` : `<div class="front"><span class="muted small">${f.s}${S.known[c] ? ' · ✓ umím' : ''}</span><h2>${f.t}</h2><span class="muted">${f.q}</span></div>`}</div>
+        <div class="actions">${open ? '<button type="button" id="no">Neumím</button><button type="button" class="primary" id="yes">Umím</button>' : '<button type="button" class="primary" id="flip">Otočit</button>'}${seq() ? `<button type="button" id="prev"${i ? '' : ' disabled'}>← Předchozí</button>` : ''}<button type="button" id="skip-card">Další →</button><a class="btn" href="${f.l}">${f.ln}</a></div>
+        <p class="muted small">Klávesy: mezerník otočí, 1 = neumím, 2 = umím, ${seq() ? 'šipky = předchozí a další. Místo v balíčku se pamatuje.' : 'šipka doprava = další. Co neumíš nebo přeskočíš, přijde znovu až po ostatních kartičkách.'}</p>`);
+      modes(); $('#skip-card').onclick = next; if (seq()) $('#prev').onclick = () => go(i - 1);
       if (open) { $('#no').onclick = () => ans(false); $('#yes').onclick = () => ans(true); } else $('#flip').onclick = flip;
       if (foc) (open ? $('.flash') : $('#flip')).focus({ preventScroll: true });
     };
     const flip = () => { open = true; draw(true); };
-    const ans = ok => { const c = q.shift(); if (ok) { S.known[c] = 1; done++; } else { delete S.known[c]; q.splice(Math.min(3, q.length), 0, c); } save(); open = false; draw(true); };
-    keys = e => { if (!q.length || e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === ' ' && !open && !e.target.closest('button, a, input, select')) { e.preventDefault(); flip(); } else if (open && (e.key === '1' || e.key === '2')) ans(e.key === '2'); };
-    start(false);
+    /* Další nemění, co je označené jako umím */
+    const next = () => { if (seq()) return go(i + 1); q.push(q.shift()); open = false; draw(true); };
+    const ans = ok => { const c = cur(); if (ok) S.known[c] = 1; else delete S.known[c]; if (!seq() && ok) { q.shift(); save(); open = false; draw(true); } else next(); if (!ok) save(); };
+    keys = e => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === 'ArrowLeft' && seq() && i) return go(i - 1);
+      if (!cur()) return;
+      if (e.key === ' ' && !open && !e.target.closest('button, a, input, select')) { e.preventDefault(); flip(); }
+      else if (open && (e.key === '1' || e.key === '2')) ans(e.key === '2');
+      else if (e.key === 'ArrowRight') next();
+    };
+    begin(S.cards.mode === 'rnd' ? 'rnd' : 'seq');
   }
 
   /* ---------- náhodná ústní ---------- */

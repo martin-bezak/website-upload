@@ -106,4 +106,66 @@ figure.pfig { margin: var(--s24) 0; padding: var(--s16) var(--s24) var(--s24); b
 .score input[type=range] { width: min(280px, 60vw); min-height: 44px; } .score output { font: 900 32px/1 var(--display); min-width: 2ch; }
 .q-h { font: 800 var(--fs-h3)/1 var(--display); text-transform: uppercase; margin: 0 0 var(--s8); }
 .err { color: var(--accent); }
+
+/* mapa důkazů: vyplní okno, posouvá se jen mapa uvnitř */
+body.is-map { height: 100vh; height: 100dvh; overflow: hidden; display: flex; flex-direction: column; overscroll-behavior: none; }
+.is-map .foot { display: none; }
+.is-map main { flex: 1; min-height: 0; width: 100%; max-width: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.mbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s8) var(--s24); padding: var(--s16) var(--gutter) 0; }
+.mbar h1 { font: 900 32px/1 var(--display); text-transform: uppercase; margin: 0; }
+.mtools { position: absolute; z-index: 1; top: calc(var(--s16) + 12px); right: calc(var(--gutter) + 380px + var(--s16) + 12px); display: flex; gap: 4px; } main .mtools button { min-width: 44px; background: var(--bg); } main .mtools button:not(:disabled):hover { background: var(--text); } main .mtools button:disabled { opacity: 1; color: var(--muted); border-color: var(--muted); }
+.m-up { color: var(--f-blue); } .m-down { color: var(--f-orange); }
+.mk { white-space: nowrap; font-size: 13px; font-weight: 500; color: var(--muted); }
+.k-T.mk, .k-T .mk { color: var(--accent); font-weight: 700; } .k-L.mk, .k-L .mk { color: var(--text); font-weight: 700; }
+.mkey { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s8); }
+.mkey li { display: flex; gap: 6px; align-items: baseline; padding: 4px 10px; font-size: 13px; white-space: nowrap; } .mkey i { font-style: normal; }
+.mkey .k-L, .mn.k-L { border: 2px solid var(--text); } .mkey .k-T, .mn.k-T { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--bg)); }
+.mkey .k-B, .mn.k-B, .mn.k-A { border: 1px solid var(--muted); } .mkey .k-X, .mn.k-X { border: 1px dashed var(--muted); }
+.mlines { margin: var(--s16) 0; font-size: var(--fs-small); color: var(--muted); }
+.mlines svg { margin-right: var(--s8); vertical-align: middle; } .mlines path { stroke: var(--muted); stroke-width: 2; } .mlines .t { stroke-dasharray: 5 4; }
+.mlive { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+.mcols { position: relative; flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) 380px; gap: var(--s16); padding: var(--s16) var(--gutter) var(--s24); }
+.mview { position: relative; border: 2px solid var(--text); overflow: hidden; overflow: clip; contain: strict; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.mview.drag, .mview.drag * { cursor: grabbing; }
+.mview::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 56px; background: linear-gradient(transparent, var(--bg)); pointer-events: none; opacity: 0; transition: opacity .2s; } .mview.more::after { opacity: 1; }
+.mstage { position: absolute; left: 0; top: 0; transform-origin: 0 0; --w: 1; } .mstage.isfar { --w: 2.2; } .mstage > svg { position: absolute; inset: 0; pointer-events: none; }
+.mch { position: absolute; left: 0; right: 0; margin: 0; padding-top: var(--s8); border-top: calc(2px * var(--w)) solid var(--text); font: 800 24px/1 var(--display); text-transform: uppercase; text-align: center; } .mch span { padding: 0 12px; background: var(--bg); } .isfar .mch { font-size: 52px; }
+/* prolínání jde přes barvy, ne přes opacity: ta by z každého rámečku udělala vlastní vrstvu a zpomalila pohyb */
+.mn { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4px; background: var(--bg); color: var(--text); text-align: center; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: background-color .25s, border-color .25s; }
+.mn > * { transition: color .25s; }
+.mn b { font-size: 14px; line-height: 1.2; } .mn .no { font-size: 13px; line-height: 1.3; color: var(--muted); } .mn .mk { line-height: 1.3; }
+.mstage .mn { border-width: calc(2px * var(--w)); } .mstage .mn.k-B, .mstage .mn.k-X, .mstage .mn.k-A { border-width: calc(1px * var(--w)); }
+.mn .far { position: absolute; inset: 0; display: grid; place-items: center; font: 800 46px/1 var(--display); color: var(--fc); }
+.mn { --fc: var(--text); } .mn.k-T { --fc: var(--accent); } .mn.k-B, .mn.k-X, .mn.k-A { --fc: var(--muted); }
+.mn:hover { text-decoration: none; } @media (hover: hover) { .mn:not(.sel):hover { outline: calc(2px * var(--w)) solid var(--text); outline-offset: 2px; } }
+.picked .mn:not(.sel, .up, .down) { --fc: color-mix(in srgb, var(--text) 40%, var(--bg)); } .picked .mn:not(.sel, .up, .down) > * { color: var(--fc); }
+.mn.up { background: color-mix(in srgb, var(--f-blue) 20%, var(--bg)); border-color: var(--f-blue); } .mn.down { background: color-mix(in srgb, var(--f-orange) 20%, var(--bg)); border-color: var(--f-orange); }
+.mn.up, .mn.down { --fc: var(--text); } .mn.up > *, .mn.down > * { color: var(--text); }
+.mn.sel { background: var(--text); border-color: var(--text); --fc: var(--bg); } .mn.sel > * { color: var(--bg); }
+.mstage:not(.isfar) .mn .far, .mstage.isfar .mn > :not(.far) { color: transparent !important; }
+/* první kapitole dělá horní linku už rám */
+.mch:first-of-type { border-color: transparent; }
+.mview .e { fill: none; stroke: color-mix(in srgb, var(--muted) 45%, transparent); stroke-width: calc(1.2px * var(--w)); transition: stroke .25s; } .mview .e.t { stroke-dasharray: 5 4; }
+.picked .e { stroke: color-mix(in srgb, var(--muted) 12%, transparent); } .picked .e.up { stroke: color-mix(in srgb, var(--f-blue) 60%, transparent); } .picked .e.down { stroke: color-mix(in srgb, var(--f-orange) 55%, transparent); }
+.picked .e.near { stroke-width: calc(2.6px * var(--w)); } .picked .e.up.near { stroke: var(--f-blue); } .picked .e.down.near { stroke: var(--f-orange); }
+#minfo { overflow: auto; overscroll-behavior: contain; padding: var(--s16) var(--s24) var(--s24); border: 2px solid var(--text); background: var(--bg); font-size: 16px; }
+#minfo > * { animation: mfade .25s; } @keyframes mfade { from { opacity: 0; } } @media (prefers-reduced-motion: reduce) { #minfo > * { animation: none; } }
+#minfo h2 { font: 800 var(--fs-h3)/1.05 var(--display); text-transform: uppercase; margin: var(--s8) 0 var(--s16); overflow-wrap: anywhere; }
+#minfo h3 { font: 700 16px/1.3 var(--body); margin: var(--s24) 0 var(--s8); } #minfo h3.up { color: var(--f-blue); } #minfo h3.down { color: var(--f-orange); }
+#minfo ul { list-style: none; margin-inline: 0; padding: 0; } #minfo ul:not(.mlines) { margin: 0; } #minfo ul:not(.mlines) li { padding: 6px 0; border-top: 1px solid var(--line); } #minfo .why { margin: 0; } #minfo .why + .why { margin-top: var(--s8); }
+.mhint { display: none; }
+@media (max-width: 1099px) { .mcols { grid-template-columns: minmax(0, 1fr) 320px; } .mtools { right: calc(var(--gutter) + 320px + var(--s16) + 12px); } .mkey i { display: none; } }
+@media (max-width: 859px) {
+  .is-map main { position: relative; } .mcols { position: static; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; padding: var(--s8) var(--gutter) 0; } .mtools { top: 8px; right: var(--gutter); } .mbar { gap: var(--s8); padding-top: var(--s8); } .mbar h1 { font-size: 24px; } .mkey { order: 3; width: 100%; gap: 6px; } .mkey li { padding: 2px 6px; gap: 4px; } .mkey li, .mkey .mk { font-size: 12px; }
+  #minfo { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 42%; visibility: hidden; transform: translateY(100%); transition: transform .3s cubic-bezier(.2, .8, .2, 1), visibility .3s; border: 0; border-top: 2px solid var(--text); padding: var(--s8) var(--gutter) var(--s24); }
+  #minfo.open { visibility: visible; transform: none; }
+  .mhint { display: block; margin: 0; padding: var(--s8) 0 max(var(--s8), env(safe-area-inset-bottom)); font-size: var(--fs-small); color: var(--muted); }
+}
+@media (max-width: 599px) { .mbar .btn, main .mtools button { padding: 0 10px; font-size: 14px; } .mbar h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+/* telefon naležato: jen mapa, panel vyjede zprava */
+@media (max-height: 480px) { .is-map .site-bar, .is-map .topbar, .is-map .mkey, .is-map .mhint { display: none; } .mbar { padding-top: var(--s8); } .mcols { padding-block: var(--s8); } .mtools { top: calc(var(--s8) + 12px); } }
+@media (max-height: 480px) and (max-width: 859px) {
+  .mtools { top: 8px; } #minfo { top: 0; left: auto; width: 300px; height: auto; padding: var(--s8) var(--s16) var(--s16); transform: translateX(100%); border: 0; border-left: 2px solid var(--text); }
+  .is-map:has(#minfo.open) .mtools { right: calc(300px + var(--s8)); }
+}
 @media print { .topbar, .foot, .actions, .filters, .backrow, .pn, .frow { display: none; } }

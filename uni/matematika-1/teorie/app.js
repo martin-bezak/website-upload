@@ -121,7 +121,7 @@
       <p class="lead">Důkazy krok za krokem, definice na kartičkách a náhodná ústní zkouška podle oficiálního vzoru.</p>
       <div class="facts"><span><b>${all.length}</b> vět s důkazem</span><span><b>${KEYS.length + DEFS.length}</b> pojmů a definic</span><span><b>${uniq(PROOFS.flatMap(p => p.figs)).length}</b> obrázků k důkazům</span><span><b>${AI_B.length}</b> bonusů od AI</span></div></div></section>
       <h2 class="sec-title" style="margin-top:0">Důkazy</h2><div class="ledger">
-      ${row('#/dukazy/L', L.length, 'Lehčí důkazy', 'Věty s lehčím důkazem, otázka 3 u zkoušky.', L)}${row('#/dukazy/T', T.length, 'Těžší důkazy', 'Věty s obtížnějším důkazem, otázka 4 u zkoušky.', T)}</div>
+      ${row('#/dukazy/L', L.length, 'Lehčí důkazy', 'Věty s lehčím důkazem, otázka 3 u zkoušky.', L)}${row('#/dukazy/T', T.length, 'Těžší důkazy', 'Věty s obtížnějším důkazem, otázka 4 u zkoušky.', T)}${row('#/mapa', PROOFS.length, 'Mapa důkazů', 'Co z čeho plyne a co z toho je u ústní.')}</div>
       <h2 class="sec-title">Kartičky</h2><div class="ledger">${Object.entries(DECKS).map(([k, d]) => row('#/karticky/' + k, d.c.length, d.t, d.sub, d.c)).join('')}</div>
       <section class="testpanel"><div><h2>Náhodná ústní</h2><p>Klíčový pojem, dvě definice a znění věty, jeden lehčí a jeden těžší důkaz. Piš na papír, pak odkryj řešení a oboduj se.</p><a class="btn primary" href="#/ustni">${S.exam && !S.exam.saved ? 'Pokračovat ve zkoušce' : 'Vylosovat zadání'}</a></div><div class="pts">50<small>bodů, na úspěch víc než 25. Příprava 40 minut.</small></div></section>
       <h2 class="sec-title">Bonusy</h2><div class="ledger">${row('#/bonusy', AI_B.length, 'Které implikace platí?', 'Úlohy vymyslela AI podle jednoho oficiálního vzoru. U zkoušky mohou vypadat úplně jinak.')}</div>
@@ -148,6 +148,31 @@
     draw();
   }
 
+  /* ---------- mapa důkazů (data a kreslení v mapa.js) ---------- */
+  /* on = přišel jsem z mapy, takže důkaz nabídne cestu zpět; sel a pos = kde jsem v ní skončil */
+  const MKEY = 'm1-mapa', M0 = { on: false, sel: null, pos: null }, M = Object.assign({}, M0);
+  try { Object.assign(M, JSON.parse(sessionStorage.getItem(MKEY))); } catch (e) {}
+  const saveM = () => { try { sessionStorage.setItem(MKEY, JSON.stringify(M)); } catch (e) {} };
+  const toMap = () => M.on ? '<a class="btn" href="#/mapa">← Mapa důkazů</a>' : '';
+  function mapa() {
+    const n = k => PROOFS.filter(p => kind(p.id) === k).length;
+    mount(main, `<div class="mbar"><a class="btn" href="#/">← Teorie</a><h1>Mapa důkazů</h1><ul class="mkey" aria-label="Co je u ústní">${[['L', 'otázka 3'], ['T', 'otázka 4'], ['B', 'bez důkazu'], ['X', 'nezkouší se']].map(([k, t]) => `<li class="k-${k}"><b class="mk">${KIND_NAME[k]}</b><span>${n(k)}<i>× · ${t}</i></span></li>`).join('')}</ul></div>
+      <div class="mcols"><div class="mtools" id="mtools"><button type="button" data-z="out" aria-label="Oddálit">−</button><button type="button" data-z="in" aria-label="Přiblížit">+</button><button type="button" data-z="all">Celá mapa</button></div><div id="mapa" class="mview"></div><aside id="minfo" aria-label="Souvislosti vybrané věty"></aside><p class="mhint">Ťukni na větu a uvidíš, na čem stojí a co stojí na ní.</p><p class="mlive" aria-live="polite"></p></div>`);
+    /* poloha se ukládá průběžně, ať návrat z důkazu trefí stejné místo */
+    const el = $('#mapa'); let tm = 0, pos = M.pos;
+    const keep = () => { clearTimeout(tm); M.pos = pos; saveM(); };
+    const later = () => { clearTimeout(tm); tm = setTimeout(() => { if (el.isConnected) keep(); }, 150); };
+    const ui = mapaInit(el, $('#minfo'), $('#mtools'), PROOF_CH, {
+      sel: M.sel, pos: M.pos, onSel: id => { M.sel = id; saveM(); }, onPos: p => { pos = p; later(); }, onOpen: () => { pos = ui.where(); keep(); },
+      node: id => {
+        if (id === 'ax') return { no: 'Axiom', name: 'Existence infima', ch: 'uvod', href: '#/pojem/k:sup', open: 'Otevřít pojem infimum', nop: true, kind: 'A', kindName: 'axiom' };
+        const p = byId[id], nop = !p.steps.length;
+        return { no: p.no, name: p.name, ch: p.ch, href: '#/dukaz/' + id, open: nop ? 'Otevřít znění' : 'Otevřít důkaz', nop, kind: kind(id), kindName: KIND_NAME[kind(id)] };
+      }
+    });
+    keys = e => { if (e.key === 'Escape') ui.esc(); };
+  }
+
   /* ---------- jeden důkaz ---------- */
   function proof(id) {
     const p = byId[id]; if (!p) return notFound();
@@ -155,7 +180,7 @@
     const k = kind(id);
     const fam = F.shown.includes(p) ? F.shown : PROOFS.filter(q => kind(q.id) === k), i = fam.indexOf(p), hasP = p.steps.length > 0;
     const step = (j, t) => fam[j] ? `<a class="btn" href="#/dukaz/${fam[j].id}">${t}</a>` : '';
-    mount(main, `<div class="row backrow"><a class="btn" href="#/dukazy${F.k === 'all' ? '' : '/' + F.k}">← Věty</a><span class="spacer"></span><span class="muted small">${i + 1} z ${fam.length}</span>${step(i - 1, '← Předchozí')}${step(i + 1, 'Další →')}</div><article class="col"><div class="meta"><span class="chip">${KIND_NAME[k]}</span><span>${p.no}</span><span>${PROOF_CH[p.ch]}</span></div><h1 class="page-title">${p.name}</h1>${srcHTML('p:' + id)}
+    mount(main, `<div class="row backrow">${toMap()}<a class="btn" href="#/dukazy${F.k === 'all' ? '' : '/' + F.k}">← Věty</a><span class="spacer"></span><span class="muted small">${i + 1} z ${fam.length}</span>${step(i - 1, '← Předchozí')}${step(i + 1, 'Další →')}</div><article class="col"><div class="meta"><span class="chip">${KIND_NAME[k]}</span><span>${p.no}</span><span>${PROOF_CH[p.ch]}</span></div><h1 class="page-title">${p.name}</h1>${srcHTML('p:' + id)}
       ${k === 'X' ? '<p class="notice">Tato věta není v oficiálním seznamu požadavků. Je tu proto, že se o ni opírají jiné důkazy, nebo jako doplněk.</p>' : ''}
       ${k === 'B' && hasP ? '<p class="notice">U zkoušky stačí znění. Důkaz je tu navíc pro pochopení.</p>' : ''}
       ${box('Znění', stmtHTML(p), 'answer')}${box('Jednoduše', `<p>${txt(p.plain)}</p>`)}${figs(p)}
@@ -183,7 +208,7 @@
   function term(c) {
     const isK = c[0] === 'k', k = (isK ? keyById : defById)[c.slice(2)]; if (!k) return notFound();
     const i = TERMS.findIndex(x => x[0] === c), step = (j, t) => TERMS[j] ? `<a class="btn" href="#/pojem/${TERMS[j][0]}">${t}</a>` : '';
-    mount(main, `<div class="row backrow"><a class="btn" href="#/pojmy">← Pojmy a definice</a><span class="spacer"></span><span class="muted small">${i + 1} z ${TERMS.length}</span>${step(i - 1, '← Předchozí')}${step(i + 1, 'Další →')}</div><article class="col"><div class="meta"><span class="chip">${isK ? 'klíčový pojem' : 'definice'}</span>${k.g ? `<span>${k.g}</span>` : ''}</div><h1 class="page-title">${k.t}</h1>${srcHTML(c)}${termHTML(k)}${figs(k)}${qa(k.ask)}
+    mount(main, `<div class="row backrow">${toMap()}<a class="btn" href="#/pojmy">← Pojmy a definice</a><span class="spacer"></span><span class="muted small">${i + 1} z ${TERMS.length}</span>${step(i - 1, '← Předchozí')}${step(i + 1, 'Další →')}</div><article class="col"><div class="meta"><span class="chip">${isK ? 'klíčový pojem' : 'definice'}</span>${k.g ? `<span>${k.g}</span>` : ''}</div><h1 class="page-title">${k.t}</h1>${srcHTML(c)}${termHTML(k)}${figs(k)}${qa(k.ask)}
       ${k.rel && k.rel.length ? `<div class="need"><b>Souvisí:</b>${k.rel.map(i => `<span>${link(i)}</span>`).join('')}</div>` : ''}<div class="actions">${knownBtn(c)}${step(i + 1, 'Další →')}</div>
       <nav class="pn" aria-label="Další pojmy">${i > 0 ? `<a href="#/pojem/${TERMS[i - 1][0]}">← ${TERMS[i - 1][1]}</a>` : '<span></span>'}${TERMS[i + 1] ? `<a href="#/pojem/${TERMS[i + 1][0]}">${TERMS[i + 1][1]} →</a>` : ''}</nav></article>`);
   }
@@ -308,15 +333,18 @@
 
   /* ---------- router ---------- */
   const notFound = () => mount(main, back('#/', 'Teorie') + '<p class="empty">Tahle stránka neexistuje.</p>');
-  const ROUTES = { '': home, dukazy: proofs, dukaz: proof, pojmy: terms, pojem: term, karticky: cards, ustni: () => { if (S.exam && S.exam.saved) { S.exam = null; save(); } exam(); }, bonusy: bonuses, bonus };
+  const ROUTES = { '': home, dukazy: proofs, dukaz: proof, mapa, pojmy: terms, pojem: term, karticky: cards, ustni: () => { if (S.exam && S.exam.saved) { S.exam = null; save(); } exam(); }, bonusy: bonuses, bonus };
   let first = true;
   function route() {
     clearInterval(tick); keys = null;
     const raw = location.hash.replace(/^#\/?/, ''); if (raw === 'main') return;
     let [r, a] = raw.split('/'); try { a = decodeURIComponent(a || ''); } catch (e) { a = ''; }
+    /* do mapy se vrací na stejné místo jen z důkazu nebo pojmu, jinak začíná od začátku */
+    if (r === 'mapa' ? !M.on : r !== 'dukaz' && r !== 'pojem') Object.assign(M, M0, { on: r === 'mapa' }); saveM();
+    document.body.classList.toggle('is-map', r === 'mapa'); /* mapa vyplní celé okno, stránka se neposouvá */
     (Object.prototype.hasOwnProperty.call(ROUTES, r) ? ROUTES[r] : notFound)(a);
     const h = $('h1', main) || $('h2', main); document.title = (h && r ? h.textContent + ' · ' : '') + 'Matematika 1 · teorie k ústní';
-    if (!first) { window.scrollTo(0, 0); main.focus({ preventScroll: true }); } first = false;
+    if (!first) { window.scrollTo(0, 0); (r === 'mapa' && $('.mn.sel') || main).focus({ preventScroll: true }); } first = false;
   }
   window.addEventListener('hashchange', route);
   /* jiný panel uložil pokrok: převzít, ať ho tenhle nepřepíše */

@@ -97,6 +97,14 @@
       return hit ? '<b>✓ y² = 2:</b> y je infimum S, tedy √2 ≈ 1,414' : v < 2 ? `y² = ${f2(v)} < 2: ani y + h ještě nepatří do S, y není infimum S.` : `y² = ${f2(v)} > 2: i y − h patří do S, y není dolní závora S.`;
     });
 
+  add('rootb', 'n-tá odmocnina z Bolzanovy věty (n = 2)', [['x', 'Zvol x:', 520]], [['cv', 'graf f(z) = zⁿ'], ['ch2', 'úroveň x'], ['pt', 'krajní body intervalu'], ['pt-ok', 'bod, kde f(y) = x']],
+    ['Vlevo v bodě 0 je graf pod oranžovou úrovní, vpravo v bodě x + 1 je nad ní.', 'Graf je spojitý, takže ji nemůže přeskočit. Místo, kde ji protne, je hledané y.'], (el, st) => {
+      const x = .3 + 1.3 * st.x, b = x + 1, y = Math.sqrt(x), F = mkFig(640, 280, [-.15, 2.9], [-.6, 7.2]);
+      F.axes('z', 'zⁿ').path(z => z * z, 0, b).hline(x, 'ch2', 'x', 'end').line(y, 0, y, x, 'dash').line(b, 0, b, b * b, 'dash').dot(0, 0, 'pt', 5).dot(b, b * b, 'pt', 5).dot(y, x, 'pt-ok', 6).text(y, 0, 'y', 'middle', 'lab strong', 18).text(b, 0, 'x + 1', 'middle', 'lab strong', 18);
+      el.innerHTML = F.svg('Odmocnina z Bolzanovy věty');
+      return `f(0) = 0 < x = ${f2(x)} < f(x + 1) = ${f2(b * b)}: y ≈ ${f2(y)}`;
+    });
+
   add('dense', 'Racionální číslo v každém intervalu', [['a', 'Začátek a:', 420], ['w', 'Délka b − a:', 400]], [['band', 'interval (a, b)'], ['pt3', 'racionální r = m/n'], ['pt', 'další racionální r′'], ['pt2', 'iracionální s = r + (r′ − r)/√2']],
     ['Čárky jsou násobky 1/n. Krok 1/n je kratší než interval, takže násobky 1/n nemůžou interval přeskočit: aspoň jeden padne dovnitř.', 'Zkracuj interval: n se zvětší a čárky zhoustnou.', 'r′ je další racionální číslo mezi r a b, najde se stejným postupem. s leží mezi r a r′.'], (el, st) => {
       const a = .1503 + 1.2 * st.a, b = a + .0607 + .5 * st.w, n = Math.floor(1 / (b - a)) + 1, m = Math.floor(n * a + 1e-9) + 1, r = m / n, n2 = Math.floor(1 / (b - r) + 1e-9) + 1, m2 = Math.floor(n2 * r + 1e-9) + 1, r2 = m2 / n2, s = r + (r2 - r) / Math.SQRT2;

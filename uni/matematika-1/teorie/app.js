@@ -5,7 +5,7 @@
   const main = $('#main');
   const KEY = 'm1-teorie-v1';
   const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY)); return s && typeof s === 'object' ? s : {}; } catch (e) { return {}; } };
-  const EMPTY = () => ({ known: {}, hist: [], exam: null, bonus: {}, cards: { mode: 'seq', pos: {} } });
+  const EMPTY = () => ({ alt: {}, known: {}, hist: [], exam: null, bonus: {}, cards: { mode: 'seq', pos: {} } });
   const S = Object.assign(EMPTY(), load());
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
@@ -94,6 +94,16 @@
 
   /* ---------- obsah důkazu (sdílí stránka důkazu i zkouška) ---------- */
   const stmtHTML = p => `<div class="stmt">${/^\s*</.test(p.stmt) ? txt(p.stmt) : `<p>${txt(p.stmt)}</p>`}</div>`;
+  /* věta se dvěma důkazy (pole alt v dukazy.js): vybraný důkaz a přepínač, volba se pamatuje */
+  const chosen = p => p.alt && S.alt && S.alt[p.id] ? Object.assign({}, p, p.alt) : p;
+  const altSeg = p => p.alt ? `<div class="altsel"><b>Který důkaz:</b><div class="seg" role="group" aria-label="Který důkaz">${p.alt.tab.map((t, i) => { const on = !!(S.alt && S.alt[p.id]) === !!i; return `<button type="button" data-alt="${i}" class="${on ? 'on' : ''}" aria-pressed="${on}">${t}</button>`; }).join('')}</div></div>` : '';
+  const altNote = p => p.alt && chosen(p) !== p ? `<p class="notice">${txt(p.alt.note)}</p>` : '';
+  /* root obsahuje přepínač i obsah, který po přepnutí překreslí redraw */
+  const bindAlt = (root, p, redraw) => $$('[data-alt]', root).forEach(b => { b.onclick = () => {
+    const v = +b.dataset.alt; if (b.classList.contains('on')) return;
+    S.alt = Object.assign({}, S.alt); if (v) S.alt[p.id] = 1; else delete S.alt[p.id]; save();
+    $$('[data-alt]', root).forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); redraw();
+  }; });
   function stepsHTML(p) {
     let g = null;
     return p.steps.map(s => {
@@ -119,7 +129,7 @@
     const row = (h, fig, t, sub, c) => `<a class="lrow" href="${h}"><span class="fig">${fig}</span><span><h3>${t}</h3><span class="sub">${sub}</span>${c ? `<span class="meter" style="display:block"><i style="width:${100 * cnt(c) / c.length}%"></i></span><span class="sub">umím ${cnt(c)} z ${c.length}</span>` : ''}</span></a>`;
     mount(main, `<section class="head m1-head"><div class="wrap"><p class="kicker">Matematika 1 · FSV UK · ústní část</p><h1>Teorie</h1>
       <p class="lead">Důkazy krok za krokem, definice na kartičkách a náhodná ústní zkouška podle oficiálního vzoru.</p>
-      <div class="facts"><span><b>${all.length}</b> vět s důkazem</span><span><b>${KEYS.length + DEFS.length}</b> pojmů a definic</span><span><b>${uniq(PROOFS.flatMap(p => p.figs)).length}</b> obrázků k důkazům</span><span><b>${AI_B.length}</b> bonusů od AI</span></div></div></section>
+      <div class="facts"><span><b>${all.length}</b> vět s důkazem</span><span><b>${KEYS.length + DEFS.length}</b> pojmů a definic</span><span><b>${uniq(PROOFS.flatMap(p => [...p.figs, ...(p.alt ? p.alt.figs : [])])).length}</b> obrázků k důkazům</span><span><b>${AI_B.length}</b> bonusů od AI</span></div></div></section>
       <h2 class="sec-title" style="margin-top:0">Důkazy</h2><div class="ledger">
       ${row('#/dukazy/L', L.length, 'Lehčí důkazy', 'Věty s lehčím důkazem, otázka 3 u zkoušky.', L)}${row('#/dukazy/T', T.length, 'Těžší důkazy', 'Věty s obtížnějším důkazem, otázka 4 u zkoušky.', T)}${row('#/mapa', PROOFS.length, 'Mapa důkazů', 'Co z čeho plyne a co z toho je u ústní.')}</div>
       <h2 class="sec-title">Kartičky</h2><div class="ledger">${Object.entries(DECKS).map(([k, d]) => row('#/karticky/' + k, d.c.length, d.t, d.sub, d.c)).join('')}</div>
@@ -183,15 +193,22 @@
     mount(main, `<div class="row backrow">${toMap()}<a class="btn" href="#/dukazy${F.k === 'all' ? '' : '/' + F.k}">← Věty</a><span class="spacer"></span><span class="muted small">${i + 1} z ${fam.length}</span>${step(i - 1, '← Předchozí')}${step(i + 1, 'Další →')}</div><article class="col"><div class="meta"><span class="chip">${KIND_NAME[k]}</span><span>${p.no}</span><span>${PROOF_CH[p.ch]}</span></div><h1 class="page-title">${p.name}</h1>${srcHTML('p:' + id)}
       ${k === 'X' ? '<p class="notice">Tato věta není v oficiálním seznamu požadavků. Je tu proto, že se o ni opírají jiné důkazy, nebo jako doplněk.</p>' : ''}
       ${k === 'B' && hasP ? '<p class="notice">U zkoušky stačí znění. Důkaz je tu navíc pro pochopení.</p>' : ''}
-      ${box('Znění', stmtHTML(p), 'answer')}${box('Jednoduše', `<p>${txt(p.plain)}</p>`)}${figs(p)}
+      ${box('Znění', stmtHTML(p), 'answer')}${box('Jednoduše', `<p>${txt(p.plain)}</p>`)}${altSeg(p)}<div id="pbody"></div>
+      <div class="actions">${knownBtn(pkey(id))}${step(i + 1, 'Další →')}</div>
+      <nav class="pn" aria-label="Další věty">${i > 0 ? `<a href="#/dukaz/${fam[i - 1].id}">← ${fam[i - 1].no}: ${fam[i - 1].name}</a>` : '<span></span>'}${i < fam.length - 1 ? `<a href="#/dukaz/${fam[i + 1].id}">${fam[i + 1].no}: ${fam[i + 1].name} →</a>` : ''}</nav></article>`);
+    const body = () => proofBody($('#pbody'), chosen(p), altNote(p));
+    bindAlt(main, p, body); body();
+  }
+  /* obrázek, myšlenka, kroky a rady; při přepnutí důkazu se překreslí jen tohle */
+  function proofBody(el, p, note) {
+    const hasP = p.steps.length > 0;
+    mount(el, `${note}${figs(p)}
       ${box(hasP ? 'Myšlenka důkazu' : 'Co umět', `<p>${txt(p.idea)}</p>`)}
       ${p.need && p.need.length ? `<div class="need"><b>Potřebuješ znát:</b>${p.need.map(n => n.ref ? `<span><a href="#/dukaz/${n.ref}">${txt(n.t)}</a>${strTag('p:' + n.ref)}</span>` : `<span>${txt(n.t)}</span>`).join('')}</div>` : ''}
       ${hasP ? `<h2 class="sub">Důkaz</h2>${p.method ? `<p class="muted small">Metoda: ${p.method.map(txt).join(', ')}</p>` : ''}${p.goal ? `<p><b>Cíl:</b></p>${disp(p.goal)}` : ''}
         <div class="actions" style="margin-top:0"><button type="button" id="mode">Krok po kroku</button></div><div class="steps">${stepsHTML(p)}</div>
         <div class="actions" id="stepper" hidden><button type="button" class="primary" id="next">Další krok</button><span class="muted small" id="pos" aria-live="polite"></span></div>` : ''}
-      ${p.say ? box('Jak to říct u zkoušky', `<p>${txt(p.say)}</p>`) : ''}${p.pit ? box('Pozor', list(p.pit), 'note') : ''}${qa(p.ask)}
-      <div class="actions">${knownBtn(pkey(id))}${step(i + 1, 'Další →')}</div>
-      <nav class="pn" aria-label="Další věty">${i > 0 ? `<a href="#/dukaz/${fam[i - 1].id}">← ${fam[i - 1].no}: ${fam[i - 1].name}</a>` : '<span></span>'}${i < fam.length - 1 ? `<a href="#/dukaz/${fam[i + 1].id}">${fam[i + 1].no}: ${fam[i + 1].name} →</a>` : ''}</nav></article>`);
+      ${p.say ? box('Jak to říct u zkoušky', `<p>${txt(p.say)}</p>`) : ''}${p.pit ? box('Pozor', list(p.pit), 'note') : ''}${qa(p.ask)}`);
     if (!hasP) return;
     const parts = $$('.steps > *'), N = p.steps.length; let on = false, n = 0;
     const upd = () => { parts.forEach((x, j) => { x.hidden = on && j >= (n === N ? N + 1 : n); }); $('#stepper').hidden = !on || n === N; $('#pos').textContent = n === N ? '' : `krok ${n} z ${N}, zkus říct další dřív, než ho odkryješ`; $('#mode').textContent = on ? 'Ukázat celý důkaz' : 'Krok po kroku'; };
@@ -281,7 +298,8 @@
     const head = (n, t, pts) => `<h2 class="q-h">${n}</h2><div class="meta"><span>${pts}</span></div><p class="stmt">${t}</p>`;
     const sol = h => X.done ? h : '';
     const range = (k, max) => sol(`<div class="score"><label for="r-${k}">Moje body</label><input type="range" id="r-${k}" data-sc="${k}" min="0" max="${max}" value="${X.sc[k]}"><output>${X.sc[k]}</output><span class="muted">z ${max}</span></div>`);
-    const prf = ([id]) => sol(`${srcHTML('p:' + id)}${box('Znění', stmtHTML(byId[id]), 'answer')}<h3 class="grp">Důkaz</h3><div class="steps">${stepsHTML(byId[id])}</div><p><a href="#/dukaz/${id}">Celá stránka věty s obrázkem</a></p>`);
+    const prfBody = p => `${altNote(p)}<div class="steps">${stepsHTML(chosen(p))}</div>`;
+    const prf = ([id]) => sol(`${srcHTML('p:' + id)}${box('Znění', stmtHTML(byId[id]), 'answer')}<h3 class="grp">Důkaz</h3><div data-prf="${id}">${altSeg(byId[id])}<div class="prf">${prfBody(byId[id])}</div></div><p><a href="#/dukaz/${id}">Celá stránka věty s obrázkem</a></p>`);
     const K = keyById[X.k], v = byId[X.s];
     mount(main, back('#/', 'Teorie') + `<div class="testbar row"><span class="timer" id="timer" role="timer"></span><span class="muted small">příprava ${MIN} minut</span><span class="spacer"></span>${X.done ? '' : '<button type="button" class="primary" id="fin">Odkrýt řešení</button>'}<button type="button" id="new">Nové zadání</button></div>
       <section class="card">${head('Otázka 1', `Definuj pojem: <b>${K.t}</b>.`, 'klíčový pojem, bez bodů, ale povinný')}${sol(`${srcHTML('k:' + X.k)}<div class="box answer">${termHTML(K)}</div>${qa(K.ask, 'Možné doplňující otázky')}<div class="score"><span>Uměl(a) jsem to?</span><button type="button" data-k1="1" class="${X.sc.k === true ? 'primary' : ''}" aria-pressed="${X.sc.k === true}">Ano</button><button type="button" data-k1="0" class="${X.sc.k === false ? 'primary' : ''}" aria-pressed="${X.sc.k === false}">Ne</button></div>`)}</section>
@@ -290,6 +308,7 @@
       <section class="card">${head('Otázka 4', `Vyslov a dokaž: <b>${X.t[1]}</b>.`, '23 bodů: 3 znění, 20 důkaz')}${prf(X.t)}${range('q4', 23)}</section>
       <section class="card">${head('Bonus', 'Rozhodni, které implikace mezi tvrzeními platí. Závěry zdůvodni.', '10 bodů, nepovinný')}${AI_NOTE}${bonusTask(bonusById[X.b])}${sol(bonusSol(bonusById[X.b]))}${range('b', 10)}</section>
       ${sol('<section class="card" id="res"></section>')}`);
+    $$('[data-prf]').forEach(w => { const p = byId[w.dataset.prf]; bindAlt(w, p, () => mount($('.prf', w), prfBody(p))); });
     const tm = () => { const el = $('#timer'); if (!el) return; const r = Math.max(0, MIN * 60 - Math.floor((Date.now() - X.t0) / 1000)); el.textContent = X.done ? 'Řešení' : r ? `${String(Math.floor(r / 60)).padStart(2, '0')}:${String(r % 60).padStart(2, '0')}` : 'Čas vypršel'; el.classList.toggle('low', !X.done && r < 300); };
     tm(); if (!X.done) tick = setInterval(tm, 1000);
     if (!X.done) $('#fin').onclick = () => { X.done = true; save(); clearInterval(tick); exam(); window.scrollTo(0, 0); };

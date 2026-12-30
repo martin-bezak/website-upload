@@ -188,7 +188,23 @@ PROOFS.push(
   ],
   end: 'yⁿ = x a takové y je jediné.',
   say: 'Pro n = 1 nebo x = 0 je to jasné. Jinak vezmu S = {z ≥ 0; zⁿ ≥ x}. Je neprázdná a zdola omezená, má infimum y, a podle Lemmatu 4 je to interval od y do nekonečna. Kdyby yⁿ > x, zvolím h menší než y i než (yⁿ − x)/(nyⁿ⁻¹). Pak (y − h)ⁿ > yⁿ − hnyⁿ⁻¹ > x, takže y − h je v S, a to je spor s infimem. Kdyby yⁿ < x, zvolím h menší než 1 i než (x − yⁿ)/(n(y + 1)ⁿ⁻¹). Pak (y + h)ⁿ < x, takže y + h není v S, ale S obsahuje všechno nad y, spor. Tedy yⁿ = x. Jednoznačnost plyne z toho, že větší nezáporné číslo má větší n-tou mocninu.',
-  pit: ['Tato věta je v seznamu mezi větami s obtížnějším důkazem, takže umět celý důkaz včetně volby h.', 'Jak přijít na h: chci (y − h)ⁿ > x. Zdola to odhadnu výrazem yⁿ − hnyⁿ⁻¹ a z yⁿ − hnyⁿ⁻¹ > x vyjádřím h.', 'V důkazu nesmíš psát ⁿ√x. Existenci odmocniny teprve dokazuješ.'] },
+  pit: ['Tato věta je v seznamu mezi větami s obtížnějším důkazem, takže umět celý důkaz včetně volby h.', 'Jak přijít na h: chci (y − h)ⁿ > x. Zdola to odhadnu výrazem yⁿ − hnyⁿ⁻¹ a z yⁿ − hnyⁿ⁻¹ > x vyjádřím h.', 'V důkazu nesmíš psát ⁿ√x. Existenci odmocniny teprve dokazuješ.'],
+  /* druhý důkaz: přepíše uvedená pole, znění zůstává stejné. tab = popisky přepínače [první, druhý] */
+  alt: { tab: ['Z učebnice (infimum)', 'Lehčí (Bolzano)'], figs: ['rootb'],
+    note: 'Tenhle důkaz není z učebnice. Opírá se o Bolzanovu větu, která se probírá až později. Není to důkaz kruhem, protože její důkaz odmocniny nepoužívá. Jestli ho zkoušející uzná, si ale ověř předem.',
+    method: ['Přímý důkaz', 'Bolzanova věta'],
+    idea: 'Funkce f(z) = zⁿ je spojitá, v nule má hodnotu 0 a v bodě x + 1 už má hodnotu větší než x. Podle Bolzanovy věty někde mezi tím nabude přesně hodnoty x. Ten bod je hledaná odmocnina.',
+    need: [{ t: 'Věta 29 (Bolzano)', ref: 'v29' }, { t: 'Spojitost a aritmetické operace', ref: 'd22' }, { t: 'Tvrzení 2 (vi)', ref: 't2' }],
+    goal: R`\exists\,y\in(0,x+1):\ y^n=x\qquad(x>0)`,
+    steps: [
+      { g: 'Existence', h: 'Případ x = 0', p: R`Stačí vzít \(y=0\), protože \(0^n=0\). Dál \(x>0\).` },
+      { g: 'Existence', h: 'Zvolím spojitou funkci', m: R`f(z)=z^n,\qquad z\in\langle0,x+1\rangle`, why: 'Funkce z ↦ z je spojitá a součin spojitých funkcí je spojitý, takže zⁿ = z · z ⋯ z je spojitá na celém ℝ, tedy i na ⟨0, x + 1⟩.', use: ['d22'] },
+      { g: 'Existence', h: 'Hodnoty v krajních bodech', m: R`f(0)=0\lt x,\qquad x\lt x+1\le(x+1)^n=f(x+1)`, why: 'Protože x + 1 > 1, násobením číslem x + 1 se kladné číslo zvětší. Proto (x + 1)ⁿ ≥ x + 1, pro n = 1 platí rovnost.' },
+      { g: 'Existence', h: 'Použiju Bolzanovu větu', m: R`f(0)\lt x\lt f(x+1)\ \Longrightarrow\ \exists\,y\in(0,x+1):\ f(y)=x,\qquad\text{tedy }y^n=x`, why: 'Věta 29 pro a = 0, b = x + 1 a C = x. Předpoklady platí: f je spojitá na ⟨a, b⟩ a f(a) < C < f(b).', use: ['v29'] },
+      { g: 'Jednoznačnost', h: 'Různá nezáporná čísla mají různé mocniny', p: R`Je-li \(0\le y_1\lt y_2\), je podle Tvrzení 2 (vi) \(y_1^n\lt y_2^n\). Obě mocniny tedy nemohou být rovny \(x\).`, use: ['t2'] }
+    ],
+    say: 'Pro x = 0 vezmu y = 0. Pro x > 0 vezmu funkci f(z) = zⁿ na intervalu ⟨0, x + 1⟩. Je spojitá, protože je to součin spojitých funkcí. Platí f(0) = 0 < x a f(x + 1) = (x + 1)ⁿ ≥ x + 1 > x. Podle Bolzanovy věty tedy existuje y mezi 0 a x + 1, pro které yⁿ = x. Jednoznačnost: větší nezáporné číslo má větší n-tou mocninu, takže dvě různá čísla nemohou mít stejnou.',
+    pit: ['Jako horní mez nestačí vzít x, proto beru x + 1. Pro 0 < x < 1 a n > 1 je totiž xⁿ < x, takže na intervalu ⟨0, x⟩ by Bolzanova věta použít nešla.', 'Bolzanova věta dává jen existenci. Jednoznačnost musíš dokázat zvlášť.', 'Bolzanova věta je sama mezi těžšími důkazy, takže počítej s tím, že se na ni zkoušející zeptá.', 'Spojitost zⁿ zdůvodni součinem, ne tím, že „se to ví“. A v důkazu nesmíš psát ⁿ√x.'] } },
 
 { id: 'v8', no: 'Věta 8', name: 'Hustota ℚ a ℝ∖ℚ', ch: 'uvod', fig: 'dense',
   stmt: R`Buďte \(a,b\in\mathbb R\), \(a\lt b\). Potom existuje \(r\in\mathbb Q\) splňující \(a\lt r\lt b\) a \(s\in\mathbb R\setminus\mathbb Q\) splňující \(a\lt s\lt b\).`,

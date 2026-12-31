@@ -32,7 +32,6 @@
 
   /* ---------- vykreslení textu ---------- */
   const isMath = /(\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/;
-  const NARROW = () => window.innerWidth < 640;
   /* mimo matematiku: a_{nₖ} → dolní index, osamocené < → &lt; */
   const txt = s => String(s ?? '').split(isMath).map((x, i) => i % 2 ? x.replace(/</g, '&lt;') :
     x.replace(/<(?!\/?(?:b|i|p|br|em|sub|sup|ul|ol|li|strong)\b[^<]*>)/g, '&lt;').replace(/_\{([^}]*)\}/g, '<sub>$1</sub>')).join('');
@@ -49,23 +48,49 @@
     out.push(cur); return out.map(x => x.replace(/^(\\quad|\\ |\s)+/, '').replace(/(\\quad|\\ |\s)+$/, '')).filter(Boolean);
   }
   const at = (tex, i, o) => tex.startsWith(o, i) && (o.length === 1 || !/[a-zA-Z]/.test(tex[i + o.length] || ''));
-  function brk(tex) {
-    const nar = NARROW();
-    if (tex.length < (nar ? 34 : 90) || /\\begin/.test(tex)) return tex;
+  /* Zalomení vzorce, úroveň 0–5: nic, \qquad, implikace, „:\quad“, relace v dlouhé a pak i v krátké části */
+  const OPS = ['\\Longrightarrow', '\\Rightarrow', '\\iff', '\\longrightarrow'], MAX_LVL = 5;
+  const seen = s => s.replace(/\\[a-zA-Z]+|[{}\s]/g, 'x').length;
+  function brk(tex, lvl) {
+    if (!lvl) return tex;
     let parts = splitTex(tex, (t, i, cur) => {
       if (at(t, i, '\\qquad')) return { keep: cur, start: '', skip: 5 };
-      if (nar && t.startsWith(':\\quad', i)) return { keep: cur + ':', start: '', skip: 5 };
-      const op = cur.trim() && ['\\Longrightarrow', '\\Rightarrow', '\\iff', '\\longrightarrow'].find(o => at(t, i, o));
-      return nar && op ? { keep: cur, start: op, skip: op.length - 1 } : null;
+      if (lvl > 2 && t.startsWith(':\\quad', i)) return { keep: cur + ':', start: '', skip: 5 };
+      const op = lvl > 1 && cur.trim() && OPS.find(o => at(t, i, o));
+      return op ? { keep: cur, start: op, skip: op.length - 1 } : null;
     });
-    if (nar) parts = parts.flatMap(p => p.length < 40 ? [p] : splitTex(p, (t, i, cur) =>
-      cur.replace(/\\[a-zA-Z]+|[{}\s]/g, 'x').length > 16 && RELS.some(o => at(t, i, o)) ? { keep: cur, start: '', skip: 0, again: true } : null));
+    if (lvl > 3) parts = parts.flatMap(p => p.length < 40 ? [p] : splitTex(p, (t, i, cur) =>
+      seen(cur) > (lvl > 4 ? 16 : 30) && RELS.some(o => at(t, i, o)) ? { keep: cur, start: '', skip: 0, again: true } : null));
     return parts.length > 1 ? '\\begin{gathered}' + parts.join('\\\\[3pt]') + '\\end{gathered}' : tex;
   }
-  const disp = m => `<div class="disp">\\[${brk(m).replace(/</g, '\\lt ')}\\]</div>`;
+  const disp = m => `<div class="disp">\\[${m.replace(/</g, '\\lt ')}\\]</div>`;
+  const MACROS = { '\\tg': '\\operatorname{tg}', '\\cotg': '\\operatorname{cotg}', '\\arctg': '\\operatorname{arctg}', '\\arccotg': '\\operatorname{arccotg}', '\\sgn': '\\operatorname{sgn}', '\\R': '\\mathbb{R}', '\\N': '\\mathbb{N}' };
+  /* Vzorec, který se nevejde do sloupce, se zalomí co nejméně; když nestačí ani to, trochu se zmenší. Rozhoduje změřená šířka, ne počet znaků. */
+  const blocks = new WeakMap();
+  function fit(block) {
+    const b = blocks.get(block); if (!b || !block.clientWidth) return;
+    b.w = block.clientWidth;
+    b.hosts.forEach(h => {
+      const over = () => { const d = h.el.querySelector('.katex-display'); return d ? d.scrollWidth / d.clientWidth : 1; };
+      const draw = l => { if (h.lvl === l) return; h.lvl = l; katex.render(brk(h.tex, l), h.el, { displayMode: true, throwOnError: false, macros: { ...MACROS } }); };
+      h.el.style.fontSize = '';
+      for (let l = 0; l <= MAX_LVL; l++) { draw(l); if (over() <= 1.002) return; }
+      h.el.style.fontSize = Math.max(.72, .99 / over()) + 'em';
+    });
+  }
+  const fitter = window.ResizeObserver && new ResizeObserver(es => es.forEach(e => { const b = blocks.get(e.target); if (!e.target.isConnected) fitter.unobserve(e.target); else if (b && b.w !== e.target.clientWidth) fit(e.target); }));
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => $$('main .fit').forEach(b => { const x = blocks.get(b); if (x) x.w = 0; fit(b); }));
   function math(root) {
-    if (window.renderMathInElement) renderMathInElement(root, { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false,
-      macros: { '\\tg': '\\operatorname{tg}', '\\cotg': '\\operatorname{cotg}', '\\arctg': '\\operatorname{arctg}', '\\arccotg': '\\operatorname{arccotg}', '\\sgn': '\\operatorname{sgn}', '\\R': '\\mathbb{R}', '\\N': '\\mathbb{N}' } });
+    if (!window.renderMathInElement) return;
+    renderMathInElement(root, { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false, macros: { ...MACROS } });
+    if (!fitter) return;
+    root.querySelectorAll('.katex-display').forEach(d => {
+      const el = d.parentElement, block = el.parentElement, src = d.querySelector('annotation');
+      if (!src) return;
+      if (!blocks.has(block)) { blocks.set(block, { w: 0, hosts: [] }); block.classList.add('fit'); }
+      blocks.get(block).hosts.push({ el, tex: src.textContent, lvl: 0 });
+    });
+    root.querySelectorAll('.fit').forEach(b => { fit(b); fitter.observe(b); });
   }
   const mount = (el, html) => { el.innerHTML = html; math(el); initFigs(el); };
   const figs = x => (x.figs || []).map(figHTML).join('');
